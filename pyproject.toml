@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynamic-gaussian-mae"
+version = "0.1.0"
+description = "Intensity-driven Gaussian masked autoencoders with variable cardinality"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+license = {file = "LICENSE"}
+dependencies = [
+    "torch==2.1.0",
+    "gsplat==1.5.3",
+    "einops==0.8.0",
+    "numpy==1.26.4",
+    "omegaconf==2.3.0",
+    "Pillow==10.4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src", "training"]
+namespaces = false

@@ -1,0 +1,46 @@
+# Local environments, secrets, and tooling
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+
+# Datasets, weights, and generated experiment products
+data/
+datasets/
+celeba/
+img_align_celeba/
+runs/
+outputs/
+checkpoints/
+weights/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.npy
+*.zip
+*.tar
+*.tar.gz
+*.whl
+*.log
+*.lock
+
+# Local reference documents and presentation exports
+paper/
+*.pdf
+*.pptx
