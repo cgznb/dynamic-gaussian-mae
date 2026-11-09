@@ -45,7 +45,7 @@ class GMAELightningModule(pl.LightningModule):
         )
 
     def forward(self, x):
-        return self.mae(x)
+        return self.gmae(x, self.hparams.focal_length, self.hparams.scale_factor)
 
     def training_step(self, batch, batch_idx):
         imgs = batch
@@ -58,7 +58,7 @@ class GMAELightningModule(pl.LightningModule):
         loss, pred_imgs, means, colors = self.gmae(imgs, self.hparams.focal_length, self.hparams.scale_factor, return_imgs=True)
         self.log("val_loss", loss, prog_bar=True, on_epoch=True)
         # For the first batch only, compute reconstructions for logging.
-        if batch_idx == 0:
+        if batch_idx == 0 and isinstance(self.logger, WandbLogger):
             # Make a grid (clamp to [0,1] for visualization)
             recon_grid = make_grid(pred_imgs.clamp(0,1), nrow=8)
             points3d = torch.cat((means, colors * 255), dim=-1).detach().cpu().numpy()
@@ -88,16 +88,17 @@ class CelebADataModule(pl.LightningDataModule):
         pass
 
     def setup(self, stage=None):
-        image_paths = [
+        image_paths = sorted([
             os.path.join(self.data_dir, img_path)
             for img_path in os.listdir(self.data_dir)
             if img_path.lower().endswith(('.png', '.jpg', '.jpeg'))
-        ]
+        ])
         self.dataset = CelebAImages(image_paths, transform=self.transform)
         n = len(self.dataset)
         train_size = int(0.8 * n)
         val_size = n - train_size
-        self.train_dataset, self.val_dataset = random_split(self.dataset, [train_size, val_size])
+        self.train_dataset, self.val_dataset = random_split(self.dataset, [train_size, val_size],
+            generator=torch.Generator().manual_seed(44))
 
     def train_dataloader(self):
         return DataLoader(self.train_dataset, batch_size=self.batch_size, shuffle=True,
@@ -117,8 +118,8 @@ class CelebAImages(Dataset):
 
     def __getitem__(self, idx):
         image_path = self.image_paths[idx]
-        img = Image.open(image_path)
-        img = self.transform(img)
+        with Image.open(image_path) as image:
+            img = self.transform(image.convert("RGB"))
         return img
 
 @hydra.main(config_path="configs", config_name="gmae")

@@ -5,6 +5,14 @@ __pycache__/
 /datasets
 /wandb
 /outputs
+/.cache/
+/runs/
+
+# Reference papers and generated training reports (keep export scripts).
+/paper/*.pdf
+/paper/training_reports/**/*
+!/paper/training_reports/**/
+!/paper/training_reports/**/*.py
 
 # C extensions
 *.so

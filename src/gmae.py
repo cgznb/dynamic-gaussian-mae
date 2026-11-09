@@ -7,6 +7,10 @@ from einops import rearrange, repeat
 from omegaconf import listconfig
 
 from gsplat import rasterization
+try:
+    from torch.compiler import disable as compiler_disable
+except ImportError:
+    from torch._dynamo import disable as compiler_disable
 
 def pair(t):
     return t if isinstance(t, (tuple, list, listconfig.ListConfig)) else (t, t)
@@ -148,7 +152,7 @@ class GMAE(nn.Module):
             mlp_dim = decoder_dim * 4
         )
         # using an embedding for position (for the decoder) on a per–patch basis
-        self.feat_pos_emb = nn.Embedding(int((1 - self.masking_ratio) * num_patches), decoder_dim)
+        self.feat_pos_emb = nn.Embedding(num_patches - int(self.masking_ratio * num_patches), decoder_dim)
         self.add_gauss_pos = add_gauss_pos
         if self.add_gauss_pos:
             self.gaussian_pos_emb = nn.Embedding(num_gaussians, decoder_dim)
@@ -156,7 +160,10 @@ class GMAE(nn.Module):
 
         self.num_gaussians = num_gaussians
 
-    def forward(self, img, focal_length, scale_factor, return_imgs=False):
+    def forward(self, img, focal_length=150.0, scale_factor=0.15, return_imgs=False,
+                loss_reduction="sum", return_mask=False):
+        if loss_reduction not in {"sum", "mean"}:
+            raise ValueError("loss_reduction must be 'sum' or 'mean'")
         device = img.device
         dtype = img.dtype
 
@@ -199,7 +206,6 @@ class GMAE(nn.Module):
         decoder_tokens = self.enc_to_dec(encoded_tokens)
 
         # 5. Prepare tokens for decoder
-        all_decoder_tokens = torch.zeros(batch, num_patches, self.decoder_dim, device=device)
         if self.pool == "cls":
             unmasked_decoder_tokens = decoder_tokens[:, 1:]
         else:
@@ -208,7 +214,7 @@ class GMAE(nn.Module):
         unmasked_decoder_tokens = unmasked_decoder_tokens + self.feat_pos_emb.weight
         gaussian_tokens = self.gaussian_tokens.to(device)
         if self.add_gauss_pos:
-            gaussian_tokens += self.gaussian_pos_emb.weight
+            gaussian_tokens = gaussian_tokens + self.gaussian_pos_emb.weight
         gaussian_tokens = repeat(gaussian_tokens, 'n d -> b n d', b=batch).to(device, dtype)
         all_decoder_tokens = torch.cat((
             unmasked_decoder_tokens,
@@ -218,7 +224,7 @@ class GMAE(nn.Module):
         # 6. Decoder
         decoded_tokens = self.decoder(all_decoder_tokens)
 
-        # 7. Predict pixel values for masked patches only
+        # 7. Predict Gaussian primitives; the upstream baseline uses full-image MSE.
         gaussian_params = self.to_gaussians(decoded_tokens[:, unmasked_decoder_tokens.shape[1]:])
 
         loss = 0
@@ -232,7 +238,7 @@ class GMAE(nn.Module):
                 scales,
                 opacities,
                 colors,
-            ) = self.decode_gaussian_params(gaussian_param, scale_factor)
+            ) = self.decode_gaussian_params(gaussian_param.float(), scale_factor)
 
             rgb_image, alpha, metadata = self.rasterize(
                 means,
@@ -242,17 +248,28 @@ class GMAE(nn.Module):
                 colors,
                 focal_length
             )
-            rgb_image = rgb_image[0].permute(2, 1, 0)
+            rgb_image = rgb_image[0].permute(2, 0, 1)
 
             if return_imgs:
                 pred_imgs.append(rgb_image)
                 pos.append(means)
                 cols.append(colors)
 
-            loss += F.mse_loss(rgb_image, gt_img)
+            loss += F.mse_loss(rgb_image.float(), gt_img.float())
+
+        if loss_reduction == "mean":
+            loss = loss / batch
 
         if return_imgs:
-            return loss, torch.stack(pred_imgs, dim=0), torch.stack(pos, dim=0), torch.stack(cols, dim=0)
+            outputs = (loss, torch.stack(pred_imgs, dim=0), torch.stack(pos, dim=0), torch.stack(cols, dim=0))
+            if return_mask:
+                patch_mask = torch.zeros(batch, num_patches, device=device, dtype=torch.bool)
+                patch_mask.scatter_(1, masked_indices, True)
+                patch_mask = patch_mask.reshape(batch, 1,
+                    self.image_size[0] // self.patch_size[0], self.image_size[1] // self.patch_size[1])
+                mask = patch_mask.repeat_interleave(self.patch_size[0], 2).repeat_interleave(self.patch_size[1], 3)
+                return (*outputs, mask)
+            return outputs
         else:
             return loss
     
@@ -271,12 +288,12 @@ class GMAE(nn.Module):
 
         return means, quats, scales, opacities, colors
     
-    @torch.compiler.disable(recursive=True)
+    @compiler_disable(recursive=True)
     def rasterize(self, means, quats, scales, opacities, colors, focal_length: float = 175.0, dtype: torch.dtype = torch.float32):
         device = means.device
         input_dtype = means.dtype
 
-        image_width, image_height = self.image_size
+        image_height, image_width = self.image_size
 
         viewmats = torch.eye(4, device=device, dtype=dtype)[None]
         viewmats[:, 2, 3] = 5
@@ -287,12 +304,16 @@ class GMAE(nn.Module):
         )
 
         # https://github.com/nerfstudio-project/gsplat/blob/0880d2b471e6650d458aa09fe2b2834531f6e93b/gsplat/rendering.py#L28-L54
-        rgb_image, alpha, metadata = rasterization(
-            means.to(dtype), quats.to(dtype), scales.to(dtype), opacities.to(dtype), colors.to(dtype),
-            viewmats.to(dtype), Ks.to(dtype), image_width, image_height,
-            camera_model="ortho", rasterize_mode="classic",
-            backgrounds=torch.tensor([[1.0, 1.0, 1.0]], device=device, dtype=dtype)
-        )
+        # gsplat's CUDA kernels require float32 even while the transformer uses AMP.
+        with torch.autocast(device_type=device.type, enabled=False):
+            rgb_image, alpha, metadata = rasterization(
+                means.to(dtype), quats.to(dtype), scales.to(dtype), opacities.to(dtype), colors.to(dtype),
+                viewmats.to(dtype), Ks.to(dtype), image_width, image_height,
+                # Single-camera dense mode also avoids the gsplat 1.5.3
+                # packed-path background shape assertion.
+                camera_model="ortho", rasterize_mode="classic", packed=False,
+                backgrounds=torch.tensor([[1.0, 1.0, 1.0]], device=device, dtype=dtype)
+            )
 
         return rgb_image.to(input_dtype), alpha.to(input_dtype), metadata
 

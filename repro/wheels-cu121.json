@@ -1,0 +1,48 @@
+{
+  "wheels": [
+    {
+      "package": "gsplat",
+      "version": "1.5.3+pt21cu121",
+      "bytes": 22084073,
+      "sha256": "9cb942512122f98bd300aac397d1939e21ef7db7bba050afd3450f9ee67c6e69",
+      "official_source": "https://github.com/nerfstudio-project/gsplat/releases/download/v1.5.3/gsplat-1.5.3%2Bpt21cu121-cp310-cp310-linux_x86_64.whl",
+      "official_hash_source": "https://api.github.com/repos/nerfstudio-project/gsplat/releases/tags/v1.5.3",
+      "official_hash_verified": true,
+      "filename": "gsplat-1.5.3+pt21cu121-cp310-cp310-linux_x86_64.whl",
+      "bootstrap_source": "Copied from locally retained official wheel cache; SHA256 checked again for this project."
+    },
+    {
+      "package": "torch",
+      "version": "2.1.0+cu121",
+      "bytes": 2200630334,
+      "sha256": "0d4e8c52a1fcf5ed6cfc256d9a370fcf4360958fc79d0b08a51d55e70914df46",
+      "official_source": "https://download-r2.pytorch.org/whl/cu121/torch-2.1.0%2Bcu121-cp310-cp310-linux_x86_64.whl#sha256=0d4e8c52a1fcf5ed6cfc256d9a370fcf4360958fc79d0b08a51d55e70914df46",
+      "official_hash_source": "https://download.pytorch.org/whl/cu121/torch/",
+      "official_hash_verified": true,
+      "filename": "torch-2.1.0+cu121-cp310-cp310-linux_x86_64.whl",
+      "bootstrap_source": "Copied from locally retained official wheel cache; SHA256 checked again for this project."
+    },
+    {
+      "package": "torchvision",
+      "version": "0.16.0+cu121",
+      "bytes": 6965489,
+      "sha256": "e76e78d0ad43636c9884b3084ffaea8a8b61f21129fbfa456a5fe734f0affea9",
+      "official_source": "https://download-r2.pytorch.org/whl/cu121/torchvision-0.16.0%2Bcu121-cp310-cp310-linux_x86_64.whl#sha256=e76e78d0ad43636c9884b3084ffaea8a8b61f21129fbfa456a5fe734f0affea9",
+      "official_hash_source": "https://download.pytorch.org/whl/cu121/torchvision/",
+      "official_hash_verified": true,
+      "filename": "torchvision-0.16.0+cu121-cp310-cp310-linux_x86_64.whl",
+      "bootstrap_source": "Copied from locally retained official wheel cache; SHA256 checked again for this project."
+    },
+    {
+      "package": "triton",
+      "version": "2.1.0",
+      "bytes": 89215103,
+      "sha256": "66439923a30d5d48399b08a9eae10370f6c261a5ec864a64983bae63152d39d7",
+      "official_source": "https://files.pythonhosted.org/packages/4d/22/91a8af421c8a8902dde76e6ef3db01b258af16c53d81e8c0d0dc13900a9e/triton-2.1.0-0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "official_hash_source": "https://pypi.org/pypi/triton/2.1.0/json",
+      "official_hash_verified": true,
+      "filename": "triton-2.1.0-0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bootstrap_source": "Copied from locally retained official wheel cache; SHA256 checked again for this project."
+    }
+  ]
+}
