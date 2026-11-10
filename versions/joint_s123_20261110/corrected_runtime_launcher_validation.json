@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-10T08:45:23.921421+00:00",
+  "cuda_context_created": false,
+  "fix": "Controller.event positional event_name separated from phase kind metadata",
+  "real_profile_and_training_subprocess_lifecycle": true,
+  "real_controller_profile_to_terminal_subprocess_smoke": true,
+  "protected_gpu0_admission_guards_passed": true,
+  "verified_source_sha256": {
+    "scripts/launch_joint.py": "3bdc0eab9c8f07da73e3d89abb27159ab6bd790cfeb809a4b21a210993e05657",
+    "scripts/launch_joint_gpu0.py": "138aebfbf736f0c95791bc9f46d66192943f8b73982202d41f8f3703eb9328f0",
+    "tests/joint_launcher_checks.py": "27b785b5eb3903b9800d76d093872cd4398b5e06716a71a8ffe8e05f0c13c18f",
+    "tests/joint_gpu0_launcher_checks.py": "2410828aeba1f07c12f8955c85e7709902c1307a6306048631922446f96ddf06"
+  },
+  "boundary": "CPU orchestration regression; GPU capacity is independently checked in each new attempt"
+}

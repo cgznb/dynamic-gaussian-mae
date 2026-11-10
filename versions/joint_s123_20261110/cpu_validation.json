@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "execution_kind": "cpu_joint_contract_checks",
+  "cuda_visible_devices": "",
+  "real_gpu_capacity_checked": false,
+  "training_completed": false,
+  "checks": [
+    {
+      "test": "tests/joint_model_checks.py",
+      "exit_code": 0,
+      "result": {
+        "status": "passed",
+        "gain_only_shared_encoder_and_reader_gradient": true,
+        "joint_all_module_optimizer_updates": true,
+        "same_state_online_signed_labels": true,
+        "labels_stop_gradient_and_parameters_not_frozen": true,
+        "candidate_order_independent": true,
+        "hidden_targets_do_not_change_inference": true,
+        "append_preserves_existing_anchors": true,
+        "capacity_and_exact_zero_threshold": true,
+        "mode_restoration": true,
+        "validation_uses_physical_gain_units": true,
+        "boundary": "CPU differentiable mock renderer; no GPU capacity or quality claim"
+      }
+    },
+    {
+      "test": "tests/joint_runner_checks.py",
+      "exit_code": 0,
+      "result": {
+        "status": "passed",
+        "real_tiny_joint_models": true,
+        "cpu_mock_renderer": true,
+        "exact_model_optimizer_rng_sampler_countEMA_schedule_resume": true,
+        "both_readers_encoder_intensity_and_gain_head_updated": true,
+        "actual_sample_accumulation_weights": true,
+        "validation_rng_and_mode_restored": true,
+        "wrong_gain_config_source_partial_optimizer_group_resume_rejected": true,
+        "csv_mse_separate_from_selection_objective": true,
+        "formal_completion_distinct_from_bounded_probe": true,
+        "nonfinite_gradients_fail_before_optimizer_step": true,
+        "boundary": "CPU state/gradient contract only; no GPU capacity or quality claim"
+      }
+    },
+    {
+      "test": "tests/joint_launcher_checks.py",
+      "exit_code": 0,
+      "result": {
+        "active_process_and_unknown_telemetry_rejected": true,
+        "budget_200ep_1017400_steps_and_one_gpu_bound": true,
+        "cuda_context_created": false,
+        "protected_files_unchanged": true,
+        "repeated_idle_observation_and_lock_recheck": true,
+        "source_seal_and_official_partition_checked": true,
+        "status": "passed",
+        "uuid_specific_and_legacy_reservation_locks_checked": true,
+        "waiting_state_persisted_without_launch": true
+      }
+    }
+  ],
+  "verified_at": "2026-11-10T08:29:58.598744+00:00",
+  "verified_source_sha256": {
+    "src/joint_gmae.py": "3dd2d8abca64e03d90403c6e789545f2a0800457530690bb38325e72c8d8bc32",
+    "training/train_joint.py": "45f92f98d6491bd1eff052de62962cb9f46285aed90bc888578fe10679dab3bf",
+    "scripts/launch_joint.py": "273a356d42bbcad9fb0e5875a7e821b42eb08a1d42db5fcb06ccb73095f7a7cd",
+    "scripts/profile_joint.py": "89558e83de12b7bbd17521bd7ea86ca4b67541fe00894aa71266c22e1d0e75c7",
+    "scripts/launch_joint.sh": "3f159a26324b4ea0696db39237d4e2d526ef45897cf0622de1de0a9d9d9dcd86",
+    "tests/joint_model_checks.py": "edb20c3ef056772c2c62d4316f7c9ce934d2c1f1961ad7c8ece51d283a25727e",
+    "tests/joint_runner_checks.py": "c268d12731b9fe1f3cb8df3b94e35e745432f42c1dc5fc23337dd5273fab6f97",
+    "tests/joint_launcher_checks.py": "d335573045d5e6afac12b556168daba3f560ea7999eac5bdebad603b991a03ae"
+  },
+  "launcher_superseded_by": "gpu0_admission_validation.json"
+}

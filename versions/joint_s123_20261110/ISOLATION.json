@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-11-10T07:56:29.548869+00:00",
+  "source": "/personal_fast_storage/GMAE",
+  "version": "/personal_fast_storage/GMAE/versions/joint_s123_20261110",
+  "purpose": "joint S1 S2 S3 from scratch, independent from all active training",
+  "copied_folders": [
+    "src",
+    "training",
+    "repro",
+    "configs",
+    "tests",
+    "docs"
+  ]
+}

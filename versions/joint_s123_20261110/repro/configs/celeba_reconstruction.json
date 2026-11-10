@@ -1,0 +1,24 @@
+{
+  "scope": "third-party CelebA reconstruction, not ImageNet paper reproduction",
+  "model": {
+    "image_size": [208, 176], "patch_size": 8,
+    "encoder_dim": 384, "encoder_depth": 6, "encoder_heads": 8,
+    "encoder_dim_head": 64, "dropout": 0.1, "emb_dropout": 0.0,
+    "decoder_dim": 384, "decoder_depth": 6, "decoder_heads": 8,
+    "decoder_dim_head": 64, "masking_ratio": 0.75,
+    "num_gaussians": 512, "add_gauss_pos": false
+  },
+  "optimizer": {"name": "AdamW", "lr": 0.0001, "betas": [0.9, 0.999], "weight_decay": 0.01},
+  "objective": "full-image RGB MSE averaged across pixels, channels and batch",
+  "epochs": 2,
+  "seed": 44,
+  "val_seed": 1044,
+  "splits": {"train": 162770, "validation": 19867, "test": 19962},
+  "validation_selection": "first 256 sorted official validation filenames; fixed masks",
+  "test_used": false,
+  "focal_length": 150.0,
+  "scale_factor": 0.15,
+  "precision": "bf16",
+  "batch_size": 32,
+  "memory_fraction": 0.2
+}

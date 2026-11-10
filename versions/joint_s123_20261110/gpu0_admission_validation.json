@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "cuda_context_created": false,
+  "checks": [
+    {
+      "test": "tests/joint_launcher_checks.py",
+      "exit_code": 0,
+      "result": {
+        "active_process_and_unknown_telemetry_rejected": true,
+        "budget_200ep_1017400_steps_and_one_gpu_bound": true,
+        "cuda_context_created": false,
+        "protected_files_unchanged": true,
+        "repeated_idle_observation_and_lock_recheck": true,
+        "source_seal_and_official_partition_checked": true,
+        "status": "passed",
+        "uuid_specific_and_legacy_reservation_locks_checked": true,
+        "waiting_state_persisted_without_launch": true
+      }
+    },
+    {
+      "test": "tests/joint_gpu0_launcher_checks.py",
+      "exit_code": 0,
+      "result": {
+        "competing_joint_lock_rejected": true,
+        "cuda_context_created": false,
+        "exact_protected_identity_checked_before_profile_and_training": true,
+        "explicit_authorization_required": true,
+        "full_s2_allocator_headroom_reserved": true,
+        "original_s2_lock_preserved": true,
+        "postprofile_foreign_arrival_rejected": true,
+        "status": "passed",
+        "unknown_or_extra_gpu_process_rejected": true
+      }
+    }
+  ],
+  "verified_at": "2026-11-10T08:39:07.493455+00:00",
+  "verified_source_sha256": {
+    "scripts/launch_joint.py": "7fbde89723a0c680a7008e2387c0a02886e96342e8ec6b8b3efb8df93cf2fe98",
+    "scripts/launch_joint_gpu0.py": "138aebfbf736f0c95791bc9f46d66192943f8b73982202d41f8f3703eb9328f0",
+    "tests/joint_launcher_checks.py": "d335573045d5e6afac12b556168daba3f560ea7999eac5bdebad603b991a03ae",
+    "tests/joint_gpu0_launcher_checks.py": "2410828aeba1f07c12f8955c85e7709902c1307a6306048631922446f96ddf06"
+  }
+}

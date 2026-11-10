@@ -1,0 +1,62 @@
+{
+  "captured_at": "2026-11-10T07:59:03.304608+00:00",
+  "protected_processes": [
+    {
+      "pid": 2931232,
+      "ppid": 1,
+      "start_ticks": 1819232193,
+      "cmdline": "/personal_fast_storage/GMAE/.venv/bin/python /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/source_snapshot/scripts/run_spatial_stages.py --session /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815 --run ",
+      "CUDA_VISIBLE_DEVICES": "GPU-7ae1393c-5e61-02c5-5a1f-8bc0e3762198"
+    },
+    {
+      "pid": 2982203,
+      "ppid": 1,
+      "start_ticks": 1821917131,
+      "cmdline": "/personal_fast_storage/GMAE/.venv/bin/python -u /projects/xts0030/public/cxx/gaussian_mae/experiments/dynamic32_no_warmup_seed44_20261109/source_snapshot/repro/train_intensity_celeba_paper200.py --outdir /projects/xts0030/public/cxx/gaussian_mae/experiments/dynamic32_no_warmup_seed44_20261109 --image-dir /projects/xts0030/public/cxx/gaussian_mae/celeba/img_align_celeba --partition-file /projects/xts0030/public/cxx/gaussian_mae/celeba/list_eval_partition.txt --epochs 200 --batch-size 32 --precision bf16 --seed 44 --val-seed 1044 --workers 4 --threads 4 --memory-fraction 0.7 --lr 0.0001 --warmup-epochs 0.0 --min-lr 0.0 --optimizer-betas 0.9 0.95 --weight-decay 0.05 --val-samples 256 --vis-samples 4 --val-every 1000 --save-every 1000 --log-every 100 --intensity-grid 8 8 --initial-expected-count 512.0 --max-gaussians 1024 --fourier-bands 4 --count-cost 0.001 --reference-budget 512.0 --baseline-decay 0.95 --init-from /projects/xts0030/public/cxx/gaussian_mae/experiments/dynamic32_no_warmup_seed44_20261109/initialization/untrained_shared_seed44.pt ",
+      "CUDA_VISIBLE_DEVICES": "GPU-4322d112-785f-1325-6cc9-25b0f7cbee30"
+    },
+    {
+      "pid": 3132721,
+      "ppid": 2931232,
+      "start_ticks": 1829905443,
+      "cmdline": "/personal_fast_storage/GMAE/.venv/bin/python /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/source_snapshot/training/train_dynamic.py --image-dir /projects/xts0030/public/cxx/gaussian_mae/celeba/img_align_celeba --partition-file /projects/xts0030/public/cxx/gaussian_mae/celeba/list_eval_partition.txt --outdir /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/s2 --device cuda:0 --memory-fraction 0.10 --seed 44 --val-seed 1044 --workers 4 --threads 4 --val-samples 256 --val-every 1000 --save-every 500 --model-stage dual_ca --transfer-from /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/parents/s1_best.pt --epochs 50 --warmup-epochs 5 --lr 0.00001 --batch-size 4 --gradient-accumulation 8 --precision bf16 --log-every 20 --count-cost 0.001 --reference-budget 512 ",
+      "CUDA_VISIBLE_DEVICES": "GPU-7ae1393c-5e61-02c5-5a1f-8bc0e3762198"
+    },
+    {
+      "pid": 3136115,
+      "ppid": 3132721,
+      "start_ticks": 1830145695,
+      "cmdline": "/personal_fast_storage/GMAE/.venv/bin/python /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/source_snapshot/training/train_dynamic.py --image-dir /projects/xts0030/public/cxx/gaussian_mae/celeba/img_align_celeba --partition-file /projects/xts0030/public/cxx/gaussian_mae/celeba/list_eval_partition.txt --outdir /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/s2 --device cuda:0 --memory-fraction 0.10 --seed 44 --val-seed 1044 --workers 4 --threads 4 --val-samples 256 --val-every 1000 --save-every 500 --model-stage dual_ca --transfer-from /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/parents/s1_best.pt --epochs 50 --warmup-epochs 5 --lr 0.00001 --batch-size 4 --gradient-accumulation 8 --precision bf16 --log-every 20 --count-cost 0.001 --reference-budget 512 ",
+      "CUDA_VISIBLE_DEVICES": "GPU-7ae1393c-5e61-02c5-5a1f-8bc0e3762198"
+    },
+    {
+      "pid": 3136116,
+      "ppid": 3132721,
+      "start_ticks": 1830145698,
+      "cmdline": "/personal_fast_storage/GMAE/.venv/bin/python /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/source_snapshot/training/train_dynamic.py --image-dir /projects/xts0030/public/cxx/gaussian_mae/celeba/img_align_celeba --partition-file /projects/xts0030/public/cxx/gaussian_mae/celeba/list_eval_partition.txt --outdir /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/s2 --device cuda:0 --memory-fraction 0.10 --seed 44 --val-seed 1044 --workers 4 --threads 4 --val-samples 256 --val-every 1000 --save-every 500 --model-stage dual_ca --transfer-from /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/parents/s1_best.pt --epochs 50 --warmup-epochs 5 --lr 0.00001 --batch-size 4 --gradient-accumulation 8 --precision bf16 --log-every 20 --count-cost 0.001 --reference-budget 512 ",
+      "CUDA_VISIBLE_DEVICES": "GPU-7ae1393c-5e61-02c5-5a1f-8bc0e3762198"
+    },
+    {
+      "pid": 3136117,
+      "ppid": 3132721,
+      "start_ticks": 1830145700,
+      "cmdline": "/personal_fast_storage/GMAE/.venv/bin/python /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/source_snapshot/training/train_dynamic.py --image-dir /projects/xts0030/public/cxx/gaussian_mae/celeba/img_align_celeba --partition-file /projects/xts0030/public/cxx/gaussian_mae/celeba/list_eval_partition.txt --outdir /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/s2 --device cuda:0 --memory-fraction 0.10 --seed 44 --val-seed 1044 --workers 4 --threads 4 --val-samples 256 --val-every 1000 --save-every 500 --model-stage dual_ca --transfer-from /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/parents/s1_best.pt --epochs 50 --warmup-epochs 5 --lr 0.00001 --batch-size 4 --gradient-accumulation 8 --precision bf16 --log-every 20 --count-cost 0.001 --reference-budget 512 ",
+      "CUDA_VISIBLE_DEVICES": "GPU-7ae1393c-5e61-02c5-5a1f-8bc0e3762198"
+    },
+    {
+      "pid": 3136118,
+      "ppid": 3132721,
+      "start_ticks": 1830145703,
+      "cmdline": "/personal_fast_storage/GMAE/.venv/bin/python /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/source_snapshot/training/train_dynamic.py --image-dir /projects/xts0030/public/cxx/gaussian_mae/celeba/img_align_celeba --partition-file /projects/xts0030/public/cxx/gaussian_mae/celeba/list_eval_partition.txt --outdir /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/s2 --device cuda:0 --memory-fraction 0.10 --seed 44 --val-seed 1044 --workers 4 --threads 4 --val-samples 256 --val-every 1000 --save-every 500 --model-stage dual_ca --transfer-from /projects/xts0030/public/cxx/gaussian_mae/experiments/spatial_scratch_gpu0_20261109T092815/parents/s1_best.pt --epochs 50 --warmup-epochs 5 --lr 0.00001 --batch-size 4 --gradient-accumulation 8 --precision bf16 --log-every 20 --count-cost 0.001 --reference-budget 512 ",
+      "CUDA_VISIBLE_DEVICES": "GPU-7ae1393c-5e61-02c5-5a1f-8bc0e3762198"
+    },
+    {
+      "pid": 3138385,
+      "ppid": 3130476,
+      "start_ticks": 1830212102,
+      "cmdline": "/bin/bash -c python - <<'PY'\nfrom pathlib import Path\nimport json,os,datetime\nroot=Path('/personal_fast_storage/GMAE/versions/joint_s123_20261110')\nrecords=[]\nfor entry in Path('/proc').iterdir():\n if not entry.name.isdigit():continue\n try:\n  cmd=(entry/'cmdline').read_bytes().replace(b'\\0',b' ').decode(errors='replace')\n  if '/gaussian_mae/experiments/' not in cmd or not any(x in cmd for x in ['train_dynamic.py','train_intensity_celeba_paper200.py','run_spatial_stages.py']):continue\n  tail=(entry/'stat').read_text().rsplit(')',1)[1].split()\n  if int(tail[1])!=1 and 'train_dynamic.py' not in cmd:continue\n  env=dict(x.split('=',1) for x in (entry/'environ').read_text().split('\\0') if '=' in x)\n  records.append({'pid':int(entry.name),'ppid':int(tail[1]),'start_ticks':int(tail[19]),'cmdline':cmd,'CUDA_VISIBLE_DEVICES':env.get('CUDA_VISIBLE_DEVICES')})\n except (OSError,ValueError):pass\nj={'captured_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'protected_processes':records,'policy':'do not stop, signal, alter, or share GPU with these existing trainers; wait for an entirely idle GPU'}\n(root/'protected_training_snapshot.json').write_text(json.dumps(j,indent=2)+'\\n')\nprint('protected_process_count',len(records))\nPY ",
+      "CUDA_VISIBLE_DEVICES": null
+    }
+  ],
+  "policy": "do not stop, signal, alter, or share GPU with these existing trainers; wait for an entirely idle GPU"
+}
