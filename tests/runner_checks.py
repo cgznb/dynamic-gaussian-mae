@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""CPU mock-runner checks for the isolated 200-epoch recipe and exact resume.
+"""CPU checks of S1 migration and exact training-state restoration.
 
-Synthetic images and models verify optimizer/scheduler/RNG orchestration only;
-they do not test real CUDA splatting or establish reconstruction quality.
+The orchestration check uses synthetic images and a mock model. Migration
+checks use actual tiny model parameter dictionaries, without CUDA rendering.
 """
 from __future__ import annotations
 
-import argparse
+import contextlib
 import copy
-import csv
-import importlib.util
+import io
 import json
-import math
 from pathlib import Path
+import random
 import sys
 import tempfile
-import types
 
 import numpy as np
 from PIL import Image
@@ -24,213 +22,235 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 torch.set_num_threads(1)
-torch.cuda.is_available = lambda: False
-fake_gsplat = types.ModuleType('gsplat')
-fake_gsplat.rasterization = lambda *args, **kwargs: None
-sys.modules['gsplat'] = fake_gsplat
 
-from training.schedule import WarmupCosineSchedule
-
-
-def load_runner(relative, name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / relative)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+from src.gmae import GMAE
+from src.intensity_gmae import IntensityGMAE
+from src.spatial_gmae import SpatialIntensityGMAE
+from training import train_dynamic as runner
+from training.checkpoint_loading import load_model_initialization
 
 
-class MockBaseline(torch.nn.Module):
-    def __init__(self, **kwargs):
+def assert_equal(left, right):
+    if isinstance(left, torch.Tensor):
+        assert torch.equal(left, right)
+    elif isinstance(left, np.ndarray):
+        assert np.array_equal(left, right)
+    elif isinstance(left, dict):
+        assert set(left) == set(right)
+        for key in left:
+            assert_equal(left[key], right[key])
+    elif isinstance(left, (list, tuple)):
+        assert len(left) == len(right)
+        for a, b in zip(left, right):
+            assert_equal(a, b)
+    else:
+        assert left == right
+
+
+def expect_error(action, contains=None):
+    try:
+        action()
+    except ValueError as error:
+        assert contains is None or contains.lower() in str(error).lower(), str(error)
+    else:
+        raise AssertionError("Expected an explicit failure")
+
+
+def tiny_configuration():
+    return dict(image_size=(16, 24), patch_size=8, encoder_dim=16,
+        encoder_depth=1, encoder_heads=2, encoder_dim_head=8, decoder_dim=16,
+        decoder_depth=1, decoder_heads=2, decoder_dim_head=8, masking_ratio=.5,
+        channels=3, dropout=0., emb_dropout=0., add_gauss_pos=False)
+
+
+def spatial():
+    return SpatialIntensityGMAE(**tiny_configuration(), intensity_grid=(2, 3),
+        initial_expected_count=2., max_gaussians=8, reader_heads=2)
+
+
+def migration_checks(directory):
+    shared = GMAE(**tiny_configuration(), num_gaussians=8)
+    baseline_path = directory / "shared.pt"
+    torch.save(dict(model=shared.state_dict(), step=0, epoch=0), baseline_path)
+    target = spatial()
+    fresh_reader = {k: v.clone() for k, v in target.state_dict().items() if k.startswith("intensity_reader.")}
+    lineage = load_model_initialization(target, baseline_path, mode="init")
+    for key in lineage["loaded_keys"]:
+        assert torch.equal(target.state_dict()[key], shared.state_dict()[key]), key
+    for key, value in fresh_reader.items():
+        assert torch.equal(target.state_dict()[key], value)
+    assert "feat_pos_emb.weight" in lineage["skipped_parent_keys"]
+    assert "gaussian_tokens" in lineage["skipped_parent_keys"]
+    assert len(lineage["parent_checkpoint_sha256"]) == 64
+
+    dynamic = IntensityGMAE(**tiny_configuration(), intensity_grid=(2, 3),
+        initial_expected_count=2., max_gaussians=8)
+    trained_path = directory / "trained.pt"
+    trained = dict(model=dynamic.state_dict(), step=9, epoch=2,
+        optimizer={"must_not": "inherit"}, rng={"must_not": "inherit"})
+    torch.save(trained, trained_path)
+    expect_error(lambda: load_model_initialization(target, trained_path, mode="init"), "untrained")
+    lineage = load_model_initialization(target, trained_path, mode="transfer")
+    assert any(k.startswith("intensity_head.") for k in lineage["loaded_keys"])
+    assert any(k.startswith("dynamic_query.") for k in lineage["loaded_keys"])
+    assert not lineage["inherited_optimizer"] and not lineage["inherited_rng"]
+    for key in lineage["loaded_keys"]:
+        assert torch.equal(target.state_dict()[key], dynamic.state_dict()[key]), key
+    original = copy.deepcopy(target.state_dict())
+    for kind in ("unknown", "missing", "shape", "stage", "partial_dynamic"):
+        broken = copy.deepcopy(trained)
+        if kind == "unknown":
+            broken["model"]["mystery.weight"] = torch.ones(1)
+        elif kind == "missing":
+            del broken["model"]["pos_embedding"]
+        elif kind == "shape":
+            broken["model"]["pos_embedding"] = torch.ones(1, 2, 7)
+        elif kind == "stage":
+            broken["model_stage"] = "dual_ca"
+        else:
+            del broken["model"]["dynamic_query.0.weight"]
+        path = directory / f"broken_{kind}.pt"
+        torch.save(broken, path)
+        expect_error(lambda: load_model_initialization(target, path, mode="transfer"))
+        assert_equal(target.state_dict(), original)
+    s1_path = directory / "s1.pt"
+    s1 = spatial()
+    s2 = SpatialIntensityGMAE(**tiny_configuration(), intensity_grid=(2, 3),
+        initial_expected_count=2., max_gaussians=8, reader_heads=2, model_stage="dual_ca")
+    metadata = dict(model=tiny_configuration(), intensity_model=dict(intensity_grid=[2, 3],
+        initial_expected_count=2., max_gaussians=8, fourier_bands=4), reader_config=s1.reader_config)
+    torch.save(dict(model=s1.state_dict(), model_stage="intensity_ca", model_format_version=2,
+        step=20, epoch=3, config=metadata), s1_path)
+    lineage = load_model_initialization(s2, s1_path, mode="transfer", target_stage="dual_ca", target_config=metadata)
+    assert lineage["copied_query_reader_from"] == "intensity_reader"
+    for key, value in s1.state_dict().items():
+        assert torch.equal(value, s2.state_dict()[key]), key
+    for (key, first), (_, second) in zip(s2.intensity_reader.named_parameters(), s2.query_reader.named_parameters()):
+        assert torch.equal(first, second), key
+        assert first is not second and first.data_ptr() != second.data_ptr(), key
+    broken_config = copy.deepcopy(metadata)
+    broken_config["intensity_model"]["intensity_grid"] = [3, 2]
+    expect_error(lambda: load_model_initialization(s2, s1_path, mode="transfer", target_stage="dual_ca",
+        target_config=broken_config), "configuration")
+    expect_error(lambda: load_model_initialization(s2, trained_path, mode="transfer", target_stage="dual_ca"), "S1")
+    return dict(status="passed", shared_tensor_identity=True, trained_dynamic_transfer=True,
+        obsolete_keys_recorded=True, malformed_key_shape_stage_rejected_before_mutation=True,
+        s1_to_s2_shared_exact_and_query_reader_copied_independent=True, s2_wrong_source_or_config_rejected=True)
+
+
+class MockSpatial(torch.nn.Module):
+    def __init__(self):
         super().__init__()
         self.encoder = torch.nn.Linear(1, 3)
-        self.to_gaussians = torch.nn.Linear(3, 3)
+        self.intensity_reader = torch.nn.Linear(1, 1)
 
-    def prediction(self, images, counts=None):
-        rgb = self.to_gaussians(self.encoder(torch.ones(len(images), 1)))
-        if counts is not None:
-            rgb = rgb + counts[:, None].float() / 10
-        rgb = torch.nn.functional.dropout(rgb, p=.1, training=self.training).sigmoid()
-        return rgb[:, :, None, None].expand_as(images)
-
-    def forward(self, images, *args, return_imgs=False, return_mask=False, **kwargs):
-        prediction = self.prediction(images)
-        loss = (prediction - images).square().mean()
-        mask = (torch.rand(len(images), 1, 26, 22) < .75).repeat_interleave(8, 2).repeat_interleave(8, 3)
-        output = loss, prediction, torch.zeros(len(images), 4, 3), torch.zeros(len(images), 4, 3)
-        return (*output, mask) if return_imgs and return_mask else output if return_imgs else loss
-
-
-class MockDynamic(MockBaseline):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.intensity_head = torch.nn.Linear(1, 1)
-
-    def forward(self, images, *args, count_mode='sample', return_imgs=False,
-                return_mask=False, **kwargs):
+    def forward(self, images, *args, count_mode="sample", return_imgs=False, return_mask=False, **kwargs):
         batch = len(images)
-        rates = torch.nn.functional.softplus(self.intensity_head(torch.ones(batch, 1)).squeeze(-1))
+        signal = torch.ones(batch, 1)
+        rates = torch.nn.functional.softplus(self.intensity_reader(signal).squeeze(-1))
         support = torch.arange(3, dtype=rates.dtype)
         logits = support[None] * rates.log()[:, None] - torch.lgamma(support + 1)
         distribution = torch.distributions.Categorical(logits=logits)
         expected = (distribution.probs * support).sum(-1)
-        counts = distribution.sample() if count_mode == 'sample' else expected.round().long()
-        prediction = self.prediction(images, counts)
-        auxiliary = dict(reconstruction_loss_per_image=(prediction - images).square().mean((1, 2, 3)),
-            count_log_prob=distribution.log_prob(counts), expected_count=expected,
-            raw_expected_count=rates, counts=counts, intensity=rates[:, None, None].expand(batch, 2, 2) / 4)
+        counts = distribution.sample() if count_mode == "sample" else expected.round().long()
+        rgb = self.encoder(signal) + counts[:, None].float() / 10
+        rgb = torch.nn.functional.dropout(rgb, p=.1, training=self.training).sigmoid()
+        prediction = rgb[:, :, None, None].expand_as(images)
+        error = (prediction - images).square().mean((1, 2, 3))
         mask = (torch.rand(batch, 1, 26, 22) < .75).repeat_interleave(8, 2).repeat_interleave(8, 3)
+        aux = dict(reconstruction_loss_per_image=error, count_log_prob=distribution.log_prob(counts),
+            expected_count=expected, raw_expected_count=rates, counts=counts,
+            intensity=rates[:, None, None].expand(batch, 2, 2) / 4,
+            visible_mse=error, masked_mse=error)
         if return_imgs:
-            auxiliary['reconstructions'] = prediction
+            aux["reconstructions"] = prediction
         if return_mask:
-            auxiliary['mask'] = mask
-        return auxiliary
+            aux["mask"] = mask
+        return aux
 
 
-def assert_equal(left, right, path='root'):
-    if isinstance(left, torch.Tensor):
-        assert torch.equal(left, right), path
-    elif isinstance(left, dict):
-        assert set(left) == set(right), path
-        for key in left:
-            assert_equal(left[key], right[key], f'{path}.{key}')
-    elif isinstance(left, (tuple, list)):
-        assert len(left) == len(right), path
-        for index, (a, b) in enumerate(zip(left, right)):
-            assert_equal(a, b, f'{path}[{index}]')
-    else:
-        assert left == right, path
+def runner_checks(directory):
+    images = directory / "images"
+    images.mkdir()
+    names = [f"{i:06d}.jpg" for i in range(1, 7)]
+    for index, name in enumerate(names):
+        Image.fromarray(np.full((218, 178, 3), index * 30, dtype=np.uint8)).save(images / name)
+    partition = directory / "partition.txt"
+    partition.write_text("Synthetic partition; parser mocked for CPU orchestration only\n")
+    original_factory, original_parser, original_sha = runner.build_model, runner.parse_partitions, runner.sha256
+    # Other development agents may edit model files while this mock runner is
+    # executing. Hold that external input fixed for orchestration equivalence;
+    # the explicit corrupted-hash test below still exercises the resume guard.
+    source_hashes = {str((ROOT / name).resolve()): original_sha(ROOT / name) for name in runner.SOURCE_FILES}
+    runner.sha256 = lambda path: source_hashes.get(str(Path(path).resolve())) or original_sha(path)
+    runner.build_model = lambda _: MockSpatial()
+    runner.parse_partitions = lambda _: {0: names[:4], 1: names[4:], 2: []}
+    base = ["--image-dir", str(images), "--partition-file", str(partition), "--outdir", str(directory),
+        "--device", "cpu", "--precision", "fp32", "--workers", "0", "--threads", "1",
+        "--model-stage", "intensity_ca", "--epochs", "3", "--warmup-epochs", "1",
+        "--batch-size", "2", "--val-samples", "2", "--vis-samples", "1", "--val-every", "2",
+        "--save-every", "2", "--log-every", "1", "--max-gaussians", "2", "--initial-expected-count", "1"]
 
+    def run(name, steps, resume=None, override=None):
+        outdir = directory / name
+        outdir.mkdir(exist_ok=True)
+        (outdir / "visualizations").mkdir(exist_ok=True)
+        args = runner.arguments(base + ["--outdir", str(outdir), "--max-steps", str(steps)]
+            + (["--resume", str(resume)] if resume else []) + (override or []))
+        events = []
+        runner.train(args, outdir, lambda kind, **fields: events.append(dict(event=kind, **fields)))
+        return events
 
-def schedule_checks():
-    schedule = WarmupCosineSchedule(peak_lr=6e-4, min_lr=0, warmup_epochs=1,
-                                   total_epochs=3, steps_per_epoch=2)
-    rates = [schedule.lr_for_step(step) for step in range(7)]
-    assert rates[0] == 3e-4 and rates[1] == 6e-4
-    assert math.isclose(rates[2], 3e-4 * (1 + math.cos(math.pi / 4)), rel_tol=1e-15)
-    assert math.isclose(rates[3], 3e-4, rel_tol=1e-15)
-    assert rates[5] == rates[6] == 0
-    state = schedule.state_dict(3)
-    schedule.validate_state(state, 3)
-    broken = copy.deepcopy(state)
-    broken['completed_steps'] += 1
     try:
-        schedule.validate_state(broken, 3)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError('Corrupt scheduler state was accepted')
-    return dict(status='passed', first_update_positive=True, warmup_peak_exact=True,
-                cosine_boundary_and_midpoint=True, final_update_floor_exact=True,
-                corrupt_resume_state_rejected=True, synthetic_lr_sequence=rates)
+        first = run("resumed", 3)
+        second = run("resumed", 6, directory / "resumed/last.pt")
+        direct = run("direct", 6)
+        a = torch.load(directory / "resumed/last.pt", weights_only=False)
+        b = torch.load(directory / "direct/last.pt", weights_only=False)
+        for key in ("model", "optimizer", "scaler", "rng", "lr_schedule", "sampler_state", "count_baseline_state"):
+            assert_equal(a[key], b[key])
+        assert (a["epoch"], a["next_batch"], a["step"]) == (3, 0, 6)
+        rates = lambda events: [(e["step"], e["learning_rate"]) for e in events if e["event"] == "train"]
+        assert rates(first + second) == rates(direct)
+        assert a["model_stage"] == "intensity_ca" and a["model_format_version"] == 2
+        assert "training/checkpoint_loading.py" in a["config"]["source_sha256"]
+        assert all(e["query_reader_grad_norm"] is None for e in direct if e["event"] == "train")
+        expect_error(lambda: run("resumed", 6, directory / "resumed/last.pt", ["--reader-chunk-size", "64"]), "reader_config")
+        expect_error(lambda: run("resumed", 6, directory / "resumed/last.pt", ["--model-stage", "legacy"]), "manifest")
+        broken = copy.deepcopy(a)
+        broken["config"]["source_sha256"]["src/spatial_gmae.py"] = "changed"
+        broken_path = directory / "changed_source.pt"
+        torch.save(broken, broken_path)
+        expect_error(lambda: run("resumed", 6, broken_path), "source")
+        broken = copy.deepcopy(a)
+        broken["model_stage"] = "legacy"
+        torch.save(broken, broken_path)
+        expect_error(lambda: run("resumed", 6, broken_path), "stage")
+        # Fixed validation masks do not move the training random stream.
+        model = MockSpatial().train()
+        args = runner.arguments(base)
+        state = runner.rng_state()
+        runner.validate(model, runner.CelebA(images, names[4:]), args, directory / "direct", 100)
+        assert_equal(state, runner.rng_state())
+        for bad in (["--model-stage", "dual_ca"], ["--reader-depth", "2"], ["--reader-heads", "7"],
+                    ["--resume", "x", "--transfer-from", "y"], ["--reference-budget", "0"]):
+            with contextlib.redirect_stderr(io.StringIO()):
+                try:
+                    runner.arguments(base + bad)
+                except SystemExit as error:
+                    assert error.code != 0
+                else:
+                    raise AssertionError(f"Invalid CLI accepted: {bad}")
+    finally:
+        runner.build_model, runner.parse_partitions, runner.sha256 = original_factory, original_parser, original_sha
+    return dict(status="passed", exact_model_optimizer_scaler_rng_sampler_schedule_resume=True,
+        reader_config_and_cross_stage_resume_rejected=True, fixed_validation_rng_isolation=True,
+        invalid_stage_initialization_and_cli_rejected=True, synthetic_training_steps=6)
 
 
-def runner_checks(module, dynamic):
-    module.IntensityGMAE = MockDynamic
-    module.GMAE = MockBaseline
-    train_names = [f'{index:06d}.jpg' for index in range(1, 5)]
-    val_names = ['162771.jpg', '162772.jpg']
-    module.parse_partitions = lambda _: {0: train_names, 1: val_names, 2: []}
-    with tempfile.TemporaryDirectory(prefix='paper200_runner_') as temporary:
-        root = Path(temporary)
-        image_dir = root / 'images'
-        image_dir.mkdir()
-        partition = root / 'partition.txt'
-        partition.write_text('mocked official partition parser for isolated CPU orchestration checks\n')
-        for index, name in enumerate(train_names + val_names):
-            Image.fromarray(np.full((218, 178, 3), index * 20, dtype=np.uint8)).save(image_dir / name)
-        torch.manual_seed(44)
-        snapshot = root / 'untrained_shared.pt'
-        torch.save(dict(model=MockBaseline().state_dict(), step=0, epoch=0), snapshot)
-
-        def run(directory, max_steps, resume=None, epochs=3):
-            directory.mkdir(exist_ok=True)
-            (directory / 'visualizations').mkdir(exist_ok=True)
-            args = argparse.Namespace(image_dir=image_dir, partition_file=partition, outdir=directory,
-                epochs=epochs, batch_size=2, precision='fp32', device='cpu', memory_fraction=.7,
-                threads=1, workers=0, seed=44, val_seed=1044, lr=6e-4, weight_decay=.05,
-                optimizer_betas=[.9, .95], warmup_epochs=1., min_lr=0., max_steps=max_steps,
-                train_limit=None, val_samples=2, vis_samples=2, log_every=1, val_every=2,
-                save_every=2, resume=resume, init_from=None if resume else snapshot,
-                intensity_grid=[2, 2], initial_expected_count=1., max_gaussians=2,
-                fourier_bands=1, count_cost=.001, reference_budget=512., baseline_decay=.95)
-            events = []
-            module.train(args, directory, lambda kind, **fields: events.append(dict(event=kind, **fields)))
-            return events
-
-        first_events = run(root / 'resumed', 3)
-        second_events = run(root / 'resumed', 6, root / 'resumed' / 'last.pt')
-        direct_events = run(root / 'direct', 6)
-        warmup_first = run(root / 'warmup_resumed', 1)
-        warmup_second = run(root / 'warmup_resumed', 6, root / 'warmup_resumed' / 'last.pt')
-        resumed = torch.load(root / 'resumed/last.pt', weights_only=False)
-        direct = torch.load(root / 'direct/last.pt', weights_only=False)
-        warmup_resumed = torch.load(root / 'warmup_resumed/last.pt', weights_only=False)
-        assert (resumed['step'], resumed['epoch'], resumed['next_batch']) == (6, 3, 0)
-        for key in ('model', 'optimizer', 'scaler', 'lr_schedule'):
-            assert_equal(resumed[key], direct[key], key)
-            assert_equal(warmup_resumed[key], direct[key], 'warmup_resume.' + key)
-        assert_equal(resumed['rng']['torch'], direct['rng']['torch'], 'torch_rng')
-        assert_equal(warmup_resumed['rng']['torch'], direct['rng']['torch'], 'warmup_torch_rng')
-        assert resumed['lr_schedule']['completed_steps'] == 6
-        assert resumed['optimizer']['param_groups'][0]['betas'] == (.9, .95)
-        if dynamic:
-            assert resumed['count_baseline_state'] == direct['count_baseline_state']
-            assert warmup_resumed['count_baseline_state'] == direct['count_baseline_state']
-        lr_events = lambda events: [(event['step'], event['learning_rate'])
-                                    for event in events if event['event'] == 'train']
-        assert lr_events(first_events + second_events) == lr_events(direct_events)
-        assert lr_events(warmup_first + warmup_second) == lr_events(direct_events)
-        assert len(lr_events(direct_events)) == 6
-        assert lr_events(direct_events)[0] == (1, 3e-4)
-        assert lr_events(direct_events)[1] == (2, 6e-4)
-        assert lr_events(direct_events)[-1] == (6, 0)
-        for event in direct_events:
-            if event['event'] == 'validation':
-                assert 'learning_rate' in event
-        with (root / 'direct/metrics.csv').open(newline='') as handle:
-            rows = list(csv.DictReader(handle))
-        assert rows and all(row['learning_rate'] != '' for row in rows)
-        lineage = json.loads((root / 'direct/lineage.json').read_text())
-        assert lineage['initialization'] == 'random_shared_snapshot'
-        assert not lineage['inherited_optimizer'] and not lineage['inherited_rng']
-        assert lineage.get('parent_step', 0) == lineage.get('parent_epoch', 0) == 0
-        try:
-            run(root / 'resumed', 6, root / 'resumed/last.pt', epochs=4)
-        except ValueError as error:
-            assert 'epochs' in str(error)
-        else:
-            raise AssertionError('A changed cosine horizon was accepted during resume')
-        trained = root / 'trained.pt'
-        torch.save(dict(model=MockBaseline().state_dict(), step=1, epoch=0), trained)
-        loader = module.warmstart if dynamic else module.load_fresh_initialization
-        try:
-            loader(MockDynamic() if dynamic else MockBaseline(), trained)
-        except ValueError as error:
-            assert 'untrained' in str(error)
-        else:
-            raise AssertionError('A trained parent was accepted for fresh initialization')
-    return dict(status='passed', synthetic_steps=6, warmup_steps=2,
-                resume_after_steps=[1, 3], resumed_model_optimizer_scaler_rng_exact=True,
-                resumed_lr_sequence_exact=True, optimizer_betas_verified=True,
-                actual_learning_rate_in_events_and_csv=True, shared_untrained_init_verified=True,
-                changed_total_epochs_rejected=True, trained_initialization_rejected=True,
-                dynamic_count_ema_resume_exact=True if dynamic else 'not_applicable')
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path)
-    args = parser.parse_args()
-    baseline = load_runner('training/train_baseline.py', 'baseline_paper200_checks')
-    dynamic = load_runner('training/train_dynamic.py', 'dynamic_paper200_checks')
-    report = dict(status='passed', scheduler=schedule_checks(), baseline=runner_checks(baseline, False),
-        dynamic=runner_checks(dynamic, True),
-        boundary='CPU only, synthetic images, mocked partition parser and models; no CUDA rendering or efficacy claim')
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(report, indent=2) + '\n')
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(prefix="spatial_runner_checks_") as temporary:
+        directory = Path(temporary)
+        report = dict(status="passed", migration=migration_checks(directory),
+            runner=runner_checks(directory), boundary="CPU tiny parameter models and mock renderer-free runner; no training efficacy claim")
     print(json.dumps(report, indent=2))
-
-
-if __name__ == '__main__':
-    main()

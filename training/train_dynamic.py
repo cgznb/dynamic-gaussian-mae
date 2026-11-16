@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Train the intensity-driven CelebA model with linear warmup and cosine decay.
+"""Train legacy, S1 or S2 spatial Gaussian MAE with isolated run state.
 
-The objective combines a score-function estimator for sampled counts and a
-direct expected-cardinality cost. --init-from transfers compatible, untrained
-model tensors only; --resume restores this runner's full training state.
+S1 replaces intensity pooling with position-conditioned cross-attention.
+Initialization, cross-stage transfer and same-stage resume are distinct.
 """
 from __future__ import annotations
 
@@ -32,7 +31,8 @@ from torch.utils.data import DataLoader, Dataset
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.intensity_gmae import IntensityGMAE
-from training.schedule import WarmupCosineSchedule
+from repro.paper_schedule import WarmupCosineSchedule
+from training.checkpoint_loading import MODEL_FORMAT_VERSION, load_model_initialization, read_checkpoint
 
 MODEL_CONFIG = dict(image_size=(208, 176), patch_size=8, encoder_dim=384,
     encoder_depth=6, encoder_heads=8, encoder_dim_head=64, dropout=0.1,
@@ -40,14 +40,15 @@ MODEL_CONFIG = dict(image_size=(208, 176), patch_size=8, encoder_dim=384,
     decoder_heads=8, decoder_dim_head=64, channels=3, num_gaussians=512,
     add_gauss_pos=False)
 
-SOURCE_FILES = ("src/gmae.py", "src/intensity_gmae.py",
-                "training/train_dynamic.py", "training/schedule.py")
-UPSTREAM_COMMIT = "3c0648030d6d4f3c34d8f161d423dd211d07b222"
-
-RESUME_KEYS = ("batch_size", "seed", "precision", "lr", "weight_decay", "intensity_grid",
+SOURCE_FILES = ("src/gmae.py", "src/intensity_gmae.py", "src/spatial_reader.py",
+                "src/spatial_gmae.py", "training/train_dynamic.py",
+                "training/checkpoint_loading.py", "repro/paper_schedule.py")
+RESUME_KEYS = ("batch_size", "gradient_accumulation", "seed", "precision", "lr", "weight_decay", "intensity_grid",
     "initial_expected_count", "max_gaussians", "fourier_bands", "count_cost",
     "reference_budget", "baseline_decay", "val_seed", "val_every", "val_samples",
-    "epochs", "warmup_epochs", "min_lr", "optimizer_betas")
+    "epochs", "warmup_epochs", "min_lr", "optimizer_betas", "model_stage",
+    "reader_heads", "reader_depth", "reader_chunk_size", "reader_dropout", "reader_ffn_ratio",
+    "reader_config", "model_format_version", "model", "intensity_model", "device")
 
 
 def count_objective(aux, args, baseline_state):
@@ -89,31 +90,41 @@ def update_baseline(baseline_state, reconstruction, decay):
     baseline_state["updates"] += 1
 
 
-def warmstart(model, path):
-    """Transfer compatible untrained tensors, with fresh optimization."""
-    parent_hash = sha256(path)
-    parent = torch.load(path, map_location="cpu", weights_only=False)
-    if sha256(path) != parent_hash:
-        raise ValueError("Initialization checkpoint changed while reading; use an immutable snapshot")
-    if any(parent.get(key, 0) != 0 for key in ("step", "epoch")):
-        raise ValueError("Fresh training requires an untrained step0/epoch0 snapshot")
-    if any(key in parent for key in ("optimizer", "rng", "scaler")):
-        raise ValueError("Fresh initialization must contain model weights only")
-    state = parent.get("model", parent)
-    own = model.state_dict()
-    allowed = ("patch_to_emb.", "pos_embedding", "cls_token", "encoder.", "enc_to_dec.",
-               "decoder.", "feat_pos_emb.", "to_gaussians.")
-    selected = {name: value for name, value in state.items()
-        if name.startswith(allowed) and name in own and own[name].shape == value.shape}
-    if not selected:
-        raise ValueError("Initialization checkpoint has no compatible backbone/decoder/head tensors")
-    incompatible = model.load_state_dict(selected, strict=False)
-    return dict(initialization="random_shared_snapshot", parent_checkpoint=str(path.resolve()),
-        parent_checkpoint_sha256=parent_hash, parent_step=parent.get("step"), parent_epoch=parent.get("epoch"),
-        loaded_keys=sorted(selected), missing_keys=sorted(incompatible.missing_keys),
-        ignored_parent_keys=sorted(set(state) - set(selected)),
-        inherited_optimizer=False, inherited_rng=False, inherited_step=False,
-        optimization="fresh_optimizer_and_RNG_seed; new_intensity_and_shared_query_parameters")
+def reader_configuration(args):
+    return dict(dim=MODEL_CONFIG["decoder_dim"], heads=args.reader_heads,
+        depth=args.reader_depth, query_chunk_size=args.reader_chunk_size,
+        dropout=args.reader_dropout, ffn_ratio=args.reader_ffn_ratio,
+        fourier_bands=args.fourier_bands, sigma_min=0.02, sigma_max=1.0,
+        sigma_initial=0.25, nonlocal_last_head=True, attention_arithmetic="fp32")
+
+
+def build_model(args):
+    common = dict(MODEL_CONFIG, intensity_grid=tuple(args.intensity_grid),
+        initial_expected_count=args.initial_expected_count, max_gaussians=args.max_gaussians,
+        fourier_bands=args.fourier_bands)
+    if args.model_stage == "legacy":
+        return IntensityGMAE(**common)
+    if args.model_stage not in {"intensity_ca", "dual_ca"}:
+        raise ValueError("Unknown model stage")
+    from src.spatial_gmae import SpatialIntensityGMAE
+    return SpatialIntensityGMAE(**common, model_stage=args.model_stage,
+        reader_heads=args.reader_heads, reader_depth=args.reader_depth,
+        reader_chunk_size=args.reader_chunk_size, reader_dropout=args.reader_dropout,
+        reader_ffn_ratio=args.reader_ffn_ratio)
+
+
+def warmstart(model, path, stage="intensity_ca"):
+    return load_model_initialization(model, path, mode="init", target_stage=stage)
+
+
+def parameter_gradient_norm(model, prefix):
+    values = [p.grad.detach().float().norm() for name, p in model.named_parameters()
+              if name.startswith(prefix) and p.grad is not None]
+    return float(torch.stack(values).norm()) if values else 0.0
+
+
+def model_variant(stage):
+    return "intensity_poisson_dynamic_queries_v1" if stage == "legacy" else f"spatial_{stage}_v1"
 
 
 def utc_now():
@@ -270,11 +281,14 @@ def validate(model, dataset, args, outdir, step):
     total_loss = 0.0
     count = 0
     expected_sum = 0.0
+    visible_sum, masked_sum, partition_metric_count = 0.0, 0.0, 0
     generated_sum = 0
     min_generated, max_generated = math.inf, 0
     # Validation mask draws do not consume the training RNG sequence.
     with torch.random.fork_rng(devices=cuda_devices):
-        torch.manual_seed(args.val_seed)
+        # torch.manual_seed also seeds every CUDA device; seed only the CPU
+        # generator here, and the selected CUDA generator below.
+        torch.random.default_generator.manual_seed(args.val_seed)
         if device.type == "cuda":
             torch.cuda.manual_seed(args.val_seed)
         for batch_index, images in enumerate(make_loader(dataset, args)):
@@ -294,22 +308,30 @@ def validate(model, dataset, args, outdir, step):
             total_loss += float(loss) * len(images)
             expected_sum += float(auxiliary["expected_count"].float().sum())
             generated_sum += int(auxiliary["counts"].sum())
+            if "visible_mse" in auxiliary and "masked_mse" in auxiliary:
+                visible_sum += float(auxiliary["visible_mse"].float().sum())
+                masked_sum += float(auxiliary["masked_mse"].float().sum())
+                partition_metric_count += len(images)
             min_generated = min(min_generated, int(auxiliary["counts"].min()))
             max_generated = max(max_generated, int(auxiliary["counts"].max()))
             count += len(images)
     model.train()
     return dict(full_image_mse=total_loss / count, expected_count=expected_sum / count,
+        visible_mse=visible_sum / partition_metric_count if partition_metric_count else None,
+        masked_mse=masked_sum / partition_metric_count if partition_metric_count else None,
         generated_count_mean=generated_sum / count, generated_count_min=min_generated,
         generated_count_max=max_generated, count_mode="deterministic_largest_remainder", samples=count)
 
 
-def arguments():
+def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image-dir", type=Path, required=True)
     parser.add_argument("--partition-file", type=Path, required=True)
     parser.add_argument("--outdir", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=200)
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--gradient-accumulation", type=int, default=1,
+        help="Physical microbatches per optimizer update; effective batch=batch-size times this value")
     parser.add_argument("--precision", choices=["bf16", "fp16", "fp32"], default="bf16")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--memory-fraction", type=float, default=0.75)
@@ -329,8 +351,16 @@ def arguments():
     parser.add_argument("--log-every", type=int, default=100)
     parser.add_argument("--val-every", type=int, default=200)
     parser.add_argument("--save-every", type=int, default=1000)
-    parser.add_argument("--resume", type=Path)
-    parser.add_argument("--init-from", type=Path, help="Untrained shared model-only initialization, step0/epoch0")
+    initialization = parser.add_mutually_exclusive_group()
+    initialization.add_argument("--resume", type=Path, help="Same-stage complete run state")
+    initialization.add_argument("--init-from", type=Path, help="Untrained shared model-only initialization, step0/epoch0")
+    initialization.add_argument("--transfer-from", type=Path, help="Legacy trained weights to S1; fresh optimizer, RNG and schedule")
+    parser.add_argument("--model-stage", choices=["legacy", "intensity_ca", "dual_ca"], default="legacy")
+    parser.add_argument("--reader-heads", type=int, default=8)
+    parser.add_argument("--reader-depth", type=int, default=1)
+    parser.add_argument("--reader-chunk-size", type=int, default=128)
+    parser.add_argument("--reader-dropout", type=float, default=0.0)
+    parser.add_argument("--reader-ffn-ratio", type=float, default=4.0)
     parser.add_argument("--intensity-grid", nargs=2, type=int, default=[8, 8], metavar=("HEIGHT", "WIDTH"))
     parser.add_argument("--initial-expected-count", type=float, default=512.)
     parser.add_argument("--max-gaussians", type=int, default=1024)
@@ -338,8 +368,22 @@ def arguments():
     parser.add_argument("--count-cost", type=float, default=0.001)
     parser.add_argument("--reference-budget", type=float, default=512.)
     parser.add_argument("--baseline-decay", type=float, default=0.95)
-    args = parser.parse_args()
-    for name in ("epochs", "batch_size", "threads", "val_samples", "vis_samples", "log_every", "val_every", "save_every"):
+    args = parser.parse_args(argv)
+    if args.reader_heads < 1 or MODEL_CONFIG["decoder_dim"] % args.reader_heads:
+        parser.error("reader-heads must be positive and divide decoder_dim")
+    if args.reader_depth != 1:
+        parser.error("the first reader version only supports --reader-depth 1")
+    if args.reader_chunk_size < 1:
+        parser.error("--reader-chunk-size must be positive")
+    if not math.isfinite(args.reader_dropout) or not 0 <= args.reader_dropout < 1:
+        parser.error("--reader-dropout must be in [0,1)")
+    if not math.isfinite(args.reader_ffn_ratio) or args.reader_ffn_ratio <= 0:
+        parser.error("--reader-ffn-ratio must be finite positive")
+    if args.transfer_from and args.model_stage not in {"intensity_ca", "dual_ca"}:
+        parser.error("--transfer-from requires --model-stage intensity_ca or dual_ca")
+    if args.model_stage == "dual_ca" and not (args.transfer_from or args.resume):
+        parser.error("S2 requires --transfer-from S1 or --resume S2")
+    for name in ("epochs", "batch_size", "gradient_accumulation", "threads", "val_samples", "vis_samples", "log_every", "val_every", "save_every"):
         if getattr(args, name) <= 0:
             parser.error(f"--{name.replace('_', '-')} must be positive")
     if args.workers < 0 or not 0 < args.memory_fraction <= 1:
@@ -350,8 +394,6 @@ def arguments():
         parser.error("--train-limit must be positive")
     if args.precision != "fp32" and not args.device.startswith("cuda"):
         parser.error("This runner requires --precision fp32 for CPU")
-    if args.resume and args.init_from:
-        parser.error("--resume and --init-from are mutually exclusive")
     if not math.isfinite(args.lr) or args.lr <= 0:
         parser.error("--lr must be finite positive")
     if not math.isfinite(args.min_lr) or not 0 <= args.min_lr <= args.lr:
@@ -375,6 +417,16 @@ def arguments():
 
 
 def train(args, outdir, event):
+    args.gradient_accumulation = getattr(args, "gradient_accumulation", 1)
+    if (isinstance(args.gradient_accumulation, bool) or not isinstance(args.gradient_accumulation, int)
+            or args.gradient_accumulation < 1):
+        raise ValueError("gradient_accumulation must be a positive integer")
+    if sum(bool(getattr(args, key, None)) for key in ("resume", "init_from", "transfer_from")) > 1:
+        raise ValueError("--resume, --init-from and --transfer-from are mutually exclusive")
+    if args.model_stage not in {"legacy", "intensity_ca", "dual_ca"}:
+        raise ValueError("Unknown model stage")
+    if args.transfer_from and outdir.resolve() == args.transfer_from.resolve().parent:
+        raise ValueError("Cross-stage transfer requires a new outdir")
     torch.set_num_threads(args.threads)
     torch.set_float32_matmul_precision("high")
     device = torch.device(args.device)
@@ -395,7 +447,9 @@ def train(args, outdir, event):
     val_names = splits[1][:args.val_samples]
     train_data = CelebA(args.image_dir, train_names)
     val_data = CelebA(args.image_dir, val_names)
-    steps_per_epoch = math.ceil(len(train_data) / args.batch_size)
+    microbatches_per_epoch = math.ceil(len(train_data) / args.batch_size)
+    steps_per_epoch = math.ceil(microbatches_per_epoch / args.gradient_accumulation)
+    effective_batch_size = args.batch_size * args.gradient_accumulation
     schedule = WarmupCosineSchedule(peak_lr=args.lr, min_lr=args.min_lr,
         warmup_epochs=args.warmup_epochs, total_epochs=args.epochs, steps_per_epoch=steps_per_epoch)
     for name in train_names + val_names:
@@ -405,38 +459,46 @@ def train(args, outdir, event):
         partition_sha256=sha256(args.partition_file), image_dir=str(args.image_dir.resolve()),
         official_counts={str(k): len(v) for k, v in splits.items()},
         train_count=len(train_names), val_count=len(val_names),
+        physical_microbatch_size=args.batch_size, gradient_accumulation=args.gradient_accumulation,
+        effective_batch_size=effective_batch_size,
         train_names_sha256=names_hash(train_names), val_names_sha256=names_hash(val_names),
         val_selection="first sorted official validation filenames", test_used=False,
         objective="full-image RGB MSE plus exact count score-function surrogate and expected-cardinality cost",
         validation_objective="full-image RGB MSE only; deterministic count allocation; fixed masks",
-        model_variant="intensity_driven_dynamic_queries_no_fixed_gaussian_bank",
+        model_variant=model_variant(args.model_stage), model_stage=args.model_stage,
+        model_format_version=MODEL_FORMAT_VERSION, reader_config=reader_configuration(args),
         count_distribution="independent cell Poisson counts conditioned on total <= max_gaussians; zero allowed",
         expected_count_semantics="conditioned expectation; raw_expected_count is the unconditioned sum of cell rates",
         reproduction_scope="exploratory third-party CelebA reconstruction, not paper ImageNet reproduction")
     try:
-        commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
-        diff = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--", "src/gmae.py"], text=True, stderr=subprocess.DEVNULL)
+        commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+        diff = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--", "src/gmae.py"], text=True)
     except (OSError, subprocess.CalledProcessError):
         commit, diff = None, ""
     config = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
-    config.update(model=MODEL_CONFIG, intensity_model=dict(intensity_grid=list(args.intensity_grid),
+    config.update(model_stage=args.model_stage, model_format_version=MODEL_FORMAT_VERSION,
+        reader_config=reader_configuration(args), model=MODEL_CONFIG, intensity_model=dict(intensity_grid=list(args.intensity_grid),
         initial_expected_count=args.initial_expected_count, max_gaussians=args.max_gaussians,
         fourier_bands=args.fourier_bands),
         count_estimator="REINFORCE coefficient=1; leave-one-out baseline for batch>1; previous EMA for batch=1",
-        source_commit=commit, upstream_commit=UPSTREAM_COMMIT, torch_version=str(torch.__version__),
+        upstream_commit=commit, torch_version=str(torch.__version__),
         cuda_version=torch.version.cuda, gpu=torch.cuda.get_device_name(device) if device.type == "cuda" else None,
         source_sha256={name: sha256(ROOT / name) for name in SOURCE_FILES},
         optimizer_name="AdamW", optimizer_betas=list(args.optimizer_betas),
         lr_schedule_kind="linear_warmup_cosine", steps_per_epoch=steps_per_epoch,
+        microbatches_per_epoch=microbatches_per_epoch,
+        physical_microbatch_size=args.batch_size, effective_batch_size=effective_batch_size,
+        accumulation_weighting="microbatch mean times actual images / actual optimizer-group images",
+        accumulation_count_baseline="microbatch leave-one-out; previous optimizer-group EMA for singleton; EMA updated once per group",
         lr_schedule_initial=schedule.state_dict(0),
         started_at=utc_now(), resume_guarantee="epoch permutation and RNG restored; CUDA rasterizer bitwise determinism is not guaranteed")
     if args.resume:
         old_manifest = json.loads((outdir / "manifest.json").read_text()) if (outdir / "manifest.json").exists() else None
         if old_manifest is not None and old_manifest != manifest:
-            raise ValueError("Resume data manifest differs from the original run")
-    model = IntensityGMAE(**MODEL_CONFIG, intensity_grid=tuple(args.intensity_grid),
-        initial_expected_count=args.initial_expected_count, max_gaussians=args.max_gaussians,
-        fourier_bands=args.fourier_bands).to(device)
+            differing = sorted(key for key in set(old_manifest) | set(manifest)
+                if old_manifest.get(key) != manifest.get(key))
+            raise ValueError(f"Resume data/model manifest differs from the original run: {differing}")
+    model = build_model(args).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr,
         betas=tuple(args.optimizer_betas), weight_decay=args.weight_decay)
     schedule.apply(optimizer, 0)
@@ -444,11 +506,15 @@ def train(args, outdir, event):
     epoch, next_batch, step, best_val = 0, 0, 0, math.inf
     baseline_state = dict(value=0., updates=0)
     if args.resume:
-        checkpoint = torch.load(args.resume, map_location="cpu", weights_only=False)
+        checkpoint, _ = read_checkpoint(args.resume)
         if checkpoint["manifest"] != manifest:
             raise ValueError("Checkpoint data manifest mismatch")
-        if checkpoint.get("variant") != "intensity_poisson_dynamic_queries_v1":
-            raise ValueError("--resume requires an intensity-model checkpoint; use --init-from for a baseline")
+        if checkpoint.get("model_stage") != args.model_stage:
+            raise ValueError("Resume stage mismatch; use --transfer-from with a new outdir for cross-stage training")
+        if checkpoint.get("model_format_version") != MODEL_FORMAT_VERSION:
+            raise ValueError("Resume model format mismatch; use --transfer-from for older legacy weights")
+        if checkpoint.get("variant") != model_variant(args.model_stage):
+            raise ValueError("Resume checkpoint variant mismatch")
         for key in (*RESUME_KEYS, "steps_per_epoch", "lr_schedule_kind"):
             if checkpoint["config"][key] != config[key]:
                 raise ValueError(f"Resume requires unchanged {key}")
@@ -460,6 +526,15 @@ def train(args, outdir, event):
         epoch, next_batch, step, best_val = (checkpoint[k] for k in ("epoch", "next_batch", "step", "best_val"))
         schedule.validate_state(checkpoint["lr_schedule"], step)
         baseline_state = dict(checkpoint["count_baseline_state"])
+        if checkpoint["sampler_state"] != dict(seed=args.seed, epoch=epoch, next_batch=next_batch,
+                batch_size=args.batch_size, gradient_accumulation=args.gradient_accumulation,
+                effective_batch_size=effective_batch_size,
+                train_names_sha256=manifest["train_names_sha256"]):
+            raise ValueError("Resume sampler state mismatch")
+        if (not 0 <= next_batch < microbatches_per_epoch or
+                next_batch % args.gradient_accumulation != 0):
+            raise ValueError("Resume requires an optimizer boundary in the physical microbatch sequence")
+        lineage = checkpoint["lineage"]
         restore_rng(checkpoint["rng"])
         for old_receipt in ("completion.json", "failure.json"):
             old_path = outdir / old_receipt
@@ -467,9 +542,12 @@ def train(args, outdir, event):
                 os.replace(old_path, outdir / f"{old_path.stem}.before_resume_step_{step}.{time.time_ns()}.json")
         event("resumed", epoch=epoch, next_batch=next_batch, step=step, checkpoint=str(args.resume.resolve()))
     else:
-        lineage = (warmstart(model, args.init_from) if args.init_from else dict(
-            initialization="random", inherited_optimizer=False, inherited_rng=False, inherited_step=False))
-        lineage.update(variant="intensity_poisson_dynamic_queries_v1", created_at=utc_now(),
+        lineage = (warmstart(model, args.init_from, args.model_stage) if args.init_from else
+            load_model_initialization(model, args.transfer_from, mode="transfer", target_stage=args.model_stage, target_config=config)
+            if args.transfer_from else dict(initialization="random", inherited_optimizer=False,
+                inherited_rng=False, inherited_step=False))
+        lineage.update(variant=model_variant(args.model_stage), model_stage=args.model_stage,
+            model_format_version=MODEL_FORMAT_VERSION, created_at=utc_now(),
             fixed_query_bank=False, starting_step=0, starting_epoch=0)
         atomic_json(outdir / "lineage.json", lineage)
         event("started", parameters=sum(p.numel() for p in model.parameters()), **manifest)
@@ -494,14 +572,27 @@ def train(args, outdir, event):
         "objective", "policy_loss", "cardinality_penalty", "expected_count", "raw_expected_count",
         "sampled_count_mean", "sampled_count_min", "sampled_count_max", "intensity_gradient_norm",
         "val_generated_count_mean", "val_generated_count_min", "val_generated_count_max",
-        "samples_per_second", "cuda_peak_allocated_mib", "cuda_peak_reserved_mib"])
+        "samples_per_second", "cuda_peak_allocated_mib", "cuda_peak_reserved_mib",
+        "intensity_reader_grad_norm", "query_reader_grad_norm", "visible_mse", "masked_mse",
+        "physical_microbatch_size", "gradient_accumulation", "effective_batch_size",
+        "optimizer_group_samples", "optimizer_group_microbatches"])
     if metrics_path.stat().st_size == 0:
         writer.writeheader()
     start_time = time.monotonic()
     rolling_sum, rolling_count, rolling_time = 0.0, 0, time.monotonic()
+    group_microbatches = 0
 
     def checkpoint_payload():
-        return dict(format_version=1, variant="intensity_poisson_dynamic_queries_v1",
+        if group_microbatches:
+            raise RuntimeError("Checkpoints may only be written at complete optimizer boundaries")
+        return dict(format_version=2, model_format_version=MODEL_FORMAT_VERSION,
+            model_stage=args.model_stage, reader_config=reader_configuration(args),
+            variant=model_variant(args.model_stage), lineage=lineage,
+            parent_checkpoint_sha256=lineage.get("parent_checkpoint_sha256"),
+            sampler_state=dict(seed=args.seed, epoch=epoch, next_batch=next_batch,
+                batch_size=args.batch_size, gradient_accumulation=args.gradient_accumulation,
+                effective_batch_size=effective_batch_size,
+                train_names_sha256=manifest["train_names_sha256"]),
             model=model.state_dict(), optimizer=optimizer.state_dict(),
             scaler=scaler.state_dict(), epoch=epoch, next_batch=next_batch, step=step,
             best_val=best_val, rng=rng_state(), config=config, manifest=manifest,
@@ -529,7 +620,8 @@ def train(args, outdir, event):
         writer.writerow(dict(time=utc_now(), step=step, epoch=epoch, batch=next_batch, val_mse=score,
             learning_rate=last_validation["learning_rate"],
             expected_count=validation["expected_count"], val_generated_count_mean=validation["generated_count_mean"],
-            val_generated_count_min=validation["generated_count_min"], val_generated_count_max=validation["generated_count_max"]))
+            val_generated_count_min=validation["generated_count_min"], val_generated_count_max=validation["generated_count_max"],
+            visible_mse=validation["visible_mse"], masked_mse=validation["masked_mse"]))
         if improved:
             checkpoint_now(best=True)
 
@@ -539,42 +631,85 @@ def train(args, outdir, event):
             checkpoint_now()
             rolling_time = time.monotonic()
         while epoch < args.epochs and (args.max_steps is None or step < args.max_steps):
-            total_batches = math.ceil(len(train_data) / args.batch_size)
+            total_batches = microbatches_per_epoch
             loader = make_loader(train_data, args, epoch, next_batch, training=True)
             for images in loader:
+                if group_microbatches == 0:
+                    learning_rate = schedule.apply(optimizer, step)
+                    optimizer.zero_grad(set_to_none=True)
+                    group_target_microbatches = min(args.gradient_accumulation, total_batches - next_batch)
+                    group_target_samples = min(group_target_microbatches * args.batch_size,
+                        len(train_data) - next_batch * args.batch_size)
+                    group_samples = 0
+                    group_rewards = []
+                    group_diagnostics = {}
+                    group_objective = 0.0
+                    group_visible_mse = group_masked_mse = None
                 images = images.to(device, non_blocking=True)
-                learning_rate = schedule.apply(optimizer, step)
-                optimizer.zero_grad(set_to_none=True)
+                sample_count = len(images)
+                weight = sample_count / group_target_samples
                 with autocast(args):
                     auxiliary = model(images, 150.0, 0.15, return_aux=True, count_mode="sample", loss_reduction="mean")
                     loss, diagnostics = count_objective(auxiliary, args, baseline_state)
                 if not torch.isfinite(loss):
                     raise FloatingPointError(f"Non-finite training loss at step {step}")
-                scaler.scale(loss).backward()
+                scaler.scale(loss * weight).backward()
+                # Retain only detached per-image rewards and scalar diagnostics.
+                # Each microbatch graph is released by its own backward call.
+                group_rewards.append(auxiliary["reconstruction_loss_per_image"].detach())
+                group_objective += float(loss.detach()) * weight
+                for name, value in diagnostics.items():
+                    value = float(value.detach())
+                    if name == "sampled_count_min":
+                        group_diagnostics[name] = min(group_diagnostics.get(name, math.inf), value)
+                    elif name == "sampled_count_max":
+                        group_diagnostics[name] = max(group_diagnostics.get(name, -math.inf), value)
+                    else:
+                        group_diagnostics[name] = group_diagnostics.get(name, 0.0) + value * weight
+                if "visible_mse" in auxiliary:
+                    group_visible_mse = (group_visible_mse or 0.0) + float(auxiliary["visible_mse"].detach().float().mean()) * weight
+                if "masked_mse" in auxiliary:
+                    group_masked_mse = (group_masked_mse or 0.0) + float(auxiliary["masked_mse"].detach().float().mean()) * weight
+                group_samples += sample_count
+                group_microbatches += 1
+                next_batch += 1
+                del images, auxiliary, loss, diagnostics
+                if group_microbatches < group_target_microbatches:
+                    continue
+                if group_samples != group_target_samples:
+                    raise RuntimeError("Physical microbatch sample count differs from the planned optimizer group")
                 scaler.unscale_(optimizer)
                 # Infinite max_norm checks finite gradients without changing their scale.
                 torch.nn.utils.clip_grad_norm_(model.parameters(), float("inf"), error_if_nonfinite=True)
                 intensity_gradients = [parameter.grad.detach().float().norm() for name, parameter in model.named_parameters()
                     if name.startswith("intensity_head.") and parameter.grad is not None]
-                intensity_gradient_norm = torch.stack(intensity_gradients).norm() if intensity_gradients else loss.new_zeros(())
+                intensity_gradient_norm = float(torch.stack(intensity_gradients).norm()) if intensity_gradients else 0.0
                 scaler.step(optimizer)
                 scaler.update()
-                update_baseline(baseline_state, auxiliary["reconstruction_loss_per_image"], args.baseline_decay)
+                update_baseline(baseline_state, torch.cat(group_rewards), args.baseline_decay)
+                completed_group_microbatches = group_microbatches
+                group_microbatches = 0
+                group_rewards.clear()
                 step += 1
-                next_batch += 1
-                rolling_sum += float(diagnostics["reconstruction_loss"].detach()) * len(images)
-                rolling_count += len(images)
+                rolling_sum += group_diagnostics["reconstruction_loss"] * group_samples
+                rolling_count += group_samples
                 if step == 1 or step % args.log_every == 0:
                     elapsed = time.monotonic() - rolling_time
                     fields = dict(step=step, epoch=epoch, batch=next_batch,
+                        physical_microbatch_size=args.batch_size, gradient_accumulation=args.gradient_accumulation,
+                        effective_batch_size=effective_batch_size, optimizer_group_samples=group_samples,
+                        optimizer_group_microbatches=completed_group_microbatches,
                         learning_rate=learning_rate,
                         train_mse=rolling_sum / rolling_count,
                         samples_per_second=rolling_count / max(elapsed, 1e-9),
-                        objective=float(loss.detach()),
+                        objective=group_objective,
                         intensity_gradient_norm=float(intensity_gradient_norm),
+                        intensity_reader_grad_norm=parameter_gradient_norm(model, "intensity_reader.") if args.model_stage != "legacy" else None,
+                        query_reader_grad_norm=parameter_gradient_norm(model, "query_reader.") if args.model_stage == "dual_ca" else None,
+                        visible_mse=group_visible_mse, masked_mse=group_masked_mse,
                         cuda_peak_allocated_mib=torch.cuda.max_memory_allocated(device) / 2 ** 20 if device.type == "cuda" else 0,
                         cuda_peak_reserved_mib=torch.cuda.max_memory_reserved(device) / 2 ** 20 if device.type == "cuda" else 0,
-                        **{name: float(value.detach()) for name, value in diagnostics.items() if name != "reconstruction_loss"})
+                        **{name: value for name, value in group_diagnostics.items() if name != "reconstruction_loss"})
                     event("train", **fields)
                     writer.writerow(dict(time=utc_now(), **fields))
                     rolling_sum, rolling_count, rolling_time = 0.0, 0, time.monotonic()
@@ -596,8 +731,11 @@ def train(args, outdir, event):
         if last_val_step != step:
             validation_now()
         checkpoint_now()
-        receipt = dict(status="completed", variant="intensity_poisson_dynamic_queries_v1", finished_at=utc_now(), step=step,
+        receipt = dict(status="completed", model_stage=args.model_stage, model_format_version=MODEL_FORMAT_VERSION,
+            variant=model_variant(args.model_stage), finished_at=utc_now(), step=step,
             full_epochs_completed=epoch, next_batch=next_batch, requested_epochs=args.epochs,
+            physical_microbatch_size=args.batch_size, gradient_accumulation=args.gradient_accumulation,
+            effective_batch_size=effective_batch_size,
             max_steps=args.max_steps, train_limit=args.train_limit,
             execution_kind="bounded_training_probe" if args.max_steps or args.train_limit else "full_selected_training",
             duration_seconds=time.monotonic() - start_time, best_val_mse=best_val,
@@ -605,7 +743,7 @@ def train(args, outdir, event):
             last_validation=last_validation, validation_is_subset=len(val_data) < 19867,
             fixed_query_bank=False, count_distribution=manifest["count_distribution"],
             count_baseline_state=dict(baseline_state),
-            test_used=False, source_commit=commit, upstream_commit=UPSTREAM_COMMIT,
+            test_used=False, upstream_commit=commit,
             checkpoint=str((outdir / "last.pt").resolve()),
             checkpoint_sha256=sha256(outdir / "last.pt"), source_sha256=config["source_sha256"])
         atomic_json(outdir / "completion.json", receipt)

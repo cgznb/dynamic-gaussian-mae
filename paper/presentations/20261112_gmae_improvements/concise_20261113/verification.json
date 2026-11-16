@@ -1,0 +1,20 @@
+{
+  "slides": 11,
+  "pdf_pages": 11,
+  "all_slides_have_notes": true,
+  "formula_images": 2,
+  "missing_text": [],
+  "text_outside_page": [],
+  "replacement_glyph_pages": [],
+  "text_box_spills": [],
+  "files": {
+    "GMAE_当前改进_精简汇报_20261113.pptx": {
+      "bytes": 176103,
+      "sha256": "6076790213a105c18e70a0ea1c7030774197d991fb0351738c35a46c4d1692ea"
+    },
+    "GMAE_当前改进_精简汇报_20261113.pdf": {
+      "bytes": 504096,
+      "sha256": "15390bf786872ce0669db5fbf4f5cc9b55a014019f161834f054fd7a111c70db"
+    }
+  }
+}

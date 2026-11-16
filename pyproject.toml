@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dynamic-gaussian-mae"
-version = "0.1.0"
-description = "Intensity-driven Gaussian masked autoencoders with variable cardinality"
+version = "0.2.0"
+description = "Dynamic Gaussian masked autoencoders with spatial attention and gain control"
 readme = "README.md"
 requires-python = ">=3.10,<3.11"
 license = {file = "LICENSE"}
@@ -19,5 +19,5 @@ dependencies = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["src", "training"]
-namespaces = false
+include = ["src", "training", "repro"]
+namespaces = true

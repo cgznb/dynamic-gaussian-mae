@@ -2,7 +2,24 @@
 
 基于空间强度场的动态高斯 Masked Autoencoder。模型从可见图像特征预测高斯数量与空间分配，再通过共享网络生成每个高斯的 Query，用可微 Gaussian Splatting 重建图像。
 
-本项目基于 [Darshan Makwana 的 Gaussian MAE 实现](https://github.com/darshanmakwana412/gaussian-mae)，保留固定 Query 基线，并加入 `IntensityGMAE`。训练配方借鉴 Gaussian MAE 论文，在 CelebA 上进行重建实验；这里不声称完成论文的 ImageNet 复现，也不将代码发布视为模型效果提升的证据。
+本项目基于 [Darshan Makwana 的 Gaussian MAE 实现](https://github.com/darshanmakwana412/gaussian-mae)，保留固定 Query 基线，并加入 `IntensityGMAE`、空间交叉注意力和收益驱动的高斯追加。训练配方借鉴 Gaussian MAE 论文，在 CelebA 上进行重建实验；这里不声称完成论文的 ImageNet 复现，也不将代码发布视为模型效果提升的证据。
+
+## 2026-11-16 开发版同步
+
+`main` 已合并开发提交 `33fd0ad`、`c8b7644`、`bc7a674`，并保留最初发布提交 `1176648` 的历史。当前代码与报告入口如下：
+
+| 内容 | 入口 |
+| --- | --- |
+| S1/S2 空间交叉注意力、阶段迁移与恢复 | [空间注意力说明](docs/SPATIAL_ATTENTION.md) |
+| S3 收益预测、确定性追加与闭环评价 | [收益预测器说明](docs/GAIN_PREDICTOR.md) |
+| 联合 S1/S2/S3 训练 | [联合训练版本](versions/joint_s123_20261110/) |
+| 固定学习率阶段训练 | [启动脚本](scripts/launch_spatial_fixed_lr.sh) |
+| 固定高斯数量对照 | [固定数量版本](versions/fixed_count_b_20261115/README_ZH.md) |
+| CelebA 冻结编码器下游评估 | [初始套件](versions/downstream_celeba_20261112/README_ZH.md)、[遮挡与检索扩展](versions/downstream_extended_20261113/README_ZH.md) |
+| 联合模型与特征读取对照 | [联合模型套件](versions/downstream_joint_b_20261115/README_ZH.md)、[读取方式套件](versions/downstream_readouts_20261115/README_ZH.md) |
+| 技术报告、演示文稿与分析脚本 | [演示文稿](paper/presentations/)、[报告分析脚本](paper/training_reports/) |
+
+下文的动态数量示例使用 `legacy` 模式；S1/S2/S3 和独立实验版本请使用上表的对应入口。`versions/` 与 `repro/` 中的实验快照保留原始路径配置，使用前需按各自说明配置数据、检查点和输出目录。各次实验的状态说明与结果保留其记录时点，不代表所有实验采用相同训练预算。
 
 ## 改进内容
 
@@ -30,8 +47,11 @@ scripts/
   setup_env.sh              # 安装固定版本环境
   create_initialization.py  # 为成对实验创建共享随机初始化
   verify_cuda.py            # 实际 CUDA 渲染与反向传播检查
-tests/                     # 数学、模型与断点恢复的 CPU 检查
-docs/                      # 方法、来源和 GitHub 上传说明
+tests/                     # 数学、空间模型、收益控制与断点恢复检查
+repro/                     # 原实验训练入口、调度器与复现工具
+versions/                  # 联合训练、固定数量与下游评估的独立版本
+paper/                     # 已提交的演示文稿与报告分析脚本
+docs/                      # 方法、阶段训练、来源和上传说明
 ```
 
 ## 安装
@@ -136,9 +156,13 @@ update_baseline(baseline_state, aux["reconstruction_loss_per_image"], decay=0.95
 CUDA_VISIBLE_DEVICES="" python tests/intensity_math_checks.py
 CUDA_VISIBLE_DEVICES="" python tests/intensity_model_checks.py
 CUDA_VISIBLE_DEVICES="" python tests/runner_checks.py
+CUDA_VISIBLE_DEVICES="" python tests/spatial_reader_checks.py
+CUDA_VISIBLE_DEVICES="" python tests/spatial_model_checks.py
+CUDA_VISIBLE_DEVICES="" python tests/gain_checks.py
+CUDA_VISIBLE_DEVICES="" python tests/gain_runner_checks.py
 ```
 
-数学检查使用枚举和有限差分校验条件 Poisson 概率与梯度；模型检查使用替代渲染器；训练器检查使用小型合成数据和模型验证学习率、随机数状态及断点恢复。它们不验证实际 CUDA 渲染质量，也不构成模型效果评估。实际渲染检查使用 `python scripts/verify_cuda.py`。
+数学检查使用枚举和有限差分校验条件 Poisson 概率与梯度；模型检查使用替代渲染器；训练器检查使用小型合成数据和模型验证参数迁移、随机数状态及断点恢复。各独立版本还包含自己的 `tests/`。这些检查不验证实际 CUDA 渲染质量，也不构成模型效果评估。实际渲染检查使用 `python scripts/verify_cuda.py`。
 
 本次发布整理的检查结果与范围见 [VALIDATION.md](docs/VALIDATION.md)。
 
