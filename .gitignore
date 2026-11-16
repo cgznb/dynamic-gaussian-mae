@@ -14,6 +14,10 @@ __pycache__/
 !/paper/training_reports/**/
 !/paper/training_reports/**/*.py
 
+# Local presentation renderer state and large generated experiment snapshots.
+/paper/presentations/**/.lo-profile/
+/paper/presentations/**/evidence_snapshot.json
+
 # C extensions
 *.so
 

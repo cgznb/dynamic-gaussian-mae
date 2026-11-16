@@ -1,0 +1,17 @@
+{
+  "slides": 36,
+  "pdf_pages": 36,
+  "all_slides_have_speaker_notes": true,
+  "missing_or_reordered_text": [],
+  "text_outside_page": [],
+  "files": {
+    "GMAE_当前改进_详细技术汇报_20261112.pptx": {
+      "bytes": 524690,
+      "sha256": "91c0ab298313a9d523d2d286ffa85b7d32a3d3c03775196cfed971d7e544da13"
+    },
+    "GMAE_当前改进_详细技术汇报_20261112.pdf": {
+      "bytes": 1233096,
+      "sha256": "2c4408899e22af3fb1e869eec73911dab1aad68b8522ffa0cfdd4d7e9742960e"
+    }
+  }
+}
