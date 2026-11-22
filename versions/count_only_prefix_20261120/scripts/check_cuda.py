@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Real CUDA gradient checks and worst-case K capacity; guarded-launch use only."""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import gc
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--max-gaussians', type=int, choices=[512, 1024], required=True)
+    parser.add_argument('--capacity-batch-size', type=int, default=32)
+    parser.add_argument('--gradient-accumulation', type=int, default=1)
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error('output receipt must be new')
+    if args.capacity_batch_size < 1 or args.gradient_accumulation < 1:
+        parser.error('batch and accumulation must be positive')
+    binding = os.environ.get('CUDA_VISIBLE_DEVICES', '')
+    if not binding.startswith('GPU-') or ',' in binding:
+        raise SystemExit('Use launch_2gpu.sh with one UUID-bound GPU per worker')
+    import torch
+    import gsplat
+    from src.count_only_gmae import CountOnlyGMAE
+    from training import train_dynamic as trainer
+    from run_2gpu import atomic_json, digest, now
+    torch.set_num_threads(4)
+    if torch.cuda.device_count() != 1 or not torch.cuda.is_bf16_supported():
+        raise RuntimeError('Exactly one visible BF16-capable GPU is required')
+    device = torch.device('cuda:0')
+    torch.cuda.set_device(device)
+    torch.cuda.set_per_process_memory_fraction(.75, device)
+    reports = []
+    for precision, capacity in [('fp32', False), ('bf16', False), ('bf16', True)]:
+        torch.manual_seed(44)
+        torch.cuda.reset_peak_memory_stats(device)
+        started = time.monotonic()
+        if capacity:
+            model_args = trainer.arguments(['--image-dir', str(ROOT), '--partition-file', str(ROOT / 'unused'),
+                '--outdir', str(args.output.parent), '--max-gaussians', str(args.max_gaussians)])
+            model = trainer.build_model(model_args)
+            batch, maximum, accumulation = args.capacity_batch_size, args.max_gaussians, args.gradient_accumulation
+            focal_length = 150.0
+        else:
+            model = CountOnlyGMAE(image_size=(32, 32), patch_size=8,
+                encoder_dim=32, encoder_depth=1, encoder_heads=4, encoder_dim_head=8,
+                decoder_dim=32, decoder_depth=1, decoder_heads=4, decoder_dim_head=8,
+                dropout=0, masking_ratio=.75, intensity_grid=(2, 2), initial_expected_count=8,
+                max_gaussians=16, reader_heads=4)
+            batch, maximum, accumulation, focal_length = 2, 16, 1, 16.0
+        model = model.to(device).train()
+        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, betas=(.9, .95), weight_decay=.05)
+        objective_args = argparse.Namespace(count_cost=.001, reference_budget=512.)
+        baseline = dict(value=.2, updates=1)
+        reader_seen, gradient_records = False, []
+        for update in range(1 if capacity else 3):
+            optimizer.zero_grad(set_to_none=True)
+            rewards = []
+            for _ in range(accumulation):
+                images = torch.rand(batch, 3, *model.image_size, device=device)
+                forced = torch.full((batch,), maximum, device=device, dtype=torch.long) if capacity else None
+                amp = torch.autocast('cuda', dtype=torch.bfloat16) if precision == 'bf16' else contextlib.nullcontext()
+                with amp:
+                    aux = model(images, focal_length=focal_length, return_aux=True,
+                                return_imgs=True, forced_counts=forced)
+                    objective, _ = trainer.count_objective(aux, objective_args, baseline)
+                if not torch.isfinite(objective) or not torch.isfinite(aux['reconstructions']).all():
+                    raise FloatingPointError('Nonfinite real CUDA forward')
+                if not torch.equal(aux['valid_gaussian_mask'].sum(-1), aux['counts']):
+                    raise AssertionError('Prefix mask differs from total K')
+                (objective / accumulation).backward()
+                rewards.append(aux['reconstruction_loss_per_image'].detach())
+                measured_mse = float(aux['reconstruction_loss_per_image'].mean())
+                counts = aux['counts'].tolist()
+                del aux, objective, images
+            torch.nn.utils.clip_grad_norm_(model.parameters(), float('inf'), error_if_nonfinite=True)
+            norms = {label: trainer.parameter_gradient_norm(model, prefix) for label, prefix in
+                     [('query', 'gaussian_tokens'), ('count_head', 'intensity_head.'), ('reader', 'intensity_reader.')]
+            }
+            if norms['query'] <= 0 or norms['count_head'] <= 0:
+                raise AssertionError(f'Missing real-renderer query/count gradients: {norms}')
+            reader_seen |= norms['reader'] > 0
+            gradient_records.append(dict(update=update+1, **norms))
+            optimizer.step()
+            trainer.update_baseline(baseline, torch.cat(rewards), .95)
+        if not capacity and not reader_seen:
+            raise AssertionError('S1 reader remained gradient-free through all updates')
+        torch.cuda.synchronize(device)
+        reports.append(dict(precision=precision,
+            kind='forced_maximum_K_capacity' if capacity else 'three_update_smoke',
+            batch=batch, maximum=maximum, gradient_accumulation=accumulation,
+            counts=counts, mse=measured_mse, gradients=gradient_records,
+            peak_allocated_mib=torch.cuda.max_memory_allocated(device)/2**20,
+            peak_reserved_mib=torch.cuda.max_memory_reserved(device)/2**20,
+            elapsed_seconds=time.monotonic()-started))
+        del model, optimizer, rewards
+        gc.collect()
+        torch.cuda.empty_cache()
+    receipt = dict(status='passed_real_cuda_checks', created_at=now(), gpu_uuid=binding,
+        query_bank_capacity=args.max_gaussians, source_root=str(ROOT),
+        source_sha256={name: digest(ROOT/name) for name in trainer.SOURCE_FILES},
+        torch=str(torch.__version__), gsplat=getattr(gsplat, '__version__', 'unknown'),
+        checks=reports, formal_training_started=False,
+        scope='FP32/BF16 small real-renderer gradients and BF16 production-size maximum-K capacity')
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    atomic_json(args.output, receipt)
+    print(json.dumps(receipt, indent=2))
+
+
+if __name__ == '__main__':
+    main()

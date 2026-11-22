@@ -1,0 +1,193 @@
+{
+  "boundary": "Real frozen tensors and production branch contract, CPU only; no model forward or CUDA allocation.",
+  "chains": {
+    "b_countcost0": {
+      "best_val": 0.0063903864356689155,
+      "checkpoint_sha256": "6d462a456618c0865f46cb75831301f9ac49b7453032ded8d8eeceeb3a880e6a",
+      "cuda_initialized": false,
+      "cumulative_epochs": 200,
+      "finite_adamw_slots": 212,
+      "finite_model_tensors": 212,
+      "full_model_forward_executed": false,
+      "gradient_accumulation": 1,
+      "new_early_stopping_policy": {
+        "initial_best": 0.0063903864356689155,
+        "min_delta": 0.0,
+        "patience": 10,
+        "reset_bad_epochs": true
+      },
+      "new_lr": 5e-05,
+      "new_val_every": 0,
+      "parent": "/projects/xts0030/public/cxx/planned_tasks/gmae_legacy_b_batch32_halflr_20261120/parents/b_countcost0_best.pt",
+      "parent_early_stopping": {
+        "bad_epochs": 1,
+        "best": 0.006399352801963687,
+        "best_epoch": 100,
+        "format_version": 1,
+        "last_epoch": 101,
+        "min_delta": 0.0,
+        "patience": 10
+      },
+      "parent_lr": 0.0001,
+      "parent_val_every": 1000,
+      "physical_batch_size": 32,
+      "production_branch_validator_passed": true,
+      "protected_parent_unchanged": true,
+      "rejected_config_changes": {
+        "batch_size": "Best-LR branch requires unchanged batch_size",
+        "epochs": "Best-LR branch requires unchanged epochs",
+        "fixed_gaussians": "Best-LR branch requires unchanged fixed_gaussians",
+        "lr": "Best-LR branch requires exactly half the constant LR and count_cost=0",
+        "val_every": "Best-LR branch requires unchanged val_every",
+        "val_seed": "Best-LR branch requires unchanged val_seed"
+      },
+      "remaining_optimizer_updates": 502400,
+      "sampler_state": {
+        "batch_size": 32,
+        "effective_batch_size": 32,
+        "epoch": 101,
+        "gradient_accumulation": 1,
+        "next_batch": 1213,
+        "seed": 44,
+        "train_names_sha256": "22a877af7eb7a0a00afddbb08ecefa2f376b43cc95696e369e05c949847b691a"
+      },
+      "starting_epoch": 101,
+      "starting_epoch_fraction": 101.23845095341065,
+      "starting_next_batch": 1213,
+      "starting_step": 515000,
+      "status": "passed",
+      "validation_frequency": "once_per_completed_epoch"
+    },
+    "b_fixed1024": {
+      "best_val": 0.006294471386354417,
+      "checkpoint_sha256": "77da57e0b53204be0e4fe7b2286f2fc70ff1c28123331c9ecfdcff6bd3991291",
+      "cuda_initialized": false,
+      "cumulative_epochs": 200,
+      "finite_adamw_slots": 212,
+      "finite_model_tensors": 212,
+      "full_model_forward_executed": false,
+      "gradient_accumulation": 1,
+      "new_early_stopping_policy": {
+        "initial_best": 0.006294471386354417,
+        "min_delta": 0.0,
+        "patience": 10,
+        "reset_bad_epochs": true
+      },
+      "new_lr": 5e-05,
+      "new_val_every": 0,
+      "parent": "/projects/xts0030/public/cxx/planned_tasks/gmae_legacy_b_batch32_halflr_20261120/parents/b_fixed1024_best.pt",
+      "parent_early_stopping": {
+        "bad_epochs": 0,
+        "best": 0.006321051856502891,
+        "best_epoch": 102,
+        "format_version": 1,
+        "last_epoch": 102,
+        "min_delta": 0.0,
+        "patience": 10
+      },
+      "parent_lr": 0.0001,
+      "parent_val_every": 1000,
+      "physical_batch_size": 32,
+      "production_branch_validator_passed": true,
+      "protected_parent_unchanged": true,
+      "rejected_config_changes": {
+        "batch_size": "Best-LR branch requires unchanged batch_size",
+        "epochs": "Best-LR branch requires unchanged epochs",
+        "fixed_gaussians": "Best-LR branch requires unchanged fixed_gaussians",
+        "lr": "Best-LR branch requires exactly half the constant LR and count_cost=0",
+        "val_every": "Best-LR branch requires unchanged val_every",
+        "val_seed": "Best-LR branch requires unchanged val_seed"
+      },
+      "remaining_optimizer_updates": 497400,
+      "sampler_state": {
+        "batch_size": 32,
+        "effective_batch_size": 32,
+        "epoch": 102,
+        "gradient_accumulation": 1,
+        "next_batch": 1126,
+        "seed": 44,
+        "train_names_sha256": "22a877af7eb7a0a00afddbb08ecefa2f376b43cc95696e369e05c949847b691a"
+      },
+      "starting_epoch": 102,
+      "starting_epoch_fraction": 102.2213485354826,
+      "starting_next_batch": 1126,
+      "starting_step": 520000,
+      "status": "passed",
+      "validation_frequency": "once_per_completed_epoch"
+    },
+    "b_fixed512": {
+      "best_val": 0.0062227866146713495,
+      "checkpoint_sha256": "209dff15863b004355ff967c8504c6cb8042a387ce04fe06d8bf7c30648ee323",
+      "cuda_initialized": false,
+      "cumulative_epochs": 200,
+      "finite_adamw_slots": 212,
+      "finite_model_tensors": 212,
+      "full_model_forward_executed": false,
+      "gradient_accumulation": 1,
+      "new_early_stopping_policy": {
+        "initial_best": 0.0062227866146713495,
+        "min_delta": 0.0,
+        "patience": 10,
+        "reset_bad_epochs": true
+      },
+      "new_lr": 5e-05,
+      "new_val_every": 0,
+      "parent": "/projects/xts0030/public/cxx/planned_tasks/gmae_legacy_b_batch32_halflr_20261120/parents/b_fixed512_best.pt",
+      "parent_early_stopping": {
+        "bad_epochs": 3,
+        "best": 0.006267972989007831,
+        "best_epoch": 176,
+        "format_version": 1,
+        "last_epoch": 179,
+        "min_delta": 0.0,
+        "patience": 10
+      },
+      "parent_lr": 0.0001,
+      "parent_val_every": 1000,
+      "physical_batch_size": 32,
+      "production_branch_validator_passed": true,
+      "protected_parent_unchanged": true,
+      "rejected_config_changes": {
+        "batch_size": "Best-LR branch requires unchanged batch_size",
+        "epochs": "Best-LR branch requires unchanged epochs",
+        "fixed_gaussians": "Best-LR branch requires unchanged fixed_gaussians",
+        "lr": "Best-LR branch requires exactly half the constant LR and count_cost=0",
+        "val_every": "Best-LR branch requires unchanged val_every",
+        "val_seed": "Best-LR branch requires unchanged val_seed"
+      },
+      "remaining_optimizer_updates": 103400,
+      "sampler_state": {
+        "batch_size": 32,
+        "effective_batch_size": 32,
+        "epoch": 179,
+        "gradient_accumulation": 1,
+        "next_batch": 3427,
+        "seed": 44,
+        "train_names_sha256": "22a877af7eb7a0a00afddbb08ecefa2f376b43cc95696e369e05c949847b691a"
+      },
+      "starting_epoch": 179,
+      "starting_epoch_fraction": 179.67367800275213,
+      "starting_next_batch": 3427,
+      "starting_step": 914000,
+      "status": "passed",
+      "validation_frequency": "once_per_completed_epoch"
+    }
+  },
+  "checked_at": "2026-11-20T02:38:53.596673+00:00",
+  "errors": 0,
+  "failures": 0,
+  "gpu_capacity_profiled": false,
+  "gpu_training_started": false,
+  "source_sha256": {
+    "repro/paper_schedule.py": "c82d23a02270c8e9b379eab578ff19b6e2cc6f628189d2a470cb1508e827b9c6",
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/intensity_gmae.py": "05d02ef2ecc4a55f17a23aef8bb91739a25d0dba880df1676c7ada1effeb01a0",
+    "src/spatial_gmae.py": "c3fb11f24b45b62784916e308c114712c96ae998637ec1c7cf180b5a9d9eff70",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "training/checkpoint_loading.py": "b778d7a194fefc5af303a472b19bf7d7e9451ffd37d9d8deb50a2a085d9610bf",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "training/train_dynamic.py": "aeefed49699c059bb1d4da0b4d27ae74f0172942591fce31c48de6a90f494791"
+  },
+  "status": "passed",
+  "tests_run": 3
+}

@@ -1,0 +1,178 @@
+{
+  "boundary": "CPU only; real parent metadata/tensors, tiny mocked-renderer training, synthetic controller/GPU fixtures. Real capacity checks run only at launch.",
+  "checked_at": "2026-11-20T02:39:09.622758+00:00",
+  "checks": [
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/epoch_validation_checks.py"
+      ],
+      "elapsed_seconds": 3.65,
+      "exit_code": 0,
+      "log": "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/validation/cpu_epoch_only/epoch_validation_checks.log",
+      "log_sha256": "9fb85c4f013a6a8cc71ffb44bb6f3a39de9e533da484366ac6f436c50b1489f5",
+      "output": "test_bounded_epoch_only_probe_does_not_invent_mid_epoch_validation (__main__.EpochValidationChecks) ... ok\ntest_branch_preserves_parent_best_and_resets_epoch_patience (__main__.EpochValidationChecks) ... ok\ntest_branch_rejects_unrequested_interval_and_scientific_changes (__main__.EpochValidationChecks) ... ok\ntest_epoch_only_has_no_startup_interval_or_duplicate_final_validation (__main__.EpochValidationChecks) ... ok\ntest_fixed_count_parent_and_resume_keep_legacy_checkpoint_identity (__main__.EpochValidationChecks) ... ok\ntest_interrupted_branch_is_identical_and_never_validates_at_resume (__main__.EpochValidationChecks) ... ok\ntest_legacy_positive_interval_keeps_initial_and_periodic_checks (__main__.EpochValidationChecks) ... ok\ntest_zero_interval_cli_and_negative_rejection (__main__.EpochValidationChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.536s\n\nOK\n",
+      "status": "passed",
+      "unit_tests": 8
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/halflr_b32_suite_checks.py"
+      ],
+      "elapsed_seconds": 2.133,
+      "exit_code": 0,
+      "log": "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/validation/cpu_epoch_only/halflr_b32_suite_checks.log",
+      "log_sha256": "8cf6f96edafce39357e4e3249ee91aaccc5362aad0bbfe5d8652775733b2647a",
+      "output": "test_controller_retry_replaces_branch_flag_with_resume (__main__.HalfLRBatch32SuiteChecks) ... ok\ntest_device_count_duplicates_and_missing_telemetry_are_rejected (__main__.HalfLRBatch32SuiteChecks) ... ok\ntest_first_execution_rebinds_only_gpu_fields_and_preserves_plans (__main__.HalfLRBatch32SuiteChecks) ... ok\ntest_frozen_parent_metadata_keeps_batch32_recipe (__main__.HalfLRBatch32SuiteChecks) ... ok\ntest_groups_metadata_default_output_and_cumulative_budget (__main__.HalfLRBatch32SuiteChecks) ... ok\ntest_output_collision_and_checkpoint_block_rebinding (__main__.HalfLRBatch32SuiteChecks) ... ok\ntest_plans_parse_in_real_trainer_and_profiler (__main__.HalfLRBatch32SuiteChecks) ... ok\ntest_terminal_total_requires_all_members_of_the_selected_group (__main__.HalfLRBatch32SuiteChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.163s\n\nOK\n",
+      "status": "passed",
+      "unit_tests": 8
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/real_parent_checks.py",
+        "--output",
+        "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/real_parent_validation.json"
+      ],
+      "elapsed_seconds": 6.275,
+      "exit_code": 0,
+      "log": "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/validation/cpu_epoch_only/real_parent_checks.log",
+      "log_sha256": "d7d084882244cb6a8b002ebf436d4b318d199d174ce3888ab79aedcd3fd8ca4f",
+      "output": "test_dynamic_parent (__main__.FrozenParentChecks) ... ok\ntest_fixed1024_parent (__main__.FrozenParentChecks) ... ok\ntest_fixed512_parent (__main__.FrozenParentChecks) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 4.331s\n\nOK\n",
+      "status": "passed",
+      "unit_tests": 3
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/runner_checks.py"
+      ],
+      "elapsed_seconds": 3.132,
+      "exit_code": 0,
+      "log": "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/validation/cpu_epoch_only/runner_checks.log",
+      "log_sha256": "8f7903ee51ef1fbf2edfba478d8448b31f24664f6f469a50e7bdff4c9e8a1304",
+      "output": "{\n  \"status\": \"passed\",\n  \"migration\": {\n    \"status\": \"passed\",\n    \"shared_tensor_identity\": true,\n    \"trained_dynamic_transfer\": true,\n    \"obsolete_keys_recorded\": true,\n    \"malformed_key_shape_stage_rejected_before_mutation\": true,\n    \"s1_to_s2_shared_exact_and_query_reader_copied_independent\": true,\n    \"s2_wrong_source_or_config_rejected\": true\n  },\n  \"runner\": {\n    \"status\": \"passed\",\n    \"exact_model_optimizer_scaler_rng_sampler_schedule_resume\": true,\n    \"reader_config_and_cross_stage_resume_rejected\": true,\n    \"fixed_validation_rng_isolation\": true,\n    \"invalid_stage_initialization_and_cli_rejected\": true,\n    \"synthetic_training_steps\": 6\n  },\n  \"boundary\": \"CPU tiny parameter models and mock renderer-free runner; no training efficacy claim\"\n}\n",
+      "status": "passed",
+      "unit_tests": null
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/earlystop_dynamic_checks.py"
+      ],
+      "elapsed_seconds": 3.892,
+      "exit_code": 0,
+      "log": "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/validation/cpu_epoch_only/earlystop_dynamic_checks.log",
+      "log_sha256": "2d7103a67fb5ae0e42e412213eea9308edc90fe8c2bd769d0ef70a8f89add5f9",
+      "output": "{\n  \"status\": \"passed\",\n  \"patience_counts_completed_epochs_only\": true,\n  \"interrupted_resume_retains_patience_and_model_state\": true,\n  \"completed_fixed_lr_extension_preserves_optimizer_rng_ema_sampler\": true,\n  \"inherited_best_preserved_for_next_stage\": true,\n  \"parent_source_and_hyperparameter_drift_rejected\": true,\n  \"scratch_dual_readers_both_trainable\": true,\n  \"boundary\": \"CPU fixtures and differentiable mock renderer; no CUDA training\"\n}\n",
+      "status": "passed",
+      "unit_tests": null
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/fixed_count_checks.py"
+      ],
+      "elapsed_seconds": 3.295,
+      "exit_code": 0,
+      "log": "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/validation/cpu_epoch_only/fixed_count_checks.log",
+      "log_sha256": "39e290b0970d68e26a8f33514b4a00ecab8a785e9eaaaf5785d6a370b9f4bb4d",
+      "output": "test_exact_totals_and_reference_likelihood (__main__.FixedCountChecks) ... ok\ntest_fixed_config_rejects_old_initialization_and_cost (__main__.FixedCountChecks) ... ok\ntest_generator_scale_invariance_and_adaptive_allocation (__main__.FixedCountChecks) ... ok\ntest_identical_initial_parameters_across_budgets (__main__.FixedCountChecks) ... ok\ntest_joint_model_uses_no_poisson_and_trains_both_readers (__main__.FixedCountChecks) ... ok\ntest_real_tiny_model_resume_and_budget_mismatch (__main__.FixedCountChecks) ... ok\ntest_score_gradient_equals_exact_expected_loss_gradient (__main__.FixedCountChecks) ... ok\ntest_two_independent_fresh_b_plans (__main__.FixedCountChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.154s\n\nOK\n",
+      "status": "passed",
+      "unit_tests": 8
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/profile_suite_checks.py"
+      ],
+      "elapsed_seconds": 2.114,
+      "exit_code": 0,
+      "log": "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/validation/cpu_epoch_only/profile_suite_checks.log",
+      "log_sha256": "6d3d1dbc13a045f82e50663bff8160a36369122ff26f05cea0899002432f8b95",
+      "output": "CPU suite capacity checks passed: continued S1, scratch joint S1+S2, strict parent contracts\nusage: profile_suite_checks.py [-h] --stage {intensity_ca,dual_ca,gain}\n                               (--checkpoint CHECKPOINT | --from-scratch)\n                               --image-dir IMAGE_DIR --partition-file\n                               PARTITION_FILE --output OUTPUT\n                               [--batch-size BATCH_SIZE]\n                               [--gradient-accumulation GRADIENT_ACCUMULATION]\n                               [--device DEVICE] --memory-fraction\n                               MEMORY_FRACTION [--steps STEPS]\n                               [--max-gaussians MAX_GAUSSIANS]\n                               [--fixed-gaussians FIXED_GAUSSIANS]\n                               [--count-cost COUNT_COST]\n                               [--gain-block-size GAIN_BLOCK_SIZE]\n                               [--gain-max-rounds GAIN_MAX_ROUNDS]\n                               [--gain-candidates GAIN_CANDIDATES]\n                               [--threads THREADS] [--seed SEED]\n                               [--gpu-uuid GPU_UUID]\n                               [--profile-name PROFILE_NAME]\n                               [--source-seal-sha256 SOURCE_SEAL_SHA256]\n                               [--command-sha256 COMMAND_SHA256]\nprofile_suite_checks.py: error: --from-scratch requires intensity_ca or dual_ca; gain requires a trained S2 teacher\n",
+      "status": "passed",
+      "unit_tests": null
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/stage_controller_checks.py"
+      ],
+      "elapsed_seconds": 3.273,
+      "exit_code": 0,
+      "log": "/personal_fast_storage/GMAE/versions/legacy_b_batch32_halflr_20261120/validation/cpu_epoch_only/stage_controller_checks.log",
+      "log_sha256": "be7dad4bc12d4a40445cbc49f9c839343a962ce262600c400701f8ef356b7bac",
+      "output": "{\n  \"status\": \"passed\",\n  \"cpu_only\": true,\n  \"synthetic_gpu_inventory\": true,\n  \"wait_without_child\": true,\n  \"strict_full_receipts_gate_next_stage\": true,\n  \"immutable_selected_best_parent_handoff\": true,\n  \"completed_restart_no_duplicate_child\": true,\n  \"unused_other_job_allocator_reservation_protected\": true,\n  \"source_seal_mutation_rejected\": true,\n  \"same_stage_resume_removes_initialization\": true,\n  \"child_environment_bound\": true,\n  \"live_child_lock_and_orphan_adoption_after_controller_death\": true,\n  \"random_full_model_root_and_later_checkpoint_handoffs\": true,\n  \"test_boundary\": \"Fake stage processes and checkpoint bytes; no CUDA or reconstruction claim\"\n}\n",
+      "status": "passed",
+      "unit_tests": null
+    }
+  ],
+  "counted_unit_tests": 27,
+  "entrypoint_sha256": {
+    "README_ZH.md": "7c3560b21f9f6df261e1e9995ab9c95824df034b75e641597e4faab9b6f5717c",
+    "launch_1gpu.sh": "9d8333e73ba6ee720ddb165a15f7932972cba55807dbff925656f29562642d5c",
+    "launch_2gpu.sh": "fe102f46f7d534e44ca97666a855e46b1e2124049989a0adc6e2566ee41359ff",
+    "source_origin.json": "ea1af4500aaee79cd635baf9778f6478661949438b2b9491740c4338b6e4adde"
+  },
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "gpu_capacity_profiled": false,
+  "gpu_training_started": false,
+  "python": "/personal_fast_storage/GMAE/.venv/bin/python",
+  "python_syntax": "passed (39 files)",
+  "shell_syntax": "passed (both launchers)",
+  "source_sha256": {
+    "prepare_suite.py": "fffeaba60dc09138cef60cfe5c1f944159ba8fe6ea2547c59ae2eb7a6bfea009",
+    "repro/paper_schedule.py": "c82d23a02270c8e9b379eab578ff19b6e2cc6f628189d2a470cb1508e827b9c6",
+    "scripts/eval_gain.py": "7f1c15ad2bdf6f5bf685b93803f83f130af002eb34c1b13789e87e0effa45630",
+    "scripts/legacy_b_batch32_halflr_suite.py": "40f1f84a63fa3acf7e8abee55da281efe779eb2caaa9671482fcf80ea66c459e",
+    "scripts/parent_capture.py": "1bcbbaf5ede1de401982dd66966eb500b36d8b9b56d851721d38681c014fce61",
+    "scripts/plot_spatial_training.py": "c460eb161adc17eba05e2f8e7ac5935db11e53f00b60be3994745ef2cdb3dc43",
+    "scripts/profile_spatial_training.py": "421d68336ba99e2795c2221308fd8ced8e63dfb7b7fb841c8b59821f07a17390",
+    "scripts/run_spatial_stages.py": "f9fda4c8ab35ab1c190e4f7761b622314e1ddb84f6d2ea4ccfeeb544a1c8a814",
+    "scripts/two_gpu_suite.py": "0fb688475de0f123ccceaecadfd3062828ab5ca4523ac787e421ce1a846cd5ff",
+    "scripts/validate_package.py": "08b795c78fc4c1f94df79f6798de2b223db7ca06cc562858fcba9fd9ee67d6c1",
+    "scripts/verify_cuda.py": "0c3d685b1cceaed5469232d8d7c135b3a5f65a1894273c93eba5148255c34ec1",
+    "src/gain_controller.py": "410a2f30eaa16f94e99be67e95143b647cae6c221aee8f9b05685e5b472c6090",
+    "src/gain_predictor.py": "0e85b8acbda969f5f92e437253afac4147bed5992ebd8ab6331964980752304c",
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/intensity_gmae.py": "05d02ef2ecc4a55f17a23aef8bb91739a25d0dba880df1676c7ada1effeb01a0",
+    "src/mae.py": "f3728a6caf3edacf91d61bc73933e4672f019dbaadd748c0ee7d68f17f3def75",
+    "src/spatial_gmae.py": "c3fb11f24b45b62784916e308c114712c96ae998637ec1c7cf180b5a9d9eff70",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "tests/accumulation_checks.py": "5762cd64c2f971b3d0539912d4f6cad53c2f0193c72f6280183375ad62765df4",
+    "tests/earlystop_dynamic_checks.py": "14c899fd2f0bedcba84aa9962fb112bb9ec7d088a1a6534446c7c0a690192729",
+    "tests/epoch_validation_checks.py": "24ca27bf7f066855a33bd48b10a38ae086029061e8463532822766ceb65a05f2",
+    "tests/fixed_count_checks.py": "ab2acf73e4cdae6123c9fdb9f29b81dedc82be3206d47d6499ecff49ca6681b7",
+    "tests/gain_checks.py": "b3395a415178e689fb794b01d98845b658407f56e476ff05ae909790ab18b327",
+    "tests/gain_earlystop_checks.py": "43b3ff75a10e7b12b375c4ae183c2574c8e7a749ed0a892d683685fd408491fc",
+    "tests/gain_runner_checks.py": "527104cf30d90ba86ed6dea44aa863dd92b83088d03d807676b1821f09570161",
+    "tests/halflr_b32_suite_checks.py": "c24071556920b7c82a3d7dea989c5c8981d165bd62dfb5d1663b499c408f2bf7",
+    "tests/profile_suite_checks.py": "d25278661da483f21c48f5ed7e51e1feedf0b359a3f7586371c4834b292a11c2",
+    "tests/real_parent_checks.py": "ab6d65bb12bd101ff4fed0e1ca6ed4f46afed891500407b505621bb239702a75",
+    "tests/runner_checks.py": "aa7de65ad647aafc4a9fcfc35cf12a796560e48d0e3b8508e45c76bf0cc1c783",
+    "tests/spatial_model_checks.py": "e9ccc04e13561f0f45dead23941f8d6e211d047ad2302e30949e86d15e8e82d1",
+    "tests/spatial_reader_checks.py": "b4f6e13a8778a0bd58fa1dcf9dd49d2ed33be5548dddf5c962d31c32f0ad442e",
+    "tests/stage_controller_checks.py": "7540c530b1425d0474742b578746a7f8b9019b4f0828009cc007d895664636f3",
+    "tests/two_gpu_suite_checks.py": "0766fe99d39bb00a9b9daad85d7078c82b71573ccdbfed322fe91aeef470b174",
+    "training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "training/checkpoint_loading.py": "b778d7a194fefc5af303a472b19bf7d7e9451ffd37d9d8deb50a2a085d9610bf",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "training/gain_supervision.py": "e7e1d9284f7fd6e4a8736dca494dc357f3be9b1a757b3e9797ce17f3aa0dd461",
+    "training/train_dynamic.py": "aeefed49699c059bb1d4da0b4d27ae74f0172942591fce31c48de6a90f494791",
+    "training/train_gain.py": "dee5f5debe40397ed7059a2dd5aa4086f6aaf3794aa556f2b892826256560e08"
+  },
+  "source_unchanged_during_checks": true,
+  "started_at": "2026-11-20T02:38:41.723892+00:00",
+  "status": "passed",
+  "test_suites": 8,
+  "validation_frequency": "once_per_completed_epoch",
+  "validation_interval_steps": 0
+}

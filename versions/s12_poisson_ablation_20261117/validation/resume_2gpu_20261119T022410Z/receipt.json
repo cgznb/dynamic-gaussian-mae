@@ -1,0 +1,26 @@
+{
+  "status": "prepared_cpu_verified_not_launched",
+  "checked_at": "2026-11-19T02:24:45.033404+00:00",
+  "checks": {
+    "new_resume_tests": 16,
+    "existing_four_gpu_regression_tests": 8,
+    "existing_admission_tests": 3,
+    "shell_syntax": "passed",
+    "python_syntax": "passed",
+    "help": "passed"
+  },
+  "preflight_status": "checked_no_training_started",
+  "launch_ready": false,
+  "preflight": "preflight.stdout.json",
+  "source_sha256": {
+    "launch_2gpu.sh": "935c61e8dea6b8a88092da917cc51d8d4c572defef6c635462a87c14a4743485",
+    "scripts/resume_2gpu.py": "e65e5c8c37ebae9f806ca8835e611acd78a88433bcff8738ec1e91176c0cacb9",
+    "tests/resume_2gpu_checks.py": "83d9a5f64314e483756319d763d21be8d32e99083453305c301e0798bd853b43",
+    "README_ZH.md": "57974c9ab0c411838c370dd6535fbb54bfb16417f3356eca5d3633142a1f07f5"
+  },
+  "checkpoint_backups": "/projects/xts0030/public/cxx/gaussian_mae/experiments/s12_poisson_ablation_4gpu_20261117/resume_backups/20261119T021900Z/receipt.json",
+  "existing_training_stopped": false,
+  "formal_training_started": false,
+  "cuda_preflight_started": false,
+  "limitation": "Target CUDA/capacity/probe gates run only after old task is stopped and two idle target GPUs are admitted."
+}

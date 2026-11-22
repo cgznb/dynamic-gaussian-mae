@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "tests": 5,
+  "cli_configurations_checked": 4,
+  "source_sha256": {
+    "launch_2gpu.sh": "fde47982c9a97679c78cffbf8e110bf1e66865786be20ed6aa93391ee6f1bb42",
+    "scripts/run_2gpu.py": "79fe627650dde170d78ad6f66ef48643f2da7c6f14d1c6bd4b98903dbe335e44",
+    "tests/two_gpu_transport_checks.py": "50563654ba999639868ee0a195108404297ab1e217600a02fb3daab8070c0920"
+  },
+  "test_command": [
+    "/personal_fast_storage/GMAE/.venv/bin/python",
+    "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/two_gpu_transport_checks.py"
+  ],
+  "test_exit_code": 0,
+  "scope": "CPU fixtures, real CLI parsing and read-only GPU/data preflight",
+  "cuda_check_started": false,
+  "formal_training_started": false
+}

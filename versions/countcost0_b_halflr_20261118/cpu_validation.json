@@ -1,0 +1,120 @@
+{
+  "additional_contract_suites": 4,
+  "boundary": "CPU only: stochastic mock model and real AdamW update/resume oracles, synthetic process/GPU fixtures, real frozen-checkpoint strict model loading; GPU capacity remains to be tested on target allocation.",
+  "branch_unit_tests": 8,
+  "checked_at": "2026-11-18T13:20:35.965997+00:00",
+  "checks": [
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/best_lr_branch_checks.py"
+      ],
+      "exit_code": 0,
+      "output": "test_branch_resume_is_identical_to_uninterrupted_continuation (__main__.BestLrBranchChecks) ... ok\ntest_consumed_horizon_is_rejected (__main__.BestLrBranchChecks) ... ok\ntest_epoch_boundary_selected_checkpoint_can_initialize_and_resume (__main__.BestLrBranchChecks) ... ok\ntest_every_improved_branch_epoch_boundary_checkpoint_is_resumable (__main__.BestLrBranchChecks) ... ok\ntest_first_update_matches_adamw_oracle_with_inherited_moments_and_half_lr (__main__.BestLrBranchChecks) ... ok\ntest_mid_epoch_initial_snapshot_preserves_all_training_state_except_lr_and_patience (__main__.BestLrBranchChecks) ... ok\ntest_no_improvement_preserves_parent_best_and_consumes_new_patience (__main__.BestLrBranchChecks) ... ok\ntest_rejects_non_best_checkpoint_and_unapproved_scientific_changes (__main__.BestLrBranchChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 2.235s\n\nOK\n",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/earlystop_dynamic_checks.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"passed\",\n  \"patience_counts_completed_epochs_only\": true,\n  \"interrupted_resume_retains_patience_and_model_state\": true,\n  \"completed_fixed_lr_extension_preserves_optimizer_rng_ema_sampler\": true,\n  \"inherited_best_preserved_for_next_stage\": true,\n  \"parent_source_and_hyperparameter_drift_rejected\": true,\n  \"scratch_dual_readers_both_trainable\": true,\n  \"boundary\": \"CPU fixtures and differentiable mock renderer; no CUDA training\"\n}\n",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/accumulation_checks.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"passed\",\n  \"accumulated_gradients_equal_full_batch\": true,\n  \"short_microbatch_and_short_optimizer_group_weighted_by_actual_images\": true,\n  \"effective_batch_optimizer_schedule\": true,\n  \"ema_updates_once_per_optimizer_group\": true,\n  \"mid_epoch_resume_model_optimizer_rng_sampler_schedule_exact\": true,\n  \"partial_optimizer_group_resume_rejected\": true,\n  \"boundary\": \"CPU deterministic fixture; stochastic microbatch LOO has different variance than a full-batch estimator\"\n}\n",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/profile_suite_checks.py"
+      ],
+      "exit_code": 0,
+      "output": "usage: profile_suite_checks.py [-h] --stage {intensity_ca,dual_ca,gain}\n                               (--checkpoint CHECKPOINT | --from-scratch)\n                               --image-dir IMAGE_DIR --partition-file\n                               PARTITION_FILE --output OUTPUT\n                               [--batch-size BATCH_SIZE]\n                               [--gradient-accumulation GRADIENT_ACCUMULATION]\n                               [--device DEVICE] --memory-fraction\n                               MEMORY_FRACTION [--steps STEPS]\n                               [--max-gaussians MAX_GAUSSIANS]\n                               [--count-cost COUNT_COST]\n                               [--gain-block-size GAIN_BLOCK_SIZE]\n                               [--gain-max-rounds GAIN_MAX_ROUNDS]\n                               [--gain-candidates GAIN_CANDIDATES]\n                               [--threads THREADS] [--seed SEED]\n                               [--gpu-uuid GPU_UUID]\n                               [--profile-name PROFILE_NAME]\n                               [--source-seal-sha256 SOURCE_SEAL_SHA256]\n                               [--command-sha256 COMMAND_SHA256]\nprofile_suite_checks.py: error: --from-scratch requires intensity_ca or dual_ca; gain requires a trained S2 teacher\nCPU suite capacity checks passed: continued S1, scratch joint S1+S2, strict parent contracts\n",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/stage_controller_checks.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"passed\",\n  \"cpu_only\": true,\n  \"synthetic_gpu_inventory\": true,\n  \"wait_without_child\": true,\n  \"strict_full_receipts_gate_next_stage\": true,\n  \"immutable_selected_best_parent_handoff\": true,\n  \"completed_restart_no_duplicate_child\": true,\n  \"unused_other_job_allocator_reservation_protected\": true,\n  \"source_seal_mutation_rejected\": true,\n  \"same_stage_resume_removes_initialization\": true,\n  \"child_environment_bound\": true,\n  \"live_child_lock_and_orphan_adoption_after_controller_death\": true,\n  \"random_full_model_root_and_later_checkpoint_handoffs\": true,\n  \"test_boundary\": \"Fake stage processes and checkpoint bytes; no CUDA or reconstruction claim\"\n}\n",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "tests/halflr_launcher_checks.py"
+      ],
+      "executed_by": "halflr_launcher agent",
+      "exit_code": 0,
+      "result": "Actual argument parser, source/parent contract, binding and collision, exact GPU admission, controller resume command checks passed; no workers or CUDA launched.",
+      "status": "passed",
+      "tests": 7
+    }
+  ],
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "gpu_capacity_profiled": false,
+  "gpu_training_started": false,
+  "launcher_unit_tests": 7,
+  "package_input_sha256": {
+    "README_ZH.md": "289df144217425c7afdb5139478ca59295789fb76fbd89a10897c37419b72eb0",
+    "launch_1gpu.sh": "df1f22cdd78e4cfedd80d70139b776d2412355daf9ec603c5228438510efd204",
+    "real_parent_validation.json": "36fb016589a37e62ec38e9d0b8ab569903171f4bc225ec07a095e5405cfd0fda",
+    "source_origin.json": "8581bde45bcac0ab25285aa4e5e1d47a846bbbaf98d1aa77eeb8e3084f522da1"
+  },
+  "python_syntax": "passed",
+  "shell_syntax": "passed",
+  "source_sha256": {
+    "prepare_suite.py": "742f8fd9eee156ed78d564f60428025ee03cf08263e757b1b28331510010181f",
+    "repro/paper_schedule.py": "c82d23a02270c8e9b379eab578ff19b6e2cc6f628189d2a470cb1508e827b9c6",
+    "scripts/eval_gain.py": "7f1c15ad2bdf6f5bf685b93803f83f130af002eb34c1b13789e87e0effa45630",
+    "scripts/halflr_suite.py": "5b737df06c427f5f409d49ad61bdd7455a61f6d9971a6b2ce9bba40573e2a51a",
+    "scripts/plot_spatial_training.py": "c460eb161adc17eba05e2f8e7ac5935db11e53f00b60be3994745ef2cdb3dc43",
+    "scripts/profile_spatial_training.py": "77cf9ce70821c26a673e9dca3db32d251673f9d674b4fe4e99e354864345a224",
+    "scripts/run_spatial_stages.py": "4da3bb46b0854c1584fea9b9e5e67f1ef316e6f2a03c01e77b92923cb45eb84b",
+    "scripts/two_gpu_suite.py": "7ae246f5de2a44700c8afb3703dcbdd36a522f31fa023a0cbeac5e3ed0782cd0",
+    "scripts/verify_cuda.py": "0c3d685b1cceaed5469232d8d7c135b3a5f65a1894273c93eba5148255c34ec1",
+    "src/gain_controller.py": "410a2f30eaa16f94e99be67e95143b647cae6c221aee8f9b05685e5b472c6090",
+    "src/gain_predictor.py": "0e85b8acbda969f5f92e437253afac4147bed5992ebd8ab6331964980752304c",
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/intensity_gmae.py": "2d762d18859dfcd98e85720b39f63d803c8509b5513aaca4084717a037d79fbf",
+    "src/mae.py": "f3728a6caf3edacf91d61bc73933e4672f019dbaadd748c0ee7d68f17f3def75",
+    "src/spatial_gmae.py": "924377db78238358d007ba50655a9dfc578286f9b2068eacb1312f31e3c8e77a",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "tests/accumulation_checks.py": "5762cd64c2f971b3d0539912d4f6cad53c2f0193c72f6280183375ad62765df4",
+    "tests/best_lr_branch_checks.py": "2815ce1e3edb20d54bfc10b15801d94e64b2cf5762a99cbd244947ce0048c707",
+    "tests/earlystop_dynamic_checks.py": "14c899fd2f0bedcba84aa9962fb112bb9ec7d088a1a6534446c7c0a690192729",
+    "tests/gain_checks.py": "b3395a415178e689fb794b01d98845b658407f56e476ff05ae909790ab18b327",
+    "tests/gain_earlystop_checks.py": "43b3ff75a10e7b12b375c4ae183c2574c8e7a749ed0a892d683685fd408491fc",
+    "tests/gain_runner_checks.py": "527104cf30d90ba86ed6dea44aa863dd92b83088d03d807676b1821f09570161",
+    "tests/halflr_launcher_checks.py": "30b73331e16d77a50f66276cf4681a0093a9ae7f2b3e68df2afb8ff54e620b86",
+    "tests/profile_suite_checks.py": "d25278661da483f21c48f5ed7e51e1feedf0b359a3f7586371c4834b292a11c2",
+    "tests/runner_checks.py": "aa7de65ad647aafc4a9fcfc35cf12a796560e48d0e3b8508e45c76bf0cc1c783",
+    "tests/spatial_model_checks.py": "f435e852aca83ca950d12fdeba890aa958a22e66b574425b888d10e79b2a42ac",
+    "tests/spatial_reader_checks.py": "b4f6e13a8778a0bd58fa1dcf9dd49d2ed33be5548dddf5c962d31c32f0ad442e",
+    "tests/stage_controller_checks.py": "7540c530b1425d0474742b578746a7f8b9019b4f0828009cc007d895664636f3",
+    "tests/two_gpu_suite_checks.py": "215c6c2d3be6ef62a1c0539bc22106e3ba64d0b4faca371966f958187155fbb7",
+    "training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "training/checkpoint_loading.py": "b778d7a194fefc5af303a472b19bf7d7e9451ffd37d9d8deb50a2a085d9610bf",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "training/gain_supervision.py": "e7e1d9284f7fd6e4a8736dca494dc357f3be9b1a757b3e9797ce17f3aa0dd461",
+    "training/train_dynamic.py": "04aa31c4bdbb558aa5c265555a94b43e5ea39178958f8f3648c381179759dbe4",
+    "training/train_gain.py": "dee5f5debe40397ed7059a2dd5aa4086f6aaf3794aa556f2b892826256560e08"
+  },
+  "status": "passed"
+}

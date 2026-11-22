@@ -1,0 +1,65 @@
+{
+  "status": "passed_cpu_checks_and_read_only_preflight",
+  "recorded_at": "2026-11-20T05:32:35.687187+00:00",
+  "source_root": "/personal_fast_storage/GMAE/versions/count_only_prefix_20261120",
+  "source_sha256": {
+    "README_ZH.md": "c8512c961f2601d8ca3d33225aec00baf3a4fc56d2c4714b2fd488d19bf8439f",
+    "launch_2gpu.sh": "add7b9d6484a7357feab9f35ecbba777889803b01bb4e2552a5ef7692f0f74ae",
+    "repro/paper_schedule.py": "c82d23a02270c8e9b379eab578ff19b6e2cc6f628189d2a470cb1508e827b9c6",
+    "scripts/check_cuda.py": "edbd73d039b61472afc985e69661b1d651b4e6352dad85ef61d98bf1aba7d038",
+    "scripts/run_2gpu.py": "619f2eae72571ed6139cd20e2244d72cdc22f4ce57672ca03338e4612ad26e87",
+    "src/count_only_gmae.py": "81982041d0f21eaf253223cb0286764d2f0c6879edaa694d456d9fedd5ac199f",
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/intensity_gmae.py": "05d02ef2ecc4a55f17a23aef8bb91739a25d0dba880df1676c7ada1effeb01a0",
+    "src/spatial_gmae.py": "c3fb11f24b45b62784916e308c114712c96ae998637ec1c7cf180b5a9d9eff70",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "tests/model_checks.py": "8b4c1abde447915c48e80d6c14089080045b0e4863fa63185a7f4cae19ce1005",
+    "tests/runner_checks.py": "1ac38ef77bce79665630c24e59ef8bca3bf92ddf3b55058d497adbf857e819cc",
+    "training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "training/checkpoint_loading.py": "41f70999ada5581e5f6e41d187d5eeac0e5374f289c13e9f69efe5a715b0c448",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "training/train_dynamic.py": "219f9d43925b0ce9e8a559dc90197ca9f1ed4640a47bb93e4fe64e55efdd955a",
+    "source_origin.json": "1aa7d0aa62413e9f94748981c8c387fff4649382012e5c5c328330558fb14e76"
+  },
+  "checks": {
+    "model_contract_tests": {
+      "passed": 8,
+      "command": "CUDA_VISIBLE_DEVICES=\"\" .venv/bin/python versions/count_only_prefix_20261120/tests/model_checks.py",
+      "scope": "CPU differentiable fixture; includes full 512/1024 factory and initial-parameter comparisons",
+      "rerun_for_default_change": false,
+      "note": "Prior passing model checks; model sources unchanged in this default/cadence update.",
+      "prior_receipt_recorded_at": "2026-11-20T05:20:58.078024+00:00"
+    },
+    "trainer_and_launcher_tests": {
+      "passed": 5,
+      "log": "validation/runner_checks.log",
+      "scope": "CPU synthetic trainer: epoch-end-only validation, no step-zero or mid-epoch final validation, exact resume before/after first validation and at completion, optional periodic mode, capacity mismatch rejection, stale capacity receipt rejection, phase barriers and child cleanup"
+    },
+    "python_syntax": "passed",
+    "bash_syntax": "passed",
+    "original_parent_source_integrity": "all copied parent files unchanged",
+    "read_only_preflight": "preflight_passed_no_training_started"
+  },
+  "query_bank_capacities": [
+    1024,
+    512
+  ],
+  "initial_raw_poisson_rate": 512,
+  "initial_conditioned_expected_counts": {
+    "1024": 512.0,
+    "512": 494.36334228515625
+  },
+  "cuda_check_started": false,
+  "formal_training_started": false,
+  "formal_output_exists": false,
+  "both_gpus_idle_at_preflight": false,
+  "cuda_validation": "deferred to guarded launcher on two idle GPUs; not implied by CPU tests",
+  "training_defaults": {
+    "physical_batch_per_gpu": 32,
+    "gradient_accumulation": 1,
+    "effective_batch_per_run": 32,
+    "val_every": 0,
+    "validation_cadence": "epoch_end_only",
+    "validation_at_start": false
+  }
+}

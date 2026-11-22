@@ -1,0 +1,15 @@
+{
+  "parent": "/personal_fast_storage/GMAE/versions/fixed_count_b_20261115",
+  "parent_sha256": {
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/intensity_gmae.py": "05d02ef2ecc4a55f17a23aef8bb91739a25d0dba880df1676c7ada1effeb01a0",
+    "src/spatial_gmae.py": "c3fb11f24b45b62784916e308c114712c96ae998637ec1c7cf180b5a9d9eff70",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "training/train_dynamic.py": "b766e4a870f854e640b4a40e901ada517beb195881dd24d487f7f6e47bd9ec74",
+    "training/checkpoint_loading.py": "b778d7a194fefc5af303a472b19bf7d7e9451ffd37d9d8deb50a2a085d9610bf",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repro/paper_schedule.py": "c82d23a02270c8e9b379eab578ff19b6e2cc6f628189d2a470cb1508e827b9c6"
+  },
+  "purpose": "S1 total count with original learned Gaussian query prefixes; isolated new lineage"
+}

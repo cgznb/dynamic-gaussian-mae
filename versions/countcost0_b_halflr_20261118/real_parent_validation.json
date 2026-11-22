@@ -1,0 +1,32 @@
+{
+  "accumulation": 8,
+  "batch": 4,
+  "branch_parent_contract": true,
+  "capacity_profile_executed": false,
+  "capacity_profile_model_loading": true,
+  "checked_at": "2026-11-18T13:18:38.278462+00:00",
+  "gpu_context_initialized": false,
+  "gpu_training_started": false,
+  "lr": 5e-05,
+  "min_lr": 5e-05,
+  "model_tensors": 212,
+  "parent_best_mse": 0.006364516033499967,
+  "parent_epoch": 101,
+  "parent_next_batch": 17704,
+  "parent_sha256": "50b6b4a081643ed4aff3feea886ba6fe980435147d02baaf37db225aac1717a4",
+  "parent_step": 516000,
+  "profile_lineage": {
+    "capacity_initialization_only": true,
+    "inherited_optimizer": false,
+    "inherited_rng": false,
+    "initialization": "strict_model_state_only",
+    "note": "Reader conversion is for capacity only; no training or efficacy is implied",
+    "source_checkpoint_sha256": "50b6b4a081643ed4aff3feea886ba6fe980435147d02baaf37db225aac1717a4",
+    "source_stage": "dual_ca",
+    "target_stage": "dual_ca"
+  },
+  "remaining_steps": 501400,
+  "status": "passed",
+  "strict_real_model_loading": true,
+  "training_args_parse": true
+}

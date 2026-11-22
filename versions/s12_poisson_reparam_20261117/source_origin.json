@@ -1,0 +1,28 @@
+{
+  "source_root": "/personal_fast_storage/GMAE/versions/fixed_count_b_20261115",
+  "workspace_commit": "bc7a67494a515b1883a7aa57433fa35cb3ea54c4",
+  "design_document": "docs/S12_Poisson_Differentiable_Design_ZH.md",
+  "scope": "S1+S2 transport_score only; no formal training launched",
+  "copied_files_sha256": {
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/intensity_gmae.py": "05d02ef2ecc4a55f17a23aef8bb91739a25d0dba880df1676c7ada1effeb01a0",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "src/spatial_gmae.py": "c3fb11f24b45b62784916e308c114712c96ae998637ec1c7cf180b5a9d9eff70",
+    "training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "training/train_dynamic.py": "b766e4a870f854e640b4a40e901ada517beb195881dd24d487f7f6e47bd9ec74",
+    "training/checkpoint_loading.py": "b778d7a194fefc5af303a472b19bf7d7e9451ffd37d9d8deb50a2a085d9610bf",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "repro/paper_schedule.py": "c82d23a02270c8e9b379eab578ff19b6e2cc6f628189d2a470cb1508e827b9c6",
+    "tests/spatial_reader_checks.py": "b4f6e13a8778a0bd58fa1dcf9dd49d2ed33be5548dddf5c962d31c32f0ad442e",
+    "tests/spatial_model_checks.py": "e9ccc04e13561f0f45dead23941f8d6e211d047ad2302e30949e86d15e8e82d1",
+    "tests/runner_checks.py": "aa7de65ad647aafc4a9fcfc35cf12a796560e48d0e3b8508e45c76bf0cc1c783",
+    "tests/accumulation_checks.py": "5762cd64c2f971b3d0539912d4f6cad53c2f0193c72f6280183375ad62765df4",
+    "tests/earlystop_dynamic_checks.py": "14c899fd2f0bedcba84aa9962fb112bb9ec7d088a1a6534446c7c0a690192729"
+  },
+  "excluded_template_components": [
+    "S3 source and trainers",
+    "fixed-count suite launcher and configs",
+    "fixed-count suite-specific tests",
+    "checkpoints and run outputs"
+  ]
+}

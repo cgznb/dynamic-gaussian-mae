@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-17T14:03:21.606546+00:00",
+  "command": [
+    "bash",
+    "/personal_fast_storage/GMAE/versions/s12_poisson_ablation_20261117/launch_4gpu.sh",
+    "--check-only"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/personal_fast_storage/GMAE/versions/s12_poisson_ablation_20261117/scripts/run_4gpu.py\", line 319, in <module>\n    if __name__=='__main__':main()\n  File \"/personal_fast_storage/GMAE/versions/s12_poisson_ablation_20261117/scripts/run_4gpu.py\", line 296, in main\n    plan,devices=build_plan(args)\n  File \"/personal_fast_storage/GMAE/versions/s12_poisson_ablation_20261117/scripts/run_4gpu.py\", line 107, in build_plan\n    raise ValueError(f'Four distinct GPUs are required; selector {selector} is unavailable. Visible physical indices: {[r[\"index\"] for r in devices]}')\nValueError: Four distinct GPUs are required; selector 2 is unavailable. Visible physical indices: [0, 1]\n",
+  "gpu_inventory": [
+    {
+      "index": 0,
+      "uuid": "GPU-7ae1393c-5e61-02c5-5a1f-8bc0e3762198",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mib": 81920,
+      "free_mib": 40733,
+      "utilization": 59,
+      "has_compute_process": true,
+      "idle": false
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-4322d112-785f-1325-6cc9-25b0f7cbee30",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mib": 81920,
+      "free_mib": 36489,
+      "utilization": 97,
+      "has_compute_process": true,
+      "idle": false
+    }
+  ],
+  "required_gpu_count": 4,
+  "available_gpu_count": 2,
+  "status": "not_ready_insufficient_gpus",
+  "formal_training_started": false,
+  "cuda_check_started": false,
+  "output_root": "/projects/xts0030/public/cxx/gaussian_mae/experiments/s12_poisson_ablation_4gpu_20261117",
+  "output_root_exists": false
+}

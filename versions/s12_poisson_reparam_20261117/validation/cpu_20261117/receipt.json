@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "started_at": "2026-11-17T12:31:06.361020+00:00",
+  "finished_at": "2026-11-17T12:31:18.303368+00:00",
+  "python": "/personal_fast_storage/GMAE/.venv/bin/python",
+  "source_root": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117",
+  "environment_overrides": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "checks": [
+    {
+      "name": "continuous_density_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/continuous_density_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 2.4021338559687138,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/continuous_density_checks.log"
+    },
+    {
+      "name": "transport_model_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/transport_model_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 2.321804638952017,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/transport_model_checks.log"
+    },
+    {
+      "name": "transport_runner_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/transport_runner_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 3.8071414716541767,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/transport_runner_checks.log"
+    },
+    {
+      "name": "transport_launcher_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/transport_launcher_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.08744491264224052,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/transport_launcher_checks.log"
+    },
+    {
+      "name": "spatial_reader_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/spatial_reader_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 2.148543570190668,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/spatial_reader_checks.log"
+    },
+    {
+      "name": "spatial_model_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/spatial_model_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 2.17924502491951,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/spatial_model_checks.log"
+    },
+    {
+      "name": "runner_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/runner_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 2.584235765039921,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/runner_checks.log"
+    },
+    {
+      "name": "accumulation_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/accumulation_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 3.3173085637390614,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/accumulation_checks.log"
+    },
+    {
+      "name": "earlystop_dynamic_checks",
+      "command": [
+        "/personal_fast_storage/GMAE/.venv/bin/python",
+        "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/tests/earlystop_dynamic_checks.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 3.22652605175972,
+      "log": "/personal_fast_storage/GMAE/versions/s12_poisson_reparam_20261117/validation/cpu_20261117/earlystop_dynamic_checks.log"
+    }
+  ],
+  "parent_source_unchanged": true,
+  "source_sha256": {
+    "repro/paper_schedule.py": "c82d23a02270c8e9b379eab578ff19b6e2cc6f628189d2a470cb1508e827b9c6",
+    "scripts/check_transport_cuda.py": "1b4dd58643ec45044884f0a88de4bf0a8972b9e18895ea243a8ad6e219e97199",
+    "scripts/launch_s12_reparam.py": "0175471361fbb929638083b796f93f0aa2f8958eb1b895bb5620fa934146d0b1",
+    "scripts/launch_s12_reparam.sh": "d8c0762ba1acf037923206abd2354ab837a6ed6abeb727647cdd7007e479d8e5",
+    "scripts/run_cpu_checks.py": "e537cc76fbac9777b816bc3de4f977e7943efec25ed47c43c9fdabc94504d0ec",
+    "src/continuous_density.py": "60a9f28deedbb8826dd5ae2a284d96282a8b719439297102a607294f8f65766a",
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/intensity_gmae.py": "05d02ef2ecc4a55f17a23aef8bb91739a25d0dba880df1676c7ada1effeb01a0",
+    "src/poisson_relaxation.py": "0ba62fffb2e5659087a2b86009ea15c62d0283dde86a852f2cd6303f581d8ec1",
+    "src/sampling_types.py": "018e25785fbb3dcc5aafe9f8f48e8828bf22c7c131df19cb152bbdc0eddc0384",
+    "src/spatial_gmae.py": "310c961ca39d88269ba8b5ef67feccd3a40ba81fbcfc282f8eb9ad94d479e651",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "tests/accumulation_checks.py": "5762cd64c2f971b3d0539912d4f6cad53c2f0193c72f6280183375ad62765df4",
+    "tests/continuous_density_checks.py": "45184eb6c88aefb4f1c4814b2391dfaac4d2140459701a3e19359ad38ec1710e",
+    "tests/earlystop_dynamic_checks.py": "14c899fd2f0bedcba84aa9962fb112bb9ec7d088a1a6534446c7c0a690192729",
+    "tests/runner_checks.py": "aa7de65ad647aafc4a9fcfc35cf12a796560e48d0e3b8508e45c76bf0cc1c783",
+    "tests/spatial_model_checks.py": "e9ccc04e13561f0f45dead23941f8d6e211d047ad2302e30949e86d15e8e82d1",
+    "tests/spatial_reader_checks.py": "b4f6e13a8778a0bd58fa1dcf9dd49d2ed33be5548dddf5c962d31c32f0ad442e",
+    "tests/transport_launcher_checks.py": "2233b18ceb7702efa2037fae52994f373f526a417401240701789905bae0f270",
+    "tests/transport_model_checks.py": "9ed6f6c883fc6b57de3c573f0fbe72cc39388f172aaf9c979ecfdb4ac3f123d4",
+    "tests/transport_runner_checks.py": "9b8af96907079c8fb471af3d47c3e6fed15013d800db3efdee96d2f0738660be",
+    "training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "training/checkpoint_loading.py": "b778d7a194fefc5af303a472b19bf7d7e9451ffd37d9d8deb50a2a085d9610bf",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "training/reparam_objectives.py": "c47c533d39ee3fe8f304937bc2e3412a8c11e614a651e501a27e1892d58cbbae",
+    "training/reparam_runtime.py": "f2f6694f753b5414cf1e9e0084578a89077466e9b9050d1ae96d131d5afb4965",
+    "training/train_dynamic.py": "87821a358e03cb20c9812b0478a20c6b8b2cf98954a49a965c0b991d38b0e0c6"
+  },
+  "scope": "CPU math, legacy regression, tiny model integration, runner resume, launcher admission",
+  "cuda_rendering_tested": false,
+  "formal_pretraining_started": false
+}
