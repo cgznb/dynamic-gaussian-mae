@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-11-29T11:19:23.136009+00:00",
+  "format_version": 1,
+  "sha256": {
+    "launch.sh": "b1251497b104f56356679b0899106bb440e2ffa3b2193852f91309c332c03981",
+    "launch_zenith_2gpu_4tasks.sh": "d27f73bf8d67e441c95331ca046fa086ed5d4aa76061b1f34a279f7a24d01a31",
+    "launch_zenith_4gpu_8tasks.sh": "3c94106c16f572b1efd0e76c183efe45bfc22e114880e710ea5d438b51ffae36",
+    "scripts/check_cuda.py": "5f685a1115333d27ceab4f04c6d318b65e02cc2949156f99113deb4548633a92",
+    "scripts/run_suite.py": "13b6a2726db707f6642cd4992a83ca5f56df51006771a87c4ec0e3afd8e25c12",
+    "src/count_only_camera_gmae.py": "885f76283c9c741797e66defb94285a1e52b9bf65d8222e8e452301dba3b5375",
+    "src/count_only_gmae.py": "81982041d0f21eaf253223cb0286764d2f0c6879edaa694d456d9fedd5ac199f",
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/gmae_camera.py": "edb045964d6de77e72ede059ccd37c48aa3139c790fa20bb8fe9fc447fed574a",
+    "src/intensity_gmae.py": "05d02ef2ecc4a55f17a23aef8bb91739a25d0dba880df1676c7ada1effeb01a0",
+    "src/spatial_gmae.py": "c3fb11f24b45b62784916e308c114712c96ae998637ec1c7cf180b5a9d9eff70",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "training/train_count_only_camera.py": "6f7296f16c37415b31f8d3ab043498c4fbf5ea1d2f073f7195173ea90450e34f"
+  }
+}

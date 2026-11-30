@@ -1,0 +1,36 @@
+{
+  "prepared_at": "2026-11-25T08:08:01.418914+00:00",
+  "parent": "/personal_fast_storage/GMAE/versions/count_only_prefix_20261120",
+  "parent_source_seal_sha256": "402bee5ae5b55a2c9b369bf3d1fc0f88a3a42d74a310f3557024653963e867aa",
+  "scientific_source_identical": {
+    "src/gmae.py": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "src/count_only_gmae.py": "81982041d0f21eaf253223cb0286764d2f0c6879edaa694d456d9fedd5ac199f",
+    "src/spatial_gmae.py": "c3fb11f24b45b62784916e308c114712c96ae998637ec1c7cf180b5a9d9eff70",
+    "src/intensity_gmae.py": "05d02ef2ecc4a55f17a23aef8bb91739a25d0dba880df1676c7ada1effeb01a0",
+    "training/early_stopping.py": "0077eacad1aaca603767ea01ad55368be6aa51626e0c8f64448d1849004305c2",
+    "training/checkpoint_loading.py": "41f70999ada5581e5f6e41d187d5eeac0e5374f289c13e9f69efe5a715b0c448",
+    "training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "training/train_dynamic.py": "219f9d43925b0ce9e8a559dc90197ca9f1ed4640a47bb93e4fe64e55efdd955a",
+    "repro/paper_schedule.py": "c82d23a02270c8e9b379eab578ff19b6e2cc6f628189d2a470cb1508e827b9c6"
+  },
+  "scientific_change": {
+    "count_cost": {
+      "before": 0.001,
+      "after": 0.0
+    },
+    "early_stop_patience": {
+      "before": 10,
+      "after": 0
+    }
+  },
+  "initialization": "fresh random seed44 for both arms; no old checkpoint inherited",
+  "execution_change": {
+    "gpus": 1,
+    "arms": 2,
+    "parallel": true,
+    "per_process_cuda_memory_fraction": 0.4
+  },
+  "output_root": "/projects/xts0030/public/cxx/gaussian_mae/experiments/countonly_countcost0_1gpu_zenith_20261125",
+  "updated_at": "2026-11-25T08:13:27.405727+00:00"
+}

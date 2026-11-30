@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-11-25T01:50:31.499586+00:00",
+  "status": "prepared_no_training_started",
+  "training_started": false,
+  "capacity_profile_started": false,
+  "outdir": "/projects/xts0030/public/cxx/gaussian_mae/experiments/uniform_allocation_b_20261121_retry3_local_1gpu_resume_20261125",
+  "original_suite_unchanged": true,
+  "original_file_count": 521,
+  "repeated_prepare_unchanged": true,
+  "original_outdir_rejected": true,
+  "plans": {
+    "dynamic_uniform_countcost0": {
+      "changed_top_level_fields": [
+        "environment",
+        "expected_gpu_count",
+        "gpu",
+        "gpu_lock_path",
+        "protected_artifacts",
+        "require_idle_gpu",
+        "stages",
+        "visible_gpu_count"
+      ],
+      "training_command_unchanged": true,
+      "profile_command_unchanged": true,
+      "protected_input_hashes_verified": true
+    },
+    "fixed512_uniform": {
+      "changed_top_level_fields": [
+        "environment",
+        "expected_gpu_count",
+        "gpu",
+        "gpu_lock_path",
+        "protected_artifacts",
+        "require_idle_gpu",
+        "stages",
+        "visible_gpu_count"
+      ],
+      "training_command_unchanged": true,
+      "profile_command_unchanged": true,
+      "protected_input_hashes_verified": true
+    }
+  },
+  "cpu_checkpoint_restore_audit": {
+    "checked_at": "2026-11-25T01:47:17.735985+00:00",
+    "execution_kind": "cpu_checkpoint_restore_audit",
+    "training_started": false,
+    "variants": {
+      "dynamic_uniform_countcost0": {
+        "status": "passed",
+        "checkpoint": "/projects/xts0030/public/cxx/gaussian_mae/experiments/uniform_allocation_b_20261121_2gpu_3tasks_retry3/dynamic_uniform_countcost0/joint_s12/last.pt",
+        "checkpoint_sha256": "853bb547b73616575cfe2ddab903908dd51772d58862f7f2139af0921e32739d",
+        "epoch": 58,
+        "next_epoch_1based": 59,
+        "next_batch": 0,
+        "step": 295046,
+        "best_val_mse": 0.007304040300368797,
+        "early_stopping": {
+          "format_version": 1,
+          "patience": 10,
+          "min_delta": 0.0,
+          "best": 0.007304040300368797,
+          "bad_epochs": 3,
+          "best_epoch": 55,
+          "last_epoch": 58
+        },
+        "model_parameters": 28874141,
+        "optimizer_states": 212,
+        "learning_rates": [
+          0.0001
+        ],
+        "source_seal_verified": true,
+        "resume_keys_verified": true,
+        "manifest_verified": true,
+        "scheduler_verified": true,
+        "sampler_verified": true,
+        "cpu_rng_restored": true,
+        "cuda_rng_entries": 1,
+        "cuda_context_initialized": false
+      },
+      "fixed512_uniform": {
+        "status": "passed",
+        "checkpoint": "/projects/xts0030/public/cxx/gaussian_mae/experiments/uniform_allocation_b_20261121_2gpu_3tasks_retry3/fixed512_uniform/joint_s12/last.pt",
+        "checkpoint_sha256": "9c52b741dba3f6bdc6bc19e08360a3c4b8c0f6292a98da3095e921055a6fad83",
+        "epoch": 70,
+        "next_epoch_1based": 71,
+        "next_batch": 0,
+        "step": 356090,
+        "best_val_mse": 0.006950799026526511,
+        "early_stopping": {
+          "format_version": 1,
+          "patience": 10,
+          "min_delta": 0.0,
+          "best": 0.006950799026526511,
+          "bad_epochs": 1,
+          "best_epoch": 69,
+          "last_epoch": 70
+        },
+        "model_parameters": 28874141,
+        "optimizer_states": 181,
+        "learning_rates": [
+          0.0001
+        ],
+        "source_seal_verified": true,
+        "resume_keys_verified": true,
+        "manifest_verified": true,
+        "scheduler_verified": true,
+        "sampler_verified": true,
+        "cpu_rng_restored": true,
+        "cuda_rng_entries": 1,
+        "cuda_context_initialized": false
+      }
+    }
+  }
+}
