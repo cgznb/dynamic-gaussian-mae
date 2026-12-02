@@ -1,0 +1,15 @@
+{
+  "files": {
+    "README_ZH.md": "b4cb3626364583dd161d9b5d96e91d22ba298136c6c1eb1cca1f3351536b985f",
+    "launch_2x8.sh": "0ba4143bf52fd65d40901f84fdabea3ecd9d52cb4970adc0a0dc4f2abd56b58b",
+    "scripts/check_cuda_capacity.py": "9c8d4a27b6efa9b3b5eaae59c9c4643576c8d81b42c86b804eb9032fffecea6d",
+    "src/__init__.py": "b089fd3f324dd4562e1907112814fabf5227d37955afb253ea2159f2c52b63b0",
+    "src/imagenet_camera_gmae.py": "9a2ba1086aab3a5f60446dc5f8f9f0f0432669923891cba768941465475393f9",
+    "tests/model_and_ddp_checks.py": "7c61b7d3a4f55799f5e4ed50d7122b4d49bc148f8f1a1882b38a635938a2aa9c",
+    "training/__init__.py": "c3009cc916e49032b608c30d7420b54d5fa62473c6be1f369044a1b8521bddff",
+    "training/imagenet_data.py": "616895eefc3e704598a2412a18ed7d18ba62ffcb991e5ff08df27f5460705576",
+    "training/schedule.py": "31b04dc7a26cfbd7024e1c3a79c891a1be0e689bde394e53afe21f0767232d84",
+    "training/train_imagenet_camera_ddp.py": "574159d2e85927a2b191f1ea0cf90f02fedac3c8a48b818bad5fe69956dc4acd"
+  },
+  "package": "imagenet_camera_ddp_20261130"
+}
