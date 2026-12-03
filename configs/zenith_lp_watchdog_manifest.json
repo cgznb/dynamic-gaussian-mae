@@ -1,0 +1,158 @@
+{
+  "format_version": 1,
+  "zenith": {
+    "base_url": "https://zenith.bza.edu.cn/pt/api2",
+    "token_path": "/root/.config/zenith/token",
+    "vendor": "volcengine",
+    "offering_id": "3t6oxy7o61mwpq10i656vnhv5",
+    "offering_name": "A100-80GB-8",
+    "project_id": "3yrlktafz6ll5j8ex11lb7uje",
+    "image_id": "vemlp-cn-beijing.cr.volces.com/preset-images/cuda:12.1.1-py3.10-ubuntu22.04",
+    "execution_class": "low_priority",
+    "replicas": 1,
+    "resource_zone": "5"
+  },
+  "defaults": {
+    "poll_interval_sec": 120,
+    "min_restart_interval_sec": 180,
+    "max_restarts_without_progress": 5,
+    "max_total_restarts": 50,
+    "state_dir": "/projects/xts0030/public/cxx/gaussian_mae/watchdog"
+  },
+  "tasks": [
+    {
+      "id": "cntcam_fixed_max1024",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-CntCam-Fixed-Max1024-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_count_only_camera_ddp_1x8.sh fixed_max1024",
+      "description": "Auto-resumed ImageNet-1K Count-only dynamic Gaussian Fixed Camera (max1024, 1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/fixed_max1024_cc0003_mask75_sf1_b4096_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/fixed_max1024_cc0003_mask75_sf1_b4096_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/fixed_max1024_cc0003_mask75_sf1_b4096_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "cntcam_head_max1024",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-CntCam-Head-Max1024-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_count_only_camera_ddp_1x8.sh camera_head_max1024",
+      "description": "Auto-resumed ImageNet-1K Count-only dynamic Gaussian Camera Head (max1024, 1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_head_max1024_cc0003_mask75_sf1_b4096_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_head_max1024_cc0003_mask75_sf1_b4096_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_head_max1024_cc0003_mask75_sf1_b4096_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "cntcam_head_max512",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-CntCam-Head-Max512-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_count_only_camera_ddp_1x8.sh camera_head_max512",
+      "description": "Auto-resumed ImageNet-1K Count-only dynamic Gaussian Camera Head (max512, 1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_head_max512_cc0003_mask75_sf1_b4096_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_head_max512_cc0003_mask75_sf1_b4096_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_head_max512_cc0003_mask75_sf1_b4096_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "cntcam_token_max1024",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-CntCam-Token-Max1024-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_count_only_camera_ddp_1x8.sh camera_token_max1024",
+      "description": "Auto-resumed ImageNet-1K Count-only dynamic Gaussian Camera Token (max1024, 1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_token_max1024_cc0003_mask75_sf1_b4096_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_token_max1024_cc0003_mask75_sf1_b4096_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_count_only_camera_ddp_20261202/camera_token_max1024_cc0003_mask75_sf1_b4096_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "pe2_fixed",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-PE2-Pinhole-Fixed-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_paper_exact_v2_1x8.sh fixed",
+      "description": "Auto-resumed Paper-Exact v2 ImageNet-1K ViT-Base Pinhole Fixed Camera (1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/fixed_vitb_pinhole560_pe2_b4096_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/fixed_vitb_pinhole560_pe2_b4096_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/fixed_vitb_pinhole560_pe2_b4096_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "pe2_camera_head",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-PE2-Pinhole-Head-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_paper_exact_v2_1x8.sh camera_head",
+      "description": "Auto-resumed Paper-Exact v2 ImageNet-1K ViT-Base Pinhole Camera Head (1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/camera_head_vitb_pinhole560_pe2_b4096_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/camera_head_vitb_pinhole560_pe2_b4096_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/camera_head_vitb_pinhole560_pe2_b4096_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "pe2_camera_token",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-PE2-Pinhole-Token-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_paper_exact_v2_1x8.sh camera_token",
+      "description": "Auto-resumed Paper-Exact v2 ImageNet-1K ViT-Base Pinhole Camera Token (1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/camera_token_vitb_pinhole560_pe2_b4096_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/camera_token_vitb_pinhole560_pe2_b4096_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/camera_token_vitb_pinhole560_pe2_b4096_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "linprobe90_all",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-Cam-LinProbe90-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_linear_probe_1x8.sh all",
+      "description": "Auto-resumed ImageNet-1K 90-epoch Online Linear Probing suite (fixed/camera_head/camera_token, 1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/fixed/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_head/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_token/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/fixed/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_head/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_token/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/fixed/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_head/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_token/progress.json"
+      ]
+    }
+  ]
+}
