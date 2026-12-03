@@ -1,0 +1,14 @@
+{
+  "sealed_at_utc": "2026-12-02T03:29:01.627634+00:00",
+  "package": "imagenet_count_only_camera_ddp_20261202",
+  "sha256": {
+    "src/__init__.py": "8b8dffbf3891322b12c129d5cb964a7e7913771e928d9f8bee3882fdc78b3389",
+    "src/spatial_reader.py": "eba7b1300251ea5bd92767a187a3cf0bcb9eb5d8a12896da059b018aff63206a",
+    "src/imagenet_count_only_camera_gmae.py": "fdce6f56ce061b3d4ba660f6fa38c3c2cb30480fbfd7cb792277ecf53099ac03",
+    "training/__init__.py": "c3009cc916e49032b608c30d7420b54d5fa62473c6be1f369044a1b8521bddff",
+    "training/imagenet_data.py": "616895eefc3e704598a2412a18ed7d18ba62ffcb991e5ff08df27f5460705576",
+    "training/schedule.py": "31b04dc7a26cfbd7024e1c3a79c891a1be0e689bde394e53afe21f0767232d84",
+    "training/train_imagenet_count_only_camera_ddp.py": "881e165dec50e7204d5a87d2e07c5af7f21df2eae896b853d417e3584f5192f1",
+    "launch_1x8.sh": "53e4f899e656aac6ac81115b61ae635d5e7366e39218bcc1ec8d7f4a6cb8a3f0"
+  }
+}

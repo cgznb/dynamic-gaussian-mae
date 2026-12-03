@@ -1,0 +1,16 @@
+{
+  "sealed_at_utc": "2026-12-02T16:02:23.623367+00:00",
+  "files": {
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/src/__init__.py": "4f7ba29145e6f86be399ffeb1484edd09c68664ce06eda8cba0c05c55caf3475",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/src/paper_exact_gmae.py": "ee4c9cb9d66ca4c077f3626976d3ef6b9bcd66d592f1577677bd7ab875fa61b2",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/training/__init__.py": "abad7e54a57903eedf3fcf16dc84e2763f2112fd2f993ccc8096871e773e3419",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/training/imagenet_data.py": "d1ab4a91f3df9a425f60552ee62a60d6131f023b92a7ceecb7610e2354138180",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/training/schedule.py": "09eb80e15f444252130212eb292581744b5fb895e0743a251dc88a330f065e6b",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/training/train_imagenet_paper_exact_v2_ddp.py": "59415ca4af6e883ed7595eac76aad625ba6b7475ad387c14aa7fc9c8f06d5b9e",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/launch_1x8.sh": "428f19476d857b791a907422ecdb79311733d7da71b67fa2db30dde5b4271ba4",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/launch_2x8.sh": "5874687606bc4a8f802e8ace2aed434c5d99ec23cd82870f6c576e1c707bed9c",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/tests/test_paper_exact_v2.py": "ef81a3dbbf553c61759066c135eb1192b4bea482da66572ffa0f0e3c47fb026f",
+    "/personal_fast_storage/GMAE/scripts/launch_imagenet_paper_exact_v2_1x8.sh": "b4cc139acec7b10ea46d8ff2e88fcb2ef38f0446e4f5fcc839105baa458709c3",
+    "/personal_fast_storage/GMAE/scripts/launch_imagenet_paper_exact_v2_2x8.sh": "42fca065ead30017b3b86e0354cc7839154935805515551a1d49c97eb79b64cb"
+  }
+}
