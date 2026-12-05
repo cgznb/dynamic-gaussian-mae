@@ -1,0 +1,89 @@
+{
+  "status": "completed",
+  "completed_at": "2026-12-03T03:54:05.001388+00:00",
+  "variant": "camera_token",
+  "epochs_completed": 90,
+  "global_step": 28080,
+  "total_elapsed_sec": 17869.7,
+  "backbone": {
+    "checkpoint_path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_camera_ddp_20261130/camera_token_vitb_mask75_sf1_b4096_seed44/best.pt",
+    "checkpoint_epoch": 377,
+    "checkpoint_step": 117624,
+    "encoder_dim": 768,
+    "image_size": [
+      224,
+      224
+    ],
+    "patch_size": [
+      16,
+      16
+    ],
+    "pool": "cls",
+    "num_patches": 196,
+    "checkpoint_sha256": "ac2b58a1cfdf6c03ba06fcb96b139dc0541e6be3c28de68b3a54e95d9bf9d2a8"
+  },
+  "best_val": {
+    "lars_mean": {
+      "val_top1": 37.05,
+      "val_top5": 60.038,
+      "val_loss": 3.093285,
+      "epoch": 77
+    },
+    "lars_cls": {
+      "val_top1": 34.19,
+      "val_top5": 57.08,
+      "val_loss": 3.280799,
+      "epoch": 89
+    },
+    "lars_mean_cls": {
+      "val_top1": 40.296,
+      "val_top5": 63.208,
+      "val_loss": 2.897924,
+      "epoch": 88
+    },
+    "adamw_mean": {
+      "val_top1": 37.032,
+      "val_top5": 60.066,
+      "val_loss": 3.092153,
+      "epoch": 77
+    },
+    "adamw_cls": {
+      "val_top1": 33.998,
+      "val_top5": 56.878,
+      "val_loss": 3.294904,
+      "epoch": 85
+    }
+  },
+  "final_val": {
+    "lars_mean": {
+      "val_loss": 3.086355,
+      "val_top1": 36.994,
+      "val_top5": 60.114,
+      "val_samples": 50000
+    },
+    "lars_cls": {
+      "val_loss": 3.280767,
+      "val_top1": 34.162,
+      "val_top5": 57.1,
+      "val_samples": 50000
+    },
+    "lars_mean_cls": {
+      "val_loss": 2.897863,
+      "val_top1": 40.25,
+      "val_top5": 63.22,
+      "val_samples": 50000
+    },
+    "adamw_mean": {
+      "val_loss": 3.08839,
+      "val_top1": 37.028,
+      "val_top5": 60.09,
+      "val_samples": 50000
+    },
+    "adamw_cls": {
+      "val_loss": 3.294789,
+      "val_top1": 33.976,
+      "val_top5": 56.918,
+      "val_samples": 50000
+    }
+  }
+}

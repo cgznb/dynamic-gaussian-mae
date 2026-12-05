@@ -1,0 +1,217 @@
+{
+  "updated_at": "2026-12-03T03:54:05.002790+00:00",
+  "suite_root": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep",
+  "paper_table1_baseline_top1": 61.9,
+  "variants": {
+    "fixed": {
+      "status": "completed",
+      "epochs_completed": 90,
+      "checkpoint_epoch": 396,
+      "best_val": {
+        "lars_mean": {
+          "val_top1": 37.94,
+          "val_top5": 61.122,
+          "val_loss": 3.041474,
+          "epoch": 86
+        },
+        "lars_cls": {
+          "val_top1": 34.974,
+          "val_top5": 57.942,
+          "val_loss": 3.220127,
+          "epoch": 89
+        },
+        "lars_mean_cls": {
+          "val_top1": 41.282,
+          "val_top5": 64.274,
+          "val_loss": 2.843643,
+          "epoch": 86
+        },
+        "adamw_mean": {
+          "val_top1": 37.898,
+          "val_top5": 61.104,
+          "val_loss": 3.043221,
+          "epoch": 88
+        },
+        "adamw_cls": {
+          "val_top1": 34.77,
+          "val_top5": 57.762,
+          "val_loss": 3.234145,
+          "epoch": 88
+        }
+      },
+      "final_val": {
+        "lars_mean": {
+          "val_loss": 3.041232,
+          "val_top1": 37.926,
+          "val_top5": 61.11,
+          "val_samples": 50000
+        },
+        "lars_cls": {
+          "val_loss": 3.220312,
+          "val_top1": 34.956,
+          "val_top5": 57.964,
+          "val_samples": 50000
+        },
+        "lars_mean_cls": {
+          "val_loss": 2.843022,
+          "val_top1": 41.234,
+          "val_top5": 64.288,
+          "val_samples": 50000
+        },
+        "adamw_mean": {
+          "val_loss": 3.043389,
+          "val_top1": 37.872,
+          "val_top5": 61.11,
+          "val_samples": 50000
+        },
+        "adamw_cls": {
+          "val_loss": 3.234079,
+          "val_top1": 34.738,
+          "val_top5": 57.742,
+          "val_samples": 50000
+        }
+      },
+      "elapsed_sec": 17904.0
+    },
+    "camera_head": {
+      "status": "completed",
+      "epochs_completed": 90,
+      "checkpoint_epoch": 394,
+      "best_val": {
+        "lars_mean": {
+          "val_top1": 37.954,
+          "val_top5": 61.134,
+          "val_loss": 3.028069,
+          "epoch": 89
+        },
+        "lars_cls": {
+          "val_top1": 38.196,
+          "val_top5": 61.0,
+          "val_loss": 3.037505,
+          "epoch": 82
+        },
+        "lars_mean_cls": {
+          "val_top1": 42.876,
+          "val_top5": 65.64,
+          "val_loss": 2.754392,
+          "epoch": 85
+        },
+        "adamw_mean": {
+          "val_top1": 37.848,
+          "val_top5": 60.996,
+          "val_loss": 3.031775,
+          "epoch": 82
+        },
+        "adamw_cls": {
+          "val_top1": 38.0,
+          "val_top5": 60.74,
+          "val_loss": 3.048509,
+          "epoch": 85
+        }
+      },
+      "final_val": {
+        "lars_mean": {
+          "val_loss": 3.028608,
+          "val_top1": 37.902,
+          "val_top5": 61.104,
+          "val_samples": 50000
+        },
+        "lars_cls": {
+          "val_loss": 3.035493,
+          "val_top1": 38.082,
+          "val_top5": 60.988,
+          "val_samples": 50000
+        },
+        "lars_mean_cls": {
+          "val_loss": 2.753901,
+          "val_top1": 42.816,
+          "val_top5": 65.638,
+          "val_samples": 50000
+        },
+        "adamw_mean": {
+          "val_loss": 3.031292,
+          "val_top1": 37.804,
+          "val_top5": 61.042,
+          "val_samples": 50000
+        },
+        "adamw_cls": {
+          "val_loss": 3.048385,
+          "val_top1": 37.95,
+          "val_top5": 60.756,
+          "val_samples": 50000
+        }
+      },
+      "elapsed_sec": 18143.9
+    },
+    "camera_token": {
+      "status": "completed",
+      "epochs_completed": 90,
+      "checkpoint_epoch": 377,
+      "best_val": {
+        "lars_mean": {
+          "val_top1": 37.05,
+          "val_top5": 60.038,
+          "val_loss": 3.093285,
+          "epoch": 77
+        },
+        "lars_cls": {
+          "val_top1": 34.19,
+          "val_top5": 57.08,
+          "val_loss": 3.280799,
+          "epoch": 89
+        },
+        "lars_mean_cls": {
+          "val_top1": 40.296,
+          "val_top5": 63.208,
+          "val_loss": 2.897924,
+          "epoch": 88
+        },
+        "adamw_mean": {
+          "val_top1": 37.032,
+          "val_top5": 60.066,
+          "val_loss": 3.092153,
+          "epoch": 77
+        },
+        "adamw_cls": {
+          "val_top1": 33.998,
+          "val_top5": 56.878,
+          "val_loss": 3.294904,
+          "epoch": 85
+        }
+      },
+      "final_val": {
+        "lars_mean": {
+          "val_loss": 3.086355,
+          "val_top1": 36.994,
+          "val_top5": 60.114,
+          "val_samples": 50000
+        },
+        "lars_cls": {
+          "val_loss": 3.280767,
+          "val_top1": 34.162,
+          "val_top5": 57.1,
+          "val_samples": 50000
+        },
+        "lars_mean_cls": {
+          "val_loss": 2.897863,
+          "val_top1": 40.25,
+          "val_top5": 63.22,
+          "val_samples": 50000
+        },
+        "adamw_mean": {
+          "val_loss": 3.08839,
+          "val_top1": 37.028,
+          "val_top5": 60.09,
+          "val_samples": 50000
+        },
+        "adamw_cls": {
+          "val_loss": 3.294789,
+          "val_top1": 33.976,
+          "val_top5": 56.918,
+          "val_samples": 50000
+        }
+      },
+      "elapsed_sec": 17869.7
+    }
+  }
+}

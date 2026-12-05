@@ -22,7 +22,7 @@
   "tasks": [
     {
       "id": "cntcam_fixed_max1024",
-      "enabled": true,
+      "enabled": false,
       "name_prefix": "GMAE-IN1K-ViTB-CntCam-Fixed-Max1024-1x8-LP",
       "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_count_only_camera_ddp_1x8.sh fixed_max1024",
       "description": "Auto-resumed ImageNet-1K Count-only dynamic Gaussian Fixed Camera (max1024, 1x8 low_priority).",
@@ -38,7 +38,7 @@
     },
     {
       "id": "cntcam_head_max1024",
-      "enabled": true,
+      "enabled": false,
       "name_prefix": "GMAE-IN1K-ViTB-CntCam-Head-Max1024-1x8-LP",
       "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_count_only_camera_ddp_1x8.sh camera_head_max1024",
       "description": "Auto-resumed ImageNet-1K Count-only dynamic Gaussian Camera Head (max1024, 1x8 low_priority).",
@@ -54,7 +54,7 @@
     },
     {
       "id": "cntcam_head_max512",
-      "enabled": true,
+      "enabled": false,
       "name_prefix": "GMAE-IN1K-ViTB-CntCam-Head-Max512-1x8-LP",
       "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_count_only_camera_ddp_1x8.sh camera_head_max512",
       "description": "Auto-resumed ImageNet-1K Count-only dynamic Gaussian Camera Head (max512, 1x8 low_priority).",
@@ -70,7 +70,7 @@
     },
     {
       "id": "cntcam_token_max1024",
-      "enabled": true,
+      "enabled": false,
       "name_prefix": "GMAE-IN1K-ViTB-CntCam-Token-Max1024-1x8-LP",
       "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_count_only_camera_ddp_1x8.sh camera_token_max1024",
       "description": "Auto-resumed ImageNet-1K Count-only dynamic Gaussian Camera Token (max1024, 1x8 low_priority).",
@@ -152,6 +152,80 @@
         "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/fixed/progress.json",
         "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_head/progress.json",
         "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_token/progress.json"
+      ]
+    },
+    {
+      "id": "camsym_s3_hard_head",
+      "enabled": false,
+      "name_prefix": "GMAE-IN1K-ViTB-CamSym-S3Hard-Head-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_pe2_cam_symbreak_1x8.sh s3_canon_hard camera_head",
+      "description": "Auto-resumed PE2 Camera Symmetry-Breaking s3_canon_hard Camera Head (1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/camera_head_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/camera_head_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/camera_head_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "camsym_s3_hard_fixed",
+      "enabled": false,
+      "name_prefix": "GMAE-IN1K-ViTB-CamSym-S3Hard-Fixed-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_pe2_cam_symbreak_1x8.sh s3_canon_hard fixed",
+      "description": "Auto-resumed PE2 Camera Symmetry-Breaking s3_canon_hard Fixed Camera control (1x8 low_priority).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/fixed_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/fixed_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/fixed_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "countonly_cam_4cc0_2gpu_lp",
+      "enabled": true,
+      "offering_id": "5u5uztodd6f42r1jxrdh9lq87",
+      "name_prefix": "GMAE-CountOnly-Camera-2GPU-4cc0-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/versions/count_only_camera_20261129/launch_zenith_4gpu_8tasks.sh --resume",
+      "description": "Auto-resumed 2-GPU low_priority continuation of CountOnly-Camera 4 remaining cc0 tasks (fixed/camera_head x max512/max1024, CelebA).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/fixed_max512_cc0/training/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/fixed_max1024_cc0/training/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/camera_head_max512_cc0/training/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/camera_head_max1024_cc0/training/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/fixed_max512_cc0/training/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/fixed_max1024_cc0/training/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/camera_head_max512_cc0/training/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/camera_head_max1024_cc0/training/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/fixed_max512_cc0/training/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/fixed_max1024_cc0/training/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/camera_head_max512_cc0/training/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/experiments/count_only_camera_12tasks_20261129/job_4gpu_fixed_head/camera_head_max1024_cc0/training/progress.json"
+      ]
+    },
+    {
+      "id": "camsym_s13_dual_soft_head",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-CamSym-S13DualSoft-Head-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/launch_imagenet_pe2_cam_symbreak_1x8.sh s13_dual_canon_soft camera_head",
+      "description": "Auto-resumed PE2 Camera Symmetry-Breaking s13_dual_canon_soft Camera Head (1x8 low_priority, migrated from STD).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s13_dual_canon_soft/camera_head_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s13_dual_canon_soft/camera_head_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s13_dual_canon_soft/camera_head_seed44/progress.json"
       ]
     }
   ]

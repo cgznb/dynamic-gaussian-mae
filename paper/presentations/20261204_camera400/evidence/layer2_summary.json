@@ -1,0 +1,424 @@
+{
+  "generated_at": "2026-12-02T14:18:03.586598+00:00",
+  "elapsed_seconds": 5975.8,
+  "protocol": {
+    "masking_ratio": 0.0,
+    "input_size": [
+      224,
+      224
+    ],
+    "scale_factor": 1.0,
+    "base_focal_length": 150.0,
+    "native_camera_preserved": true,
+    "layers": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "rgb_change_threshold": 0.02,
+    "voc_split": "val (1,449 images)",
+    "bsds_split": "test (200 images, official py-bsds500 max_dist=0.0075)"
+  },
+  "voc2012": {
+    "fixed": {
+      "samples": 1449,
+      "elapsed_sec": 133.2,
+      "methods": {
+        "depth_L4": {
+          "mean_image_iou": 0.27711900509231596,
+          "mean_image_dice": 0.3932908461520166,
+          "pooled_iou": 0.27146043680107107,
+          "pooled_dice": 0.42700571554401096
+        },
+        "depth_L8": {
+          "mean_image_iou": 0.27742741657915854,
+          "mean_image_dice": 0.39370951184908576,
+          "pooled_iou": 0.2719138273429695,
+          "pooled_dice": 0.4275664302054142
+        },
+        "depth_L16": {
+          "mean_image_iou": 0.27766543105118596,
+          "mean_image_dice": 0.3940237929910267,
+          "pooled_iou": 0.27225117801448856,
+          "pooled_dice": 0.42798337736950887
+        },
+        "depth_L32": {
+          "mean_image_iou": 0.2778831782250443,
+          "mean_image_dice": 0.3943168387685975,
+          "pooled_iou": 0.2725482219292515,
+          "pooled_dice": 0.42835032454181377
+        },
+        "depth_L64": {
+          "mean_image_iou": 0.27806679316192934,
+          "mean_image_dice": 0.39455820057524005,
+          "pooled_iou": 0.2728363999099787,
+          "pooled_dice": 0.428706155683912
+        },
+        "depth_L4_complement": {
+          "mean_image_iou": 0.010967114693776212,
+          "mean_image_dice": 0.02091125880949781,
+          "pooled_iou": 0.011342845095102642,
+          "pooled_dice": 0.022431255928914998
+        },
+        "depth_L8_complement": {
+          "mean_image_iou": 0.014014892777693501,
+          "mean_image_dice": 0.026590520122245997,
+          "pooled_iou": 0.01458192599429497,
+          "pooled_dice": 0.028744698916264678
+        },
+        "depth_L16_complement": {
+          "mean_image_iou": 0.016127391298400604,
+          "mean_image_dice": 0.030497164503420222,
+          "pooled_iou": 0.016853460844101435,
+          "pooled_dice": 0.03314825880635975
+        },
+        "depth_L32_complement": {
+          "mean_image_iou": 0.017396859081427043,
+          "mean_image_dice": 0.03284324394705889,
+          "pooled_iou": 0.01825064680669375,
+          "pooled_dice": 0.03584706155390929
+        },
+        "depth_L64_complement": {
+          "mean_image_iou": 0.018191370621912065,
+          "mean_image_dice": 0.034300246211150145,
+          "pooled_iou": 0.019156440613288632,
+          "pooled_dice": 0.037592738170326497
+        },
+        "random_L16": {
+          "mean_image_iou": 0.2646602248559444,
+          "mean_image_dice": 0.38509912743803454,
+          "pooled_iou": 0.26921234220813983,
+          "pooled_dice": 0.4242195466517002
+        }
+      },
+      "detection_L16": {
+        "mean_best_box_iou_all": 0.37814220464605774,
+        "corloc_at_50_all": 0.29054520358868186,
+        "single_object_count": 695,
+        "single_object_mean_box_iou": 0.40922491958286683,
+        "single_object_corloc_at_50": 0.35251798561151076
+      }
+    },
+    "camera_head": {
+      "samples": 1449,
+      "elapsed_sec": 130.9,
+      "methods": {
+        "depth_L4": {
+          "mean_image_iou": 0.2748732516472908,
+          "mean_image_dice": 0.39112539133086116,
+          "pooled_iou": 0.27010624870147454,
+          "pooled_dice": 0.4253285880258042
+        },
+        "depth_L8": {
+          "mean_image_iou": 0.27518593215683745,
+          "mean_image_dice": 0.39161272051649315,
+          "pooled_iou": 0.2707782363239755,
+          "pooled_dice": 0.42616127438138246
+        },
+        "depth_L16": {
+          "mean_image_iou": 0.27447659069763825,
+          "mean_image_dice": 0.39111264277908336,
+          "pooled_iou": 0.2708812766913191,
+          "pooled_dice": 0.4262888778982504
+        },
+        "depth_L32": {
+          "mean_image_iou": 0.27324715350990864,
+          "mean_image_dice": 0.39027905363678367,
+          "pooled_iou": 0.27096068259547446,
+          "pooled_dice": 0.4263871987639081
+        },
+        "depth_L64": {
+          "mean_image_iou": 0.27185389707534885,
+          "mean_image_dice": 0.38915238256019247,
+          "pooled_iou": 0.270986620639564,
+          "pooled_dice": 0.4264193127433596
+        },
+        "depth_L4_complement": {
+          "mean_image_iou": 0.02524134242971793,
+          "mean_image_dice": 0.04734915505368913,
+          "pooled_iou": 0.0277094303703567,
+          "pooled_dice": 0.05392463969192347
+        },
+        "depth_L8_complement": {
+          "mean_image_iou": 0.028106695266740114,
+          "mean_image_dice": 0.05252726679526178,
+          "pooled_iou": 0.031036940355352594,
+          "pooled_dice": 0.06020529263414275
+        },
+        "depth_L16_complement": {
+          "mean_image_iou": 0.03631004855217995,
+          "mean_image_dice": 0.06696971720117632,
+          "pooled_iou": 0.040298112979661495,
+          "pooled_dice": 0.07747416337080168
+        },
+        "depth_L32_complement": {
+          "mean_image_iou": 0.048167604950774545,
+          "mean_image_dice": 0.08754918044413124,
+          "pooled_iou": 0.053760073396231865,
+          "pooled_dice": 0.10203475108515932
+        },
+        "depth_L64_complement": {
+          "mean_image_iou": 0.058937457875006066,
+          "mean_image_dice": 0.10565921574999658,
+          "pooled_iou": 0.06545131791821716,
+          "pooled_dice": 0.12286120786091351
+        },
+        "random_L16": {
+          "mean_image_iou": 0.2534153262349455,
+          "mean_image_dice": 0.3781485296683506,
+          "pooled_iou": 0.2684386085164437,
+          "pooled_dice": 0.4232583377928042
+        }
+      },
+      "detection_L16": {
+        "mean_best_box_iou_all": 0.37824972381638633,
+        "corloc_at_50_all": 0.2912353347135956,
+        "single_object_count": 695,
+        "single_object_mean_box_iou": 0.409273747688791,
+        "single_object_corloc_at_50": 0.35251798561151076
+      }
+    },
+    "camera_token": {
+      "samples": 1449,
+      "elapsed_sec": 131.4,
+      "methods": {
+        "depth_L4": {
+          "mean_image_iou": 0.2789438397526476,
+          "mean_image_dice": 0.39564082184864735,
+          "pooled_iou": 0.2736855170040088,
+          "pooled_dice": 0.4297536767910778
+        },
+        "depth_L8": {
+          "mean_image_iou": 0.2792440122641566,
+          "mean_image_dice": 0.39614230362915676,
+          "pooled_iou": 0.2743355257304899,
+          "pooled_dice": 0.43055462268970646
+        },
+        "depth_L16": {
+          "mean_image_iou": 0.27962547802455984,
+          "mean_image_dice": 0.3967065752188044,
+          "pooled_iou": 0.27511656137365903,
+          "pooled_dice": 0.4315159409070511
+        },
+        "depth_L32": {
+          "mean_image_iou": 0.27999935048875174,
+          "mean_image_dice": 0.3974811432387567,
+          "pooled_iou": 0.27644524076025706,
+          "pooled_dice": 0.43314860979951625
+        },
+        "depth_L64": {
+          "mean_image_iou": 0.2813905219704097,
+          "mean_image_dice": 0.39930550839479223,
+          "pooled_iou": 0.27823224818883374,
+          "pooled_dice": 0.43533911553721083
+        },
+        "depth_L4_complement": {
+          "mean_image_iou": 0.018766010016490444,
+          "mean_image_dice": 0.03545765360064508,
+          "pooled_iou": 0.020007445880633707,
+          "pooled_dice": 0.039229999666051604
+        },
+        "depth_L8_complement": {
+          "mean_image_iou": 0.021356467672110763,
+          "mean_image_dice": 0.040258585103756635,
+          "pooled_iou": 0.0231451859844934,
+          "pooled_dice": 0.04524320947123956
+        },
+        "depth_L16_complement": {
+          "mean_image_iou": 0.023259082343804548,
+          "mean_image_dice": 0.043739649213668276,
+          "pooled_iou": 0.025282569107775415,
+          "pooled_dice": 0.049318246246548195
+        },
+        "depth_L32_complement": {
+          "mean_image_iou": 0.027435196827654395,
+          "mean_image_dice": 0.051246696543219915,
+          "pooled_iou": 0.029814227990012803,
+          "pooled_dice": 0.057902148134434096
+        },
+        "depth_L64_complement": {
+          "mean_image_iou": 0.03187195090885803,
+          "mean_image_dice": 0.059123658282197275,
+          "pooled_iou": 0.03509824445660322,
+          "pooled_dice": 0.06781625733512626
+        },
+        "random_L16": {
+          "mean_image_iou": 0.25887670132212776,
+          "mean_image_dice": 0.3834296794543504,
+          "pooled_iou": 0.2728508509686405,
+          "pooled_dice": 0.428723995055667
+        }
+      },
+      "detection_L16": {
+        "mean_best_box_iou_all": 0.3781818986916106,
+        "corloc_at_50_all": 0.2912353347135956,
+        "single_object_count": 695,
+        "single_object_mean_box_iou": 0.40903289842037827,
+        "single_object_corloc_at_50": 0.35251798561151076
+      }
+    }
+  },
+  "bsds500": {
+    "fixed": {
+      "samples": 200,
+      "elapsed_sec": 1660.1,
+      "methods": {
+        "depth_L4": {
+          "ods": 0.08988555476252309,
+          "ois": 0.09284569463387629,
+          "ap": 0.011479039223413543,
+          "ods_threshold": 0.2
+        },
+        "depth_L8": {
+          "ods": 0.13007954323293258,
+          "ois": 0.1328146723338075,
+          "ap": 0.019421776385353823,
+          "ods_threshold": 0.1
+        },
+        "depth_L16": {
+          "ods": 0.14806602501182922,
+          "ois": 0.15305206233040622,
+          "ap": 0.02492327597823664,
+          "ods_threshold": 0.05
+        },
+        "depth_L32": {
+          "ods": 0.1560372238735198,
+          "ois": 0.1640744000335163,
+          "ap": 0.02791662637633644,
+          "ods_threshold": 0.03
+        },
+        "depth_L64": {
+          "ods": 0.1642551968000037,
+          "ois": 0.173579673999942,
+          "ap": 0.030904624803198517,
+          "ods_threshold": 0.04
+        },
+        "random_L16": {
+          "ods": 0.4120514580954545,
+          "ois": 0.41593591304219346,
+          "ap": 0.187802542477259,
+          "ods_threshold": 0.05
+        },
+        "reconstruction_sobel": {
+          "ods": 0.4901505756953341,
+          "ois": 0.5029166292213675,
+          "ap": 0.23644229459112487,
+          "ods_threshold": 0.03
+        },
+        "reconstruction_canny_fixed": {
+          "f1": 0.5120199812658226,
+          "recall": 0.4829178854481575,
+          "precision": 0.5448545694309671
+        }
+      }
+    },
+    "camera_head": {
+      "samples": 200,
+      "elapsed_sec": 2021.3,
+      "methods": {
+        "depth_L4": {
+          "ods": 0.11123161144432962,
+          "ois": 0.11454770299083371,
+          "ap": 0.013652818257939701,
+          "ods_threshold": 0.2
+        },
+        "depth_L8": {
+          "ods": 0.13715283050251062,
+          "ois": 0.14123050909356535,
+          "ap": 0.020555633592787715,
+          "ods_threshold": 0.1
+        },
+        "depth_L16": {
+          "ods": 0.1734414462311679,
+          "ois": 0.17957710472479138,
+          "ap": 0.02918671112890431,
+          "ods_threshold": 0.05
+        },
+        "depth_L32": {
+          "ods": 0.28750436758475933,
+          "ois": 0.292466161704744,
+          "ap": 0.07615168220679258,
+          "ods_threshold": 0.02
+        },
+        "depth_L64": {
+          "ods": 0.3235619978784766,
+          "ois": 0.3274563199143963,
+          "ap": 0.09932256499273515,
+          "ods_threshold": 0.01
+        },
+        "random_L16": {
+          "ods": 0.4319214279616693,
+          "ois": 0.43890326144037256,
+          "ap": 0.22374593117611644,
+          "ods_threshold": 0.06
+        },
+        "reconstruction_sobel": {
+          "ods": 0.4927480148380185,
+          "ois": 0.5070511970095467,
+          "ap": 0.23945028121597922,
+          "ods_threshold": 0.02727272727272727
+        },
+        "reconstruction_canny_fixed": {
+          "f1": 0.513868987076372,
+          "recall": 0.4770376664760193,
+          "precision": 0.5568635363074591
+        }
+      }
+    },
+    "camera_token": {
+      "samples": 200,
+      "elapsed_sec": 1877.3,
+      "methods": {
+        "depth_L4": {
+          "ods": 0.11074817347219706,
+          "ois": 0.11339748176391791,
+          "ap": 0.01676890492491788,
+          "ods_threshold": 0.2
+        },
+        "depth_L8": {
+          "ods": 0.16703803362646868,
+          "ois": 0.169174425460599,
+          "ap": 0.029618496277596093,
+          "ods_threshold": 0.1
+        },
+        "depth_L16": {
+          "ods": 0.20493559420090288,
+          "ois": 0.20853190618422784,
+          "ap": 0.04281802783988414,
+          "ods_threshold": 0.05
+        },
+        "depth_L32": {
+          "ods": 0.24467380482676304,
+          "ois": 0.25067055656967246,
+          "ap": 0.05827652315582466,
+          "ods_threshold": 0.03
+        },
+        "depth_L64": {
+          "ods": 0.3300516964522616,
+          "ois": 0.3339790242530199,
+          "ap": 0.10848071916980993,
+          "ods_threshold": 0.01
+        },
+        "random_L16": {
+          "ods": 0.42391611124021966,
+          "ois": 0.43020800708959855,
+          "ap": 0.21409215024154954,
+          "ods_threshold": 0.06
+        },
+        "reconstruction_sobel": {
+          "ods": 0.4848311933167479,
+          "ois": 0.49808755696499163,
+          "ap": 0.2286953858177268,
+          "ods_threshold": 0.03
+        },
+        "reconstruction_canny_fixed": {
+          "f1": 0.5041857251828371,
+          "recall": 0.47886820818694337,
+          "precision": 0.532329725212652
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,995 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1296pt" height="1022.4pt" viewBox="0 0 1296 1022.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T02:17:57.858546</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 1022.4 
+L 1296 1022.4 
+L 1296 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 43.2 102.24 
+L 1252.8 102.24 
+Q 1260 102.24 1260 109.44 
+L 1260 158.4 
+Q 1260 165.6 1252.8 165.6 
+L 43.2 165.6 
+Q 36 165.6 36 158.4 
+L 36 109.44 
+Q 36 102.24 43.2 102.24 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #f0f3f5; stroke: #66737e; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 145.44 237.6 
+Q 145.44 242.500342 145.44 245.500026 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 148.04 240.300026 
+L 145.44 245.500026 
+L 142.84 240.300026 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 46.08 248.4 
+L 244.8 248.4 
+Q 252 248.4 252 255.6 
+L 252 304.56 
+Q 252 311.76 244.8 311.76 
+L 46.08 311.76 
+Q 38.88 311.76 38.88 304.56 
+L 38.88 255.6 
+Q 38.88 248.4 46.08 248.4 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #eaf2fa; stroke: #2b6596; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 145.44 311.76 
+Q 145.44 326.020913 145.44 338.381168 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 148.04 333.181168 
+L 145.44 338.381168 
+L 142.84 333.181168 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 46.08 341.28 
+L 244.8 341.28 
+Q 252 341.28 252 348.48 
+L 252 390.24 
+Q 252 397.44 244.8 397.44 
+L 46.08 397.44 
+Q 38.88 397.44 38.88 390.24 
+L 38.88 348.48 
+Q 38.88 341.28 46.08 341.28 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #eaf2fa; stroke: #2b6596; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 145.44 397.44 
+Q 145.44 412.059814 145.44 424.778971 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 148.04 419.578971 
+L 145.44 424.778971 
+L 142.84 419.578971 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 46.08 427.68 
+L 244.8 427.68 
+Q 252 427.68 252 434.88 
+L 252 486.72 
+Q 252 493.92 244.8 493.92 
+L 46.08 493.92 
+Q 38.88 493.92 38.88 486.72 
+L 38.88 434.88 
+Q 38.88 427.68 46.08 427.68 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #f1ecf7; stroke: #72559b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 145.44 493.92 
+Q 145.44 509.619683 145.44 523.418707 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 148.04 518.218707 
+L 145.44 523.418707 
+L 142.84 518.218707 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 46.08 526.32 
+L 244.8 526.32 
+Q 252 526.32 252 533.52 
+L 252 585.36 
+Q 252 592.56 244.8 592.56 
+L 46.08 592.56 
+Q 38.88 592.56 38.88 585.36 
+L 38.88 533.52 
+Q 38.88 526.32 46.08 526.32 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #f1ecf7; stroke: #72559b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 145.44 592.56 
+Q 145.44 617.260122 145.44 640.059586 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 148.04 634.859586 
+L 145.44 640.059586 
+L 142.84 634.859586 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 46.08 642.96 
+L 244.8 642.96 
+Q 252 642.96 252 650.16 
+L 252 709.2 
+Q 252 716.4 244.8 716.4 
+L 46.08 716.4 
+Q 38.88 716.4 38.88 709.2 
+L 38.88 650.16 
+Q 38.88 642.96 46.08 642.96 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #e5f4f1; stroke: #187c78; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 281.52 642.96 
+L 414.72 642.96 
+Q 421.92 642.96 421.92 650.16 
+L 421.92 709.2 
+Q 421.92 716.4 414.72 716.4 
+L 281.52 716.4 
+Q 274.32 716.4 274.32 709.2 
+L 274.32 650.16 
+Q 274.32 642.96 281.52 642.96 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #f0f3f5; stroke: #66737e; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 145.44 716.4 
+Q 145.44 740.020935 145.44 761.741212 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #187c78; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 148.04 756.541212 
+L 145.44 761.741212 
+L 142.84 756.541212 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #187c78; stroke: #187c78; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 348.12 716.4 
+Q 348.12 740.020935 348.12 761.741212 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #66737e; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 350.72 756.541212 
+L 348.12 761.741212 
+L 345.52 756.541212 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #66737e; stroke: #66737e; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 46.08 764.64 
+L 414.72 764.64 
+Q 421.92 764.64 421.92 771.84 
+L 421.92 816.48 
+Q 421.92 823.68 414.72 823.68 
+L 46.08 823.68 
+Q 38.88 823.68 38.88 816.48 
+L 38.88 771.84 
+Q 38.88 764.64 46.08 764.64 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #e5f4f1; stroke: #187c78; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 230.4 823.68 
+Q 230.4 838.659243 230.4 851.737829 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 233 846.537829 
+L 230.4 851.737829 
+L 227.8 846.537829 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 46.08 854.64 
+L 414.72 854.64 
+Q 421.92 854.64 421.92 861.84 
+L 421.92 902.16 
+Q 421.92 909.36 414.72 909.36 
+L 46.08 909.36 
+Q 38.88 909.36 38.88 902.16 
+L 38.88 861.84 
+Q 38.88 854.64 46.08 854.64 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #fbeff2; stroke: #ae5364; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 563.04 237.6 
+Q 563.04 242.500342 563.04 245.500026 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 565.64 240.300026 
+L 563.04 245.500026 
+L 560.44 240.300026 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 463.68 248.4 
+L 662.4 248.4 
+Q 669.6 248.4 669.6 255.6 
+L 669.6 304.56 
+Q 669.6 311.76 662.4 311.76 
+L 463.68 311.76 
+Q 456.48 311.76 456.48 304.56 
+L 456.48 255.6 
+Q 456.48 248.4 463.68 248.4 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #eaf2fa; stroke: #2b6596; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 563.04 311.76 
+Q 563.04 326.020913 563.04 338.381168 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 565.64 333.181168 
+L 563.04 338.381168 
+L 560.44 333.181168 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 463.68 341.28 
+L 662.4 341.28 
+Q 669.6 341.28 669.6 348.48 
+L 669.6 390.24 
+Q 669.6 397.44 662.4 397.44 
+L 463.68 397.44 
+Q 456.48 397.44 456.48 390.24 
+L 456.48 348.48 
+Q 456.48 341.28 463.68 341.28 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #eaf2fa; stroke: #2b6596; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 563.04 397.44 
+Q 563.04 412.059814 563.04 424.778971 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 565.64 419.578971 
+L 563.04 424.778971 
+L 560.44 419.578971 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 463.68 427.68 
+L 662.4 427.68 
+Q 669.6 427.68 669.6 434.88 
+L 669.6 486.72 
+Q 669.6 493.92 662.4 493.92 
+L 463.68 493.92 
+Q 456.48 493.92 456.48 486.72 
+L 456.48 434.88 
+Q 456.48 427.68 463.68 427.68 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #f1ecf7; stroke: #72559b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 563.04 493.92 
+Q 563.04 509.619683 563.04 523.418707 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 565.64 518.218707 
+L 563.04 523.418707 
+L 560.44 518.218707 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 463.68 526.32 
+L 662.4 526.32 
+Q 669.6 526.32 669.6 533.52 
+L 669.6 585.36 
+Q 669.6 592.56 662.4 592.56 
+L 463.68 592.56 
+Q 456.48 592.56 456.48 585.36 
+L 456.48 533.52 
+Q 456.48 526.32 463.68 526.32 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #f1ecf7; stroke: #72559b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 563.04 592.56 
+Q 563.04 617.260122 563.04 640.059586 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 565.64 634.859586 
+L 563.04 640.059586 
+L 560.44 634.859586 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 463.68 642.96 
+L 662.4 642.96 
+Q 669.6 642.96 669.6 650.16 
+L 669.6 709.2 
+Q 669.6 716.4 662.4 716.4 
+L 463.68 716.4 
+Q 456.48 716.4 456.48 709.2 
+L 456.48 650.16 
+Q 456.48 642.96 463.68 642.96 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #e5f4f1; stroke: #187c78; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 669.6 280.08 
+Q 680.260034 280.08 689.019411 280.08 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #ad601c; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 683.819411 277.48 
+L 689.019411 280.08 
+L 683.819411 282.68 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #ad601c; stroke: #ad601c; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 699.12 248.4 
+L 832.32 248.4 
+Q 839.52 248.4 839.52 255.6 
+L 839.52 304.56 
+Q 839.52 311.76 832.32 311.76 
+L 699.12 311.76 
+Q 691.92 311.76 691.92 304.56 
+L 691.92 255.6 
+Q 691.92 248.4 699.12 248.4 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #fff0e0; stroke: #ad601c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 765.72 311.76 
+Q 765.72 369.21943 765.72 424.778202 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #ad601c; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 768.32 419.578202 
+L 765.72 424.778202 
+L 763.12 419.578202 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #ad601c; stroke: #ad601c; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 699.12 427.68 
+L 832.32 427.68 
+Q 839.52 427.68 839.52 434.88 
+L 839.52 486.72 
+Q 839.52 493.92 832.32 493.92 
+L 699.12 493.92 
+Q 691.92 493.92 691.92 486.72 
+L 691.92 434.88 
+Q 691.92 427.68 699.12 427.68 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #fff0e0; stroke: #ad601c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 765.72 493.92 
+Q 765.72 567.941957 765.72 640.063256 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #ad601c; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 768.32 634.863256 
+L 765.72 640.063256 
+L 763.12 634.863256 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #ad601c; stroke: #ad601c; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 699.12 642.96 
+L 832.32 642.96 
+Q 839.52 642.96 839.52 650.16 
+L 839.52 709.2 
+Q 839.52 716.4 832.32 716.4 
+L 699.12 716.4 
+Q 691.92 716.4 691.92 709.2 
+L 691.92 650.16 
+Q 691.92 642.96 699.12 642.96 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #fff0e0; stroke: #ad601c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 563.04 716.4 
+Q 563.04 740.020935 563.04 761.741212 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #187c78; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 565.64 756.541212 
+L 563.04 761.741212 
+L 560.44 756.541212 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #187c78; stroke: #187c78; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 765.72 716.4 
+Q 765.72 740.020935 765.72 761.741212 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #ad601c; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 768.32 756.541212 
+L 765.72 761.741212 
+L 763.12 756.541212 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #ad601c; stroke: #ad601c; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 463.68 764.64 
+L 832.32 764.64 
+Q 839.52 764.64 839.52 771.84 
+L 839.52 816.48 
+Q 839.52 823.68 832.32 823.68 
+L 463.68 823.68 
+Q 456.48 823.68 456.48 816.48 
+L 456.48 771.84 
+Q 456.48 764.64 463.68 764.64 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #e5f4f1; stroke: #187c78; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 648 823.68 
+Q 648 838.659243 648 851.737829 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 650.6 846.537829 
+L 648 851.737829 
+L 645.4 846.537829 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 463.68 854.64 
+L 832.32 854.64 
+Q 839.52 854.64 839.52 861.84 
+L 839.52 902.16 
+Q 839.52 909.36 832.32 909.36 
+L 463.68 909.36 
+Q 456.48 909.36 456.48 902.16 
+L 456.48 861.84 
+Q 456.48 854.64 463.68 854.64 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #fbeff2; stroke: #ae5364; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 980.64 237.6 
+Q 980.64 242.500342 980.64 245.500026 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 983.24 240.300026 
+L 980.64 245.500026 
+L 978.04 240.300026 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 881.28 248.4 
+L 1080 248.4 
+Q 1087.2 248.4 1087.2 255.6 
+L 1087.2 304.56 
+Q 1087.2 311.76 1080 311.76 
+L 881.28 311.76 
+Q 874.08 311.76 874.08 304.56 
+L 874.08 255.6 
+Q 874.08 248.4 881.28 248.4 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #eaf2fa; stroke: #2b6596; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 980.64 311.76 
+Q 980.64 326.020913 980.64 338.381168 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 983.24 333.181168 
+L 980.64 338.381168 
+L 978.04 333.181168 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 881.28 341.28 
+L 1080 341.28 
+Q 1087.2 341.28 1087.2 348.48 
+L 1087.2 390.24 
+Q 1087.2 397.44 1080 397.44 
+L 881.28 397.44 
+Q 874.08 397.44 874.08 390.24 
+L 874.08 348.48 
+Q 874.08 341.28 881.28 341.28 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #eaf2fa; stroke: #2b6596; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 980.64 397.44 
+Q 980.64 412.059814 980.64 424.778971 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 983.24 419.578971 
+L 980.64 424.778971 
+L 978.04 419.578971 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 881.28 427.68 
+L 1080 427.68 
+Q 1087.2 427.68 1087.2 434.88 
+L 1087.2 486.72 
+Q 1087.2 493.92 1080 493.92 
+L 881.28 493.92 
+Q 874.08 493.92 874.08 486.72 
+L 874.08 434.88 
+Q 874.08 427.68 881.28 427.68 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #f1ecf7; stroke: #72559b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 980.64 493.92 
+Q 980.64 509.619683 980.64 523.418707 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 983.24 518.218707 
+L 980.64 523.418707 
+L 978.04 518.218707 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 881.28 526.32 
+L 1080 526.32 
+Q 1087.2 526.32 1087.2 533.52 
+L 1087.2 585.36 
+Q 1087.2 592.56 1080 592.56 
+L 881.28 592.56 
+Q 874.08 592.56 874.08 585.36 
+L 874.08 533.52 
+Q 874.08 526.32 881.28 526.32 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #f1ecf7; stroke: #72559b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 980.64 592.56 
+Q 980.64 617.260122 980.64 640.059586 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 983.24 634.859586 
+L 980.64 640.059586 
+L 978.04 634.859586 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 881.28 642.96 
+L 1080 642.96 
+Q 1087.2 642.96 1087.2 650.16 
+L 1087.2 709.2 
+Q 1087.2 716.4 1080 716.4 
+L 881.28 716.4 
+Q 874.08 716.4 874.08 709.2 
+L 874.08 650.16 
+Q 874.08 642.96 881.28 642.96 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #e5f4f1; stroke: #187c78; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 1087.2 559.44 
+Q 1097.860034 559.44 1106.619411 559.44 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #267448; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1101.419411 556.84 
+L 1106.619411 559.44 
+L 1101.419411 562.04 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #267448; stroke: #267448; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_51">
+    <path d="M 1116.72 526.32 
+L 1249.92 526.32 
+Q 1257.12 526.32 1257.12 533.52 
+L 1257.12 585.36 
+Q 1257.12 592.56 1249.92 592.56 
+L 1116.72 592.56 
+Q 1109.52 592.56 1109.52 585.36 
+L 1109.52 533.52 
+Q 1109.52 526.32 1116.72 526.32 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #e9f5ec; stroke: #267448; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_52">
+    <path d="M 1183.32 592.56 
+Q 1183.32 617.260122 1183.32 640.059586 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #267448; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1185.92 634.859586 
+L 1183.32 640.059586 
+L 1180.72 634.859586 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #267448; stroke: #267448; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_53">
+    <path d="M 1116.72 642.96 
+L 1249.92 642.96 
+Q 1257.12 642.96 1257.12 650.16 
+L 1257.12 709.2 
+Q 1257.12 716.4 1249.92 716.4 
+L 1116.72 716.4 
+Q 1109.52 716.4 1109.52 709.2 
+L 1109.52 650.16 
+Q 1109.52 642.96 1116.72 642.96 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #e9f5ec; stroke: #267448; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_54">
+    <path d="M 980.64 716.4 
+Q 980.64 740.020935 980.64 761.741212 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #187c78; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 983.24 756.541212 
+L 980.64 761.741212 
+L 978.04 756.541212 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #187c78; stroke: #187c78; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_55">
+    <path d="M 1183.32 716.4 
+Q 1183.32 740.020935 1183.32 761.741212 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #267448; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1185.92 756.541212 
+L 1183.32 761.741212 
+L 1180.72 756.541212 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #267448; stroke: #267448; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_56">
+    <path d="M 881.28 764.64 
+L 1249.92 764.64 
+Q 1257.12 764.64 1257.12 771.84 
+L 1257.12 816.48 
+Q 1257.12 823.68 1249.92 823.68 
+L 881.28 823.68 
+Q 874.08 823.68 874.08 816.48 
+L 874.08 771.84 
+Q 874.08 764.64 881.28 764.64 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #e5f4f1; stroke: #187c78; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_57">
+    <path d="M 1065.6 823.68 
+Q 1065.6 838.659243 1065.6 851.737829 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1068.2 846.537829 
+L 1065.6 851.737829 
+L 1063 846.537829 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #758a9d; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_58">
+    <path d="M 881.28 854.64 
+L 1249.92 854.64 
+Q 1257.12 854.64 1257.12 861.84 
+L 1257.12 902.16 
+Q 1257.12 909.36 1249.92 909.36 
+L 881.28 909.36 
+Q 874.08 909.36 874.08 902.16 
+L 874.08 861.84 
+Q 874.08 854.64 881.28 854.64 
+z
+" clip-path="url(#p9332bdd2fc)" style="fill: #fbeff2; stroke: #ae5364; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 43.2 165.6 
+L 43.2 237.6 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 43.2 237.6 
+L 145.44 237.6 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 439.2 200.16 
+L 439.2 921.6 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #d8e1e9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 460.8 165.6 
+L 460.8 237.6 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 460.8 237.6 
+L 563.04 237.6 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 856.8 200.16 
+L 856.8 921.6 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #d8e1e9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 878.4 165.6 
+L 878.4 237.6 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 878.4 237.6 
+L 980.64 237.6 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #758a9d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 36 943.2 
+L 1260 943.2 
+" clip-path="url(#p9332bdd2fc)" style="fill: none; stroke: #d8e1e9; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 26px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #193047" x="36" y="43.90375" transform="rotate(-0 36 43.90375)">Fixed / Camera Head / Camera Token：整体结构</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #596b7d" x="36" y="74.317813" transform="rotate(-0 36 74.317813)">尺寸示例：ImageNet Paper-Exact v2（2026-12-02）｜三者主干结构一致，各自训练独立权重</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: end; fill: #596b7d" x="1260" y="39.500937" transform="rotate(-0 1260 39.500937)">01 / 02</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="648" y="129.488109" transform="rotate(-0 648 129.488109)">输入图像 224 × 224 → Patch Embedding（16 × 16）→ 196 个 patch → 遮挡 75%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="648" y="152.447644" transform="rotate(-0 648 152.447644)">送入 Encoder：49 个可见 patch + 1 个 CLS；CLS 汇总可见图像内容</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 22px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #66737e" x="223.2" y="206.921875" transform="rotate(-0 223.2 206.921875)">Fixed</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="223.2" y="227.741016" transform="rotate(-0 223.2 227.741016)">相机保持固定</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="145.44" y="276.913813" transform="rotate(-0 145.44 276.913813)">ViT-B Encoder</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="145.44" y="299.629362" transform="rotate(-0 145.44 299.629362)">12 层 · 768 维</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="145.44" y="366.297328" transform="rotate(-0 145.44 366.297328)">投影 768 → 512</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="145.44" y="386.5893" transform="rotate(-0 145.44 386.5893)">保留 CLS + 49 个可见特征</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="145.44" y="456.103258" transform="rotate(-0 145.44 456.103258)">拼接 512 个高斯 token</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="145.44" y="480.527387" transform="rotate(-0 145.44 480.527387)">50 + 512 = 562 个 token</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="145.44" y="555.469" transform="rotate(-0 145.44 555.469)">Gaussian Decoder</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11.9px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="145.44" y="578.951762" transform="rotate(-0 145.44 578.951762)">8 层 · 512 维 · 联合自注意力</text>
+   </g>
+   <g id="text_16">
+    <g id="patch_59">
+     <path d="M 82.854844 625.8925 
+L 208.025156 625.8925 
+L 208.025156 605.3075 
+L 82.854844 605.3075 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="145.44" y="619.755273" transform="rotate(-0 145.44 619.755273)">取最后 512 个高斯特征</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="145.44" y="674.44525" transform="rotate(-0 145.44 674.44525)">高斯参数头</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(67.503242 692.366512)">Linear 512 → 14 + 参数映射</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(72.444648 709.041512)">生成 512 个 3D Gaussians</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="348.12" y="674.4765" transform="rotate(-0 348.12 674.4765)">固定相机</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(323.846563 691.992763)">f = 560</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(301.40125 709.468622)">tx = 0，ty = 0</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="230.4" y="791.380172" transform="rotate(-0 230.4 791.380172)">可微透视渲染器</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="230.4" y="812.436466" transform="rotate(-0 230.4 812.436466)">3D 高斯 + 相机 → 重建图像</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="230.4" y="879.542" transform="rotate(-0 230.4 879.542)">重建图像 → 遮挡区域 MSE</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="230.4" y="898.516264" transform="rotate(-0 230.4 898.516264)">与原图被遮挡位置比较；梯度经渲染器回传</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 22px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #ad601c" x="640.8" y="206.921875" transform="rotate(-0 640.8 206.921875)">Camera Head</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="640.8" y="227.692187" transform="rotate(-0 640.8 227.692187)">从编码器的全局特征预测相机</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="563.04" y="276.913813" transform="rotate(-0 563.04 276.913813)">ViT-B Encoder</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="563.04" y="299.629362" transform="rotate(-0 563.04 299.629362)">12 层 · 768 维</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="563.04" y="366.297328" transform="rotate(-0 563.04 366.297328)">投影 768 → 512</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="563.04" y="386.5893" transform="rotate(-0 563.04 386.5893)">保留 CLS + 49 个可见特征</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="563.04" y="456.103258" transform="rotate(-0 563.04 456.103258)">拼接 512 个高斯 token</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="563.04" y="480.527387" transform="rotate(-0 563.04 480.527387)">50 + 512 = 562 个 token</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="563.04" y="555.469" transform="rotate(-0 563.04 555.469)">Gaussian Decoder</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11.9px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="563.04" y="578.951762" transform="rotate(-0 563.04 578.951762)">8 层 · 512 维 · 联合自注意力</text>
+   </g>
+   <g id="text_35">
+    <g id="patch_60">
+     <path d="M 500.454844 625.8925 
+L 625.625156 625.8925 
+L 625.625156 605.3075 
+L 500.454844 605.3075 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="563.04" y="619.755273" transform="rotate(-0 563.04 619.755273)">取最后 512 个高斯特征</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="563.04" y="674.44525" transform="rotate(-0 563.04 674.44525)">高斯参数头</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(485.103242 692.366512)">Linear 512 → 14 + 参数映射</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(490.044648 709.041512)">生成 512 个 3D Gaussians</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="765.72" y="275.3885" transform="rotate(-0 765.72 275.3885)">取 Encoder CLS</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="765.72" y="298.567331" transform="rotate(-0 765.72 298.567331)">LN + Linear 768 → 384</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="765.72" y="456.614" transform="rotate(-0 765.72 456.614)">相机迭代头</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="765.72" y="480.502973" transform="rotate(-0 765.72 480.502973)">4 层 × 4 次复用</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="765.72" y="674.025328" transform="rotate(-0 765.72 674.025328)">逐图预测相机</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(716.31082 690.957919)">f = 560 · exp(a)</text>
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(747.171172 708.722567)">tx，ty</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="648" y="791.380172" transform="rotate(-0 648 791.380172)">可微透视渲染器</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="648" y="812.436466" transform="rotate(-0 648 812.436466)">3D 高斯 + 相机 → 重建图像</text>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="648" y="879.542" transform="rotate(-0 648 879.542)">重建图像 → 遮挡区域 MSE</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="648" y="898.516264" transform="rotate(-0 648 898.516264)">与原图被遮挡位置比较；梯度经渲染器回传</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 700; font-size: 22px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #267448" x="1058.4" y="206.921875" transform="rotate(-0 1058.4 206.921875)">Camera Token</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="1058.4" y="227.692187" transform="rotate(-0 1058.4 227.692187)">用独立查询读取解码后的上下文</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="980.64" y="276.913813" transform="rotate(-0 980.64 276.913813)">ViT-B Encoder</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="980.64" y="299.629362" transform="rotate(-0 980.64 299.629362)">12 层 · 768 维</text>
+   </g>
+   <g id="text_52">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="980.64" y="366.297328" transform="rotate(-0 980.64 366.297328)">投影 768 → 512</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="980.64" y="386.5893" transform="rotate(-0 980.64 386.5893)">保留 CLS + 49 个可见特征</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="980.64" y="456.103258" transform="rotate(-0 980.64 456.103258)">拼接 512 个高斯 token</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="980.64" y="480.527387" transform="rotate(-0 980.64 480.527387)">50 + 512 = 562 个 token</text>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="980.64" y="555.469" transform="rotate(-0 980.64 555.469)">Gaussian Decoder</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 11.9px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="980.64" y="578.951762" transform="rotate(-0 980.64 578.951762)">8 层 · 512 维 · 联合自注意力</text>
+   </g>
+   <g id="text_58">
+    <g id="patch_61">
+     <path d="M 918.054844 625.8925 
+L 1043.225156 625.8925 
+L 1043.225156 605.3075 
+L 918.054844 605.3075 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="980.64" y="619.755273" transform="rotate(-0 980.64 619.755273)">取最后 512 个高斯特征</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="980.64" y="674.44525" transform="rotate(-0 980.64 674.44525)">高斯参数头</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(902.703242 692.366512)">Linear 512 → 14 + 参数映射</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(907.644648 709.041512)">生成 512 个 3D Gaussians</text>
+   </g>
+   <g id="text_61">
+    <text style="font-weight: 700; font-size: 12.8px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="1183.32" y="554.129" transform="rotate(-0 1183.32 554.129)">独立 Camera Reader</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(1127.282438 570.63395)">可学习 Q + 上下文 K/V</text>
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(1130.495563 585.983247)">1 层 Cross-Attention</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #267448" transform="translate(1133.794125 459.385)">读取 Decoder 输出</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #267448" transform="translate(1133.4345 475.646875)">前 50 个上下文特征</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #267448" transform="translate(1109.98625 491.2035)">（CLS + 49 个可见 patch）</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="1183.32" y="674.414" transform="rotate(-0 1183.32 674.414)">相机迭代头</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(1140.875117 692.344052)">4 层 × 4 次复用</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; fill: #596b7d" transform="translate(1143.3575 708.384755)">输出 (a, tx, ty)</text>
+   </g>
+   <g id="text_66">
+    <g id="patch_62">
+     <path d="M 1135.908555 751.8925 
+L 1230.731445 751.8925 
+L 1230.731445 731.3075 
+L 1135.908555 731.3075 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #267448" x="1183.32" y="744.773281" transform="rotate(-0 1183.32 744.773281)">f = 560 · exp(a)</text>
+   </g>
+   <g id="text_67">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="1065.6" y="791.380172" transform="rotate(-0 1065.6 791.380172)">可微透视渲染器</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="1065.6" y="812.436466" transform="rotate(-0 1065.6 812.436466)">3D 高斯 + 相机 → 重建图像</text>
+   </g>
+   <g id="text_69">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #193047" x="1065.6" y="879.542" transform="rotate(-0 1065.6 879.542)">重建图像 → 遮挡区域 MSE</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #596b7d" x="1065.6" y="898.516264" transform="rotate(-0 1065.6 898.516264)">与原图被遮挡位置比较；梯度经渲染器回传</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #193047" x="36" y="973.959844" transform="rotate(-0 36 973.959844)">Fixed 固定的是相机，主干仍可训练。   两个 camera 由图像预测缩放 / 平移，直接影响最终重建。</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #596b7d" x="36" y="1001.050313" transform="rotate(-0 36 1001.050313)">Camera Token 的独立查询只在相机 Reader 中使用。高斯 Decoder 内部没有新增 camera token。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9332bdd2fc">
+   <rect x="0" y="0" width="1296" height="1022.4"/>
+  </clipPath>
+ </defs>
+</svg>

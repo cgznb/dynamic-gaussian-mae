@@ -1,0 +1,56 @@
+{
+  "sources": [
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/layer1_summary.json",
+      "snapshot": "evidence/layer1_summary.json",
+      "sha256": "e232043a184aa85de007eec7c85a0c5d2c2dd587d39b4e94a662cfd6c2bd0efc"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/layer2_summary.json",
+      "snapshot": "evidence/layer2_summary.json",
+      "sha256": "757840b9f4cac7c9f119d5fe9e8eb076fed45031110796bd11b39f86ee8c7751"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/layer3_summary.json",
+      "snapshot": "evidence/layer3_summary.json",
+      "sha256": "b5046bca4446e8dcece17ca888d376a9e1f2d3d3a3f61507f51c4ebf822287dc"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/suite_summary.json",
+      "snapshot": "evidence/suite_summary.json",
+      "sha256": "c22a7de97acc3277ceec934a02695a6e9069036a7c73701774f152551121815e"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_camera_ddp_20261130/fixed_vitb_mask75_sf1_b4096_seed44/completion.json",
+      "snapshot": "evidence/completion.json",
+      "sha256": "538194efacbc56bb05ce1df56c63231e99e20d6e5b2da73aed5fc5ef0c617ac7"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/fixed/completion.json",
+      "snapshot": "evidence/fixed_completion.json",
+      "sha256": "6a9d57eb4e0fc70cebd070122e168521ad2ec6965739f94c8ba89a31fc802b47"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_camera_ddp_20261130/camera_head_vitb_mask75_sf1_b4096_seed44/completion.json",
+      "snapshot": "evidence/camera_head_vitb_mask75_sf1_b4096_seed44_completion.json",
+      "sha256": "ffcf7b4a09e16a9b39e04e6122a15e5f764dbc7c20b57a13bd9a7bffdfddd58f"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_head/completion.json",
+      "snapshot": "evidence/camera_head_completion.json",
+      "sha256": "8e608cc4cda8bb750cf35c89d33da3475ceea052755eddd6b46b220b7aac0e84"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_camera_ddp_20261130/camera_token_vitb_mask75_sf1_b4096_seed44/completion.json",
+      "snapshot": "evidence/camera_token_vitb_mask75_sf1_b4096_seed44_completion.json",
+      "sha256": "07197b048c1b8ef505116e4ac24fb52f7ae7f27dc56543e887c624380da7aade"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_token/completion.json",
+      "snapshot": "evidence/camera_token_completion.json",
+      "sha256": "56070493121338ccd7fdf311a170a53bfc07f2c94c14a2087a2e25799969951a"
+    }
+  ],
+  "date": "2026-12-04",
+  "checkpoint_hashes": "Recorded hashes from original evaluation, not rehashed in this build."
+}

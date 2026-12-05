@@ -1,0 +1,41 @@
+{
+  "date_utc": "2026-12-04",
+  "scope": "ImageNet Paper-Exact v2 baseline; fixed / camera_head / camera_token",
+  "source_files": [
+    {
+      "path": "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202/src/paper_exact_gmae.py",
+      "sha256": "ee4c9cb9d66ca4c077f3626976d3ef6b9bcd66d592f1577677bd7ab875fa61b2"
+    },
+    {
+      "path": "/personal_fast_storage/GMAE/versions/imagenet_camera_ddp_20261130/src/imagenet_camera_gmae.py",
+      "sha256": "9a2ba1086aab3a5f60446dc5f8f9f0f0432669923891cba768941465475393f9"
+    },
+    {
+      "path": "/personal_fast_storage/GMAE/src/gmae.py",
+      "sha256": "b1e71a3d6cf8236e44aa26c6c7436fe8937c072cbf3792aa53a690960d67b31b"
+    },
+    {
+      "path": "/personal_fast_storage/GMAE/src/gmae_camera.py",
+      "sha256": "edb045964d6de77e72ede059ccd37c48aa3139c790fa20bb8fe9fc447fed574a"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/fixed_vitb_pinhole560_pe2_b4096_seed44/config.json",
+      "sha256": "407417e12e2cd1c3540824dc0055e6c4ee0a2f0d08a9a8b325b6a3124ee8bfb2"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/camera_head_vitb_pinhole560_pe2_b4096_seed44/config.json",
+      "sha256": "b5e05052f6ec2f113ab5af702d16cfa500df4db39644aed049ecde88dd529ab5"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_paper_exact_v2_pinhole_20261202/camera_token_vitb_pinhole560_pe2_b4096_seed44/config.json",
+      "sha256": "e2eb268a3c131a317575402df86d484b47cd3cfda558afd7413db7f3361ad87d"
+    }
+  ],
+  "artifacts": [
+    "01_architecture_overview.png",
+    "01_architecture_overview.svg",
+    "02_camera_branch_detail.png",
+    "02_camera_branch_detail.svg",
+    "camera_fixed_architecture.pdf"
+  ]
+}

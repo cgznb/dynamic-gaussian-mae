@@ -1,0 +1,21 @@
+{
+  "slides": 12,
+  "pdf_pages": 12,
+  "all_slides_have_notes": true,
+  "archive_error": null,
+  "missing_text": [],
+  "text_box_spills": [],
+  "text_outside_page": [],
+  "replacement_glyph_pages": [],
+  "shapes_outside_page": [],
+  "files": {
+    "GMAE_400轮相机三模型_网络与评测_20261204.pptx": {
+      "bytes": 1053786,
+      "sha256": "d88221ccde277713a57e7dd2de370076bbc82f2eda765e9b81f8ae00d9f70aa2"
+    },
+    "GMAE_400轮相机三模型_网络与评测_20261204.pdf": {
+      "bytes": 725458,
+      "sha256": "30a316efb84b51fdc8dd5e8d1cbf3942553a46fc790ddfdcf5c60b3276c7b290"
+    }
+  }
+}

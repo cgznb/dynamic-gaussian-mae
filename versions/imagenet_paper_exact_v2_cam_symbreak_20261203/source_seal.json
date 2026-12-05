@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "sealed_at_utc": "2026-12-03T17:53:51.485271+00:00",
+  "package": "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203",
+  "baseline_package": "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202",
+  "baseline_source_seal_sha256": "33f5168cda217c14bdc1b3f98080651d23563847d94ef0964ac8e70ad4948a86",
+  "validation_report": "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/validation_report.json",
+  "files": {
+    "/personal_fast_storage/GMAE/docs/PE2_Camera_Symmetry_Breaking_Design_ZH.md": "ccb7ca4f80803e04e772eb71ec319d8deb4c91be613fa892dbb8e69704cd922b",
+    "/personal_fast_storage/GMAE/scripts/launch_imagenet_pe2_cam_symbreak_1x8.sh": "95aa3ce463628bd3a7430810397fdebf3b1e37a6489732cc366dee4bac338840",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/README_ZH.md": "1cc51ac0d96898dbd42da0459fb3e87dc6c7800ca842c19ad8632beabf82cd6a",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/launch_1x8.sh": "d7cc1164032876f2ea93e7aa08968af52f58db391cf761b1f2bb4a1f0efa8c7b",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/launch_2x8.sh": "63b0078e1adad6e0adaacbc34171f035ee256f66554356fe3eaddff98f66a873",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/src/__init__.py": "4f7ba29145e6f86be399ffeb1484edd09c68664ce06eda8cba0c05c55caf3475",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/src/paper_exact_gmae.py": "ba7a40dd6cb38d6ca3371acbf85f81a45a020b3528882d0c6237f34de77f8e0f",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/submit_zenith_3x_1x8_lp.py": "5d25063f0e2d2a92ef18fa59eb9dded3b3095e1fcb89f409d270fead4c586542",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_cache_contracts.py": "17eede95bab196628ddb804b7db04f95fd5139cd33e098f5448429e84edb4c76",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_cam_symbreak.py": "cd204a73c476ccab4d67026e4a0f9d35b70e5bade8b236b9e1ab44d23d542cc2",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_model_combinations.py": "02db7b9ede3427dcca896c097eac552575b687485219fa2282e0326018185df8",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_paper_exact_v2.py": "ef81a3dbbf553c61759066c135eb1192b4bea482da66572ffa0f0e3c47fb026f",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tools/__init__.py": "69e8b1ae10772e204e97f010ad482e0372c249b77ec679639d61cf556eb6e812",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tools/camera_cache_io.py": "8735b53f60836db603501f47495f6d510b802d2fb1393dc482931e1324253f86",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tools/extract_imagenet_exif_camera.py": "65f0e12731b105f29cad1efafce6ceaf305277a8da102c980281ab92d329f3d2",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tools/extract_imagenet_teacher_camera.py": "b2d93d389f59a69abb25c9bb019eec88e68570715443d9c3d29311ca6d362579",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/__init__.py": "abad7e54a57903eedf3fcf16dc84e2763f2112fd2f993ccc8096871e773e3419",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/imagenet_data.py": "a7da36090a2fda2b4605bcac7703e747aa9bc571043cf5be2f3e9d9906b6cc43",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/schedule.py": "09eb80e15f444252130212eb292581744b5fb895e0743a251dc88a330f065e6b",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/train_cam_symbreak_ddp.py": "00cf13c79d4ae7bb7fa27aa068ea407e099ec6cca6818c8f180aa0604b034cc3",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/train_imagenet_paper_exact_v2_ddp.py": "cd1be79c15b960233a73bb909f29cf966da88dc07810e0c48068d0f11806d244",
+    "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/validation_report.json": "955b1c2eb4dfb66c650a046f225b35c4ce47942e575b68e9eeb3f9516bc66de1"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "protocol": "Old 20261130 ImageNet 400ep camera suite; raw validation points, no smoothing. PPT-oriented 6.2 by 3.8 inch, 250 dpi charts.",
+  "sources": [
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_camera_ddp_20261130/fixed_vitb_mask75_sf1_b4096_seed44/metrics.csv",
+      "sha256": "81d09baeb082af35282833c68812c5232e7671ed52131574958e674557ee7e6e"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_camera_ddp_20261130/camera_head_vitb_mask75_sf1_b4096_seed44/metrics.csv",
+      "sha256": "fa19673d58f333ff5705d4f4fd5590619b5a71a93fee176cd98f1eff0a588a91"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_camera_ddp_20261130/camera_token_vitb_mask75_sf1_b4096_seed44/metrics.csv",
+      "sha256": "ecbacc58f8f7548f4454fd11e5963a8b7dca62fc546d68b5f083016775fff89c"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/fixed/metrics.csv",
+      "sha256": "e1bc2935e045ca1bd9ec59b8dc52c12415342d49b1d0356d4193c391e59b346a"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_head/metrics.csv",
+      "sha256": "cedec6876eaa873bbc236d3c1b30186432ad1470f63fd97a290443125964b235"
+    },
+    {
+      "path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet1k_vitb_camera_20261202/online_linear_probe_90ep/camera_token/metrics.csv",
+      "sha256": "7d46dbe7ac1e37c4ec97a3299d196ad40eeb619405f38a2fdaef84f460bc47f1"
+    }
+  ],
+  "assets": {
+    "pretrain_val_mse_ppt.png": {
+      "size": [
+        1550,
+        950
+      ],
+      "sha256": "88669e93e996cdf3f266e8a8abd77c5f10e4e68c2d9ad0e195ae82ed1a5ce233"
+    },
+    "online_lars_mean_cls_top1_ppt.png": {
+      "size": [
+        1550,
+        950
+      ],
+      "sha256": "e8015be21108dd84ed156430f70a55a4e6f006fb946592dbaa961b052748c302"
+    }
+  }
+}

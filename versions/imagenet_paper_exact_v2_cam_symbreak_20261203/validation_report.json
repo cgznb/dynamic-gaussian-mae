@@ -1,0 +1,1780 @@
+{
+  "status": "passed",
+  "accepted_at_utc": "2026-12-03T16:21:13.567282+00:00",
+  "baseline_package": "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_20261202",
+  "target_package": "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203",
+  "design_document": "/personal_fast_storage/GMAE/docs/PE2_Camera_Symmetry_Breaking_Design_ZH.md",
+  "python": "/personal_fast_storage/GMAE/.venv/bin/python",
+  "torch": "2.1.0+cu121",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "test_command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_cam_symbreak.py",
+  "main_test_run_id": "1796314665156511945",
+  "main_tests": [
+    {
+      "test": "test_v2_backward_compat_step0_bit_identical",
+      "status": "passed",
+      "seconds": 1.4548182357102633
+    },
+    {
+      "test": "test_principal_point_m_matrix_and_batched_cuda_parity",
+      "status": "passed",
+      "seconds": 0.1867597047239542
+    },
+    {
+      "test": "test_scheme1_dual_crop_geometry_and_grad",
+      "status": "passed",
+      "seconds": 0.7524576354771852
+    },
+    {
+      "test": "test_scheme2_exif_mock_crop_transform_and_sparse_ddp",
+      "status": "passed",
+      "seconds": 8.999925775453448
+    },
+    {
+      "test": "test_scheme3_canonical_hard_invariants_and_symmetry_break_toy",
+      "status": "passed",
+      "seconds": 7.753577392548323
+    },
+    {
+      "test": "test_real_cuda_capacity_and_autoresume",
+      "status": "passed",
+      "seconds": 122.83889988064766
+    }
+  ],
+  "supplementary_checks": {
+    "model_combination_test_cases": 4,
+    "orthogonal_combinations": 48,
+    "cache_contract_test_cases": 7,
+    "legacy_nine_alignments_cpu": "passed",
+    "multiworker_resume_data": "bit_identical"
+  },
+  "preset_preflights": {
+    "presets": 6,
+    "variants_per_preset": 3,
+    "total": 18,
+    "status": "passed",
+    "weak_supervision_cache": "synthetic_mock_preflight, shape/index validation only"
+  },
+  "measurements": {
+    "test1_step0": {
+      "status": "passed",
+      "comparisons": [
+        {
+          "device": "cpu",
+          "variant": "fixed",
+          "loss": 0.20106366276741028,
+          "max_error": 0.0
+        },
+        {
+          "device": "cpu",
+          "variant": "camera_head",
+          "loss": 0.20106366276741028,
+          "max_error": 0.0
+        },
+        {
+          "device": "cpu",
+          "variant": "camera_token",
+          "loss": 0.20106366276741028,
+          "max_error": 0.0
+        },
+        {
+          "device": "cuda:0",
+          "variant": "fixed",
+          "loss": 0.23128344118595123,
+          "max_error": 0.0
+        },
+        {
+          "device": "cuda:0",
+          "variant": "camera_head",
+          "loss": 0.23128344118595123,
+          "max_error": 0.0
+        },
+        {
+          "device": "cuda:0",
+          "variant": "camera_token",
+          "loss": 0.23128344118595123,
+          "max_error": 0.0
+        }
+      ]
+    },
+    "test2_rasterization": {
+      "status": "passed",
+      "native_max_error": 1.2516975402832031e-06,
+      "batched_max_error": 0.0,
+      "grad": [
+        [
+          -0.012166534550487995,
+          0.012991651892662048,
+          -0.0028098938055336475
+        ],
+        [
+          -0.00842668954282999,
+          -0.0006711449241265655,
+          0.008996313437819481
+        ],
+        [
+          0.005293859634548426,
+          -0.010641578584909439,
+          -0.002412205096334219
+        ]
+      ],
+      "offscreen": true,
+      "modes": [
+        [
+          "world_xy",
+          "fixed"
+        ],
+        [
+          "world_xy",
+          "dolly_zoom"
+        ],
+        [
+          "principal_point",
+          "dolly_zoom"
+        ]
+      ]
+    },
+    "test3_dual_crop": {
+      "status": "passed",
+      "max_coordinate_error": 2.208508945500398e-06,
+      "runs": [
+        {
+          "device": "cpu",
+          "variant": "fixed",
+          "loss": 0.2158769816160202
+        },
+        {
+          "device": "cpu",
+          "variant": "camera_head",
+          "loss": 0.25317588448524475
+        },
+        {
+          "device": "cpu",
+          "variant": "camera_token",
+          "loss": 0.2599691152572632
+        },
+        {
+          "device": "cuda:0",
+          "variant": "fixed",
+          "loss": 0.399908185005188
+        },
+        {
+          "device": "cuda:0",
+          "variant": "camera_head",
+          "loss": 0.4477665424346924
+        },
+        {
+          "device": "cuda:0",
+          "variant": "camera_token",
+          "loss": 0.4477665424346924
+        }
+      ]
+    },
+    "test4_weak_supervision": {
+      "status": "passed",
+      "real_exif_sources": [
+        "f35",
+        "plane"
+      ],
+      "real_index": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/real_subset_index.json.gz",
+      "exif_cache": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/real_subset_exif.npz",
+      "mock_cache": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/real_subset_mock.npz",
+      "ddp_ranks": 2,
+      "ddp_devices": [
+        "cpu",
+        "cuda_gloo_same_A100"
+      ],
+      "cuda_variants": [
+        "fixed",
+        "camera_head",
+        "camera_token"
+      ]
+    },
+    "test5_canonical_toy": {
+      "status": "passed",
+      "invariants": {
+        "centroid_max": 1.30385160446167e-08,
+        "radius_max_error": 5.960464477539063e-08,
+        "scale_max_error": 2.2351741790771484e-08,
+        "distractor_mean_shift": 2.47894276981242e-05
+      },
+      "toys": [
+        {
+          "scheme": "s1_dual_crop",
+          "steps": 40,
+          "data_seed": 456,
+          "model_init_seed": 44,
+          "focal_cv": 0.14237554371356964,
+          "shift_rms": 0.10980704426765442,
+          "cf_delta_mse": 0.003206813707947731,
+          "initial_white_fraction": 0.4988250732421875,
+          "final_white_fraction": 0.5347747802734375,
+          "toy_initialization": "means weight x0.1, means bias0; scale head weight0 and bias logit(0.2); camera zero delta unchanged; all parameters trainable",
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "render_min": 0.0684383288025856,
+          "render_max": 1.0,
+          "opacity_mean": 0.8132463097572327,
+          "means_xy_abs_mean": 0.09405724704265594,
+          "pred_full_mse": 0.024604571983218193,
+          "mean_cam_full_mse": 0.027811385691165924,
+          "loss_trace": [
+            0.1435287892818451,
+            0.08085218816995621,
+            0.08564192056655884,
+            0.08897954970598221,
+            0.08963880687952042,
+            0.08864802122116089,
+            0.09236178547143936,
+            0.08421415835618973,
+            0.09238645434379578,
+            0.0833059549331665,
+            0.09316436201334,
+            0.08407799899578094,
+            0.07266916334629059,
+            0.07991062849760056,
+            0.07231056690216064,
+            0.07095020264387131,
+            0.0710611417889595,
+            0.07018280774354935,
+            0.06747431308031082,
+            0.06783833354711533,
+            0.06555439531803131,
+            0.06587298214435577,
+            0.0639018565416336,
+            0.06359941512346268,
+            0.06287343800067902,
+            0.06224886700510979,
+            0.06171540543437004,
+            0.06093765050172806,
+            0.05989711359143257,
+            0.05872447416186333,
+            0.05757647380232811,
+            0.05676776543259621,
+            0.055891431868076324,
+            0.05479933321475983,
+            0.05354521796107292,
+            0.05221235379576683,
+            0.050998248159885406,
+            0.0497530959546566,
+            0.04837429150938988,
+            0.046795804053545
+          ],
+          "cameras": [
+            [
+              135.8894805908203,
+              0.07786175608634949,
+              -0.08540638536214828
+            ],
+            [
+              168.0872344970703,
+              0.057676903903484344,
+              -0.03944383189082146
+            ],
+            [
+              136.38365173339844,
+              0.08667568862438202,
+              -0.08729718625545502
+            ],
+            [
+              172.95498657226562,
+              0.036657944321632385,
+              -0.02030867524445057
+            ],
+            [
+              135.967529296875,
+              0.07699644565582275,
+              -0.08490931987762451
+            ],
+            [
+              184.2416229248047,
+              -0.036779049783945084,
+              0.059838831424713135
+            ],
+            [
+              136.65512084960938,
+              0.08368578553199768,
+              -0.08551613241434097
+            ],
+            [
+              185.1385498046875,
+              -0.025918949395418167,
+              0.056063659489154816
+            ],
+            [
+              181.6887664794922,
+              -0.07086032629013062,
+              0.059963565319776535
+            ],
+            [
+              133.28709411621094,
+              0.14480674266815186,
+              -0.12281249463558197
+            ],
+            [
+              183.56997680664062,
+              -0.052811309695243835,
+              0.061224862933158875
+            ],
+            [
+              136.00811767578125,
+              0.14525339007377625,
+              -0.121060311794281
+            ],
+            [
+              180.05491638183594,
+              -0.07969356328248978,
+              0.06641053408384323
+            ],
+            [
+              134.0835723876953,
+              0.1420261561870575,
+              -0.12041635811328888
+            ],
+            [
+              183.90687561035156,
+              -0.037508975714445114,
+              0.04503438249230385
+            ],
+            [
+              138.0663299560547,
+              0.140241801738739,
+              -0.11668223142623901
+            ]
+          ],
+          "optimizer": "AdamW",
+          "backbone_lr": 0.003,
+          "camera_lr": 0.00030000000000000003,
+          "camera_lr_scale": 0.1,
+          "image_size": 64,
+          "num_gaussians": 64,
+          "patch_size": 8,
+          "camera_iterations": 4,
+          "masking_ratio": 0.75,
+          "evaluation_visible_grid": "even rows and columns",
+          "dual_pairs": "fixed full-circle nested crops; alternating role order",
+          "lr_schedule": "5-step warmup plus cosine to 20 percent; final step only",
+          "equiv_loss_weight": 0.1,
+          "evaluation_images": "all 16 views A+B from eight source circles",
+          "interpretation": "40-step mechanism overfit smoke; not ImageNet efficacy or generalization"
+        },
+        {
+          "scheme": "s3_canon_hard",
+          "steps": 40,
+          "data_seed": 456,
+          "model_init_seed": 44,
+          "focal_cv": 0.055864401161670685,
+          "shift_rms": 0.2076117843389511,
+          "cf_delta_mse": 0.025812003761529922,
+          "initial_white_fraction": 0.174713134765625,
+          "final_white_fraction": 0.450592041015625,
+          "toy_initialization": "means weight x0.1, means bias0; scale head weight0 and bias logit(0.2); camera zero delta unchanged; all parameters trainable",
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "render_min": 0.016624920070171356,
+          "render_max": 1.0,
+          "opacity_mean": 0.5651215314865112,
+          "means_xy_abs_mean": 0.36408811807632446,
+          "pred_full_mse": 0.02501305565237999,
+          "mean_cam_full_mse": 0.05082505941390991,
+          "loss_trace": [
+            0.12300010025501251,
+            0.07062101364135742,
+            0.07377582788467407,
+            0.06864441931247711,
+            0.06572061777114868,
+            0.06584306806325912,
+            0.06593405455350876,
+            0.0646987110376358,
+            0.06256665289402008,
+            0.05916665494441986,
+            0.057661861181259155,
+            0.05683659389615059,
+            0.053510621190071106,
+            0.05652699992060661,
+            0.05575671046972275,
+            0.055801257491111755,
+            0.05412391945719719,
+            0.05197908729314804,
+            0.050024766474962234,
+            0.04773329570889473,
+            0.04651958867907524,
+            0.045211389660835266,
+            0.04228153079748154,
+            0.03984880447387695,
+            0.0393228605389595,
+            0.037338487803936005,
+            0.035964302718639374,
+            0.03444628417491913,
+            0.03271277993917465,
+            0.030528996139764786,
+            0.029019884765148163,
+            0.027632759883999825,
+            0.02726028487086296,
+            0.026886004954576492,
+            0.02615579217672348,
+            0.025812793523073196,
+            0.025479856878519058,
+            0.025152873247861862,
+            0.02472492679953575,
+            0.024561766535043716
+          ],
+          "cameras": [
+            [
+              150.49472045898438,
+              -0.20442208647727966,
+              -0.09964172542095184
+            ],
+            [
+              170.89645385742188,
+              0.025129929184913635,
+              -0.1757090538740158
+            ],
+            [
+              150.49472045898438,
+              -0.20442208647727966,
+              -0.09964172542095184
+            ],
+            [
+              172.2765350341797,
+              0.05336660146713257,
+              -0.17173215746879578
+            ],
+            [
+              150.86033630371094,
+              -0.19412395358085632,
+              -0.09141965955495834
+            ],
+            [
+              162.32093811035156,
+              0.1139603853225708,
+              0.21861520409584045
+            ],
+            [
+              150.2433624267578,
+              -0.20511409640312195,
+              -0.09132319688796997
+            ],
+            [
+              162.6598358154297,
+              0.11661317944526672,
+              0.22002306580543518
+            ]
+          ],
+          "optimizer": "AdamW",
+          "backbone_lr": 0.003,
+          "camera_lr": 0.00030000000000000003,
+          "camera_lr_scale": 0.1,
+          "image_size": 64,
+          "num_gaussians": 64,
+          "patch_size": 8,
+          "camera_iterations": 4,
+          "masking_ratio": 0.75,
+          "evaluation_visible_grid": "even rows and columns",
+          "dual_pairs": null,
+          "lr_schedule": "5-step warmup plus cosine to 20 percent; final step only",
+          "equiv_loss_weight": 0.0,
+          "evaluation_images": "original eight circles",
+          "interpretation": "40-step mechanism overfit smoke; not ImageNet efficacy or generalization"
+        }
+      ]
+    },
+    "test6_capacity_autoresume": {
+      "status": "passed",
+      "capacities": [
+        {
+          "scheme": "s1_dual_crop",
+          "batch_size": 64,
+          "steps": 2,
+          "precision": "bf16",
+          "peak_allocated_gib": 14.643032550811768,
+          "peak_reserved_gib": 15.109375,
+          "source_images_per_second": 122.64595954961962,
+          "elapsed_seconds": 1.0436544381082058,
+          "loss": [
+            0.5756836533546448,
+            0.3082411289215088
+          ],
+          "model": "ViT-B 768d-12L / 512d-8L / 512 Gaussians"
+        },
+        {
+          "scheme": "s2_weak_sup",
+          "batch_size": 128,
+          "steps": 2,
+          "precision": "bf16",
+          "peak_allocated_gib": 14.385452270507812,
+          "peak_reserved_gib": 14.87890625,
+          "source_images_per_second": 185.31544446247528,
+          "elapsed_seconds": 1.3814283031970263,
+          "loss": [
+            0.38317054510116577,
+            0.21001039445400238
+          ],
+          "model": "ViT-B 768d-12L / 512d-8L / 512 Gaussians"
+        },
+        {
+          "scheme": "s3_canon_hard",
+          "batch_size": 128,
+          "steps": 2,
+          "precision": "bf16",
+          "peak_allocated_gib": 14.350862979888916,
+          "peak_reserved_gib": 14.841796875,
+          "source_images_per_second": 187.3822970039494,
+          "elapsed_seconds": 1.3661909587681293,
+          "loss": [
+            0.25399476289749146,
+            0.2112634778022766
+          ],
+          "model": "ViT-B 768d-12L / 512d-8L / 512 Gaussians"
+        }
+      ],
+      "resume": {
+        "outdir": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/cli_acceptance_xfb9b3q_/run",
+        "completion": {
+          "best_epoch": 2,
+          "best_val_mse": 0.3361251465976238,
+          "camera_model": "pinhole",
+          "checkpoint": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/cli_acceptance_xfb9b3q_/run/last.pt",
+          "checkpoint_sha256": "a457181407ddb04c6cc0309b214f7786dce21105b3639e8998fc53040cc24890",
+          "duration_seconds": 2.2459689043462276,
+          "effective_batch_size": 8,
+          "execution_kind": "bounded_training_probe",
+          "finished_at": "2026-12-03T16:18:27.195437+00:00",
+          "focal_length": 160.0,
+          "full_epochs_completed": 2,
+          "last_validation": {
+            "best_epoch": 2,
+            "best_val_mse": 0.3361251465976238,
+            "cam_sup_focal_corr": null,
+            "cam_sup_logf_mae": null,
+            "cam_sup_shift_mae": null,
+            "camera_output_energy": 1.7395789062707445e-10,
+            "cf_delta_mse": 3.725290298461914e-09,
+            "cf_mean_cam_mse": 0.3367411717772484,
+            "cf_pred_cam_mse": 0.3367411680519581,
+            "cf_samples": 8,
+            "cf_shuffle_delta_mse": 7.450580596923828e-09,
+            "dual_focal_corr": 0.13851807620808165,
+            "dual_logf_mae": 0.41780185885727406,
+            "dual_shift_mae": 0.164123326074332,
+            "dual_xview_mse": 0.3153713531792164,
+            "early_stopping_triggered": false,
+            "epoch": 2,
+            "focal_cv": 1.6351885158174497e-06,
+            "focal_mean": 159.9979305267334,
+            "focal_std": 0.0002616267785518726,
+            "full_image_mse": 0.3367411755025387,
+            "full_psnr": 4.727037763941917,
+            "gauss_centroid_xy_rms": 1.744470700621605,
+            "gauss_centroid_z_abs": 0.9317100271582603,
+            "gauss_gscale_mean": 0.4148540608584881,
+            "gauss_gscale_std": 0.022710073512428253,
+            "gauss_rxy_mean": 0.5134403817355633,
+            "gauss_rxy_std": 0.0476463721722176,
+            "improved": true,
+            "learning_rate": 0.0,
+            "masked_mse": 0.3361251465976238,
+            "masked_psnr": 4.734989953554022,
+            "patience_counter": 0,
+            "samples": 8,
+            "selection_metric": "masked_mse",
+            "selection_mse": 0.3361251465976238,
+            "shift_rms": 1.7565049915765425e-06,
+            "step": 6,
+            "tx_mean": -1.2755393981933594e-05,
+            "tx_std": 1.2615925364802316e-06,
+            "ty_mean": 1.3634562492370605e-05,
+            "ty_std": 1.2221677697152242e-06,
+            "visible_mse": 0.33858925476670265
+          },
+          "loss_target": "masked",
+          "peak_lr": 3.125e-06,
+          "quat_activation": "sigmoid",
+          "recipe": "paper_exact_v2_cam_symbreak",
+          "requested_epochs": 2,
+          "scale_factor": 1.0,
+          "source_sha256": {
+            "src/__init__.py": "4f7ba29145e6f86be399ffeb1484edd09c68664ce06eda8cba0c05c55caf3475",
+            "src/paper_exact_gmae.py": "ba7a40dd6cb38d6ca3371acbf85f81a45a020b3528882d0c6237f34de77f8e0f",
+            "training/__init__.py": "abad7e54a57903eedf3fcf16dc84e2763f2112fd2f993ccc8096871e773e3419",
+            "training/imagenet_data.py": "a7da36090a2fda2b4605bcac7703e747aa9bc571043cf5be2f3e9d9906b6cc43",
+            "training/schedule.py": "09eb80e15f444252130212eb292581744b5fb895e0743a251dc88a330f065e6b",
+            "training/train_cam_symbreak_ddp.py": "00cf13c79d4ae7bb7fa27aa068ea407e099ec6cca6818c8f180aa0604b034cc3"
+          },
+          "status": "completed",
+          "step": 6,
+          "stop_reason": null,
+          "stopped_early": false,
+          "variant": "camera_token",
+          "world_size": 1
+        },
+        "resume_numerics": {
+          "resume_max_weight_error": 0.0,
+          "continuous_repeat_max_weight_error": 0.0,
+          "cause": "gsplat backward atomic accumulation; exact step/epoch/schedule/optimizer counts"
+        },
+        "preset_logs": [
+          "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/preflight_baseline_v2.log",
+          "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/preflight_s1_dual_crop.log",
+          "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/preflight_s2_weak_sup.log",
+          "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/preflight_s3_canon_soft.log",
+          "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/preflight_s3_canon_hard.log",
+          "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/preflight_s13_dual_canon_soft.log"
+        ],
+        "commands": [
+          [
+            "/personal_fast_storage/GMAE/.venv/bin/python",
+            "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/train_cam_symbreak_ddp.py",
+            "--variant",
+            "camera_token",
+            "--data-root",
+            "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/cli_acceptance_xfb9b3q_/data",
+            "--no-strict-imagenet1k",
+            "--outdir",
+            "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/cli_acceptance_xfb9b3q_/run",
+            "--image-size",
+            "64",
+            "--patch-size",
+            "16",
+            "--encoder-dim",
+            "64",
+            "--encoder-depth",
+            "2",
+            "--encoder-heads",
+            "4",
+            "--encoder-dim-head",
+            "16",
+            "--decoder-dim",
+            "64",
+            "--decoder-depth",
+            "2",
+            "--decoder-heads",
+            "4",
+            "--decoder-dim-head",
+            "16",
+            "--camera-dim",
+            "32",
+            "--camera-heads",
+            "4",
+            "--camera-trunk-depth",
+            "2",
+            "--camera-iterations",
+            "2",
+            "--num-gaussians",
+            "32",
+            "--epochs",
+            "2",
+            "--warmup-epochs",
+            "1",
+            "--per-gpu-batch-size",
+            "4",
+            "--grad-accum-steps",
+            "2",
+            "--expected-world-size",
+            "1",
+            "--expected-effective-batch-size",
+            "8",
+            "--val-samples",
+            "8",
+            "--cf-eval-samples",
+            "8",
+            "--val-batch-size",
+            "4",
+            "--workers",
+            "0",
+            "--threads",
+            "2",
+            "--precision",
+            "bf16",
+            "--camera-shift-mode",
+            "principal_point",
+            "--xy-bound",
+            "2.5",
+            "--canonical-mode",
+            "soft",
+            "--dual-crop",
+            "--dual-crop-randaug",
+            "none",
+            "--focal-length",
+            "160",
+            "--save-every-steps",
+            "1",
+            "--log-every-steps",
+            "1",
+            "--max-steps",
+            "2"
+          ],
+          [
+            "/personal_fast_storage/GMAE/.venv/bin/python",
+            "/personal_fast_storage/GMAE/versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/train_cam_symbreak_ddp.py",
+            "--variant",
+            "camera_token",
+            "--data-root",
+            "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/cli_acceptance_xfb9b3q_/data",
+            "--no-strict-imagenet1k",
+            "--outdir",
+            "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/cli_acceptance_xfb9b3q_/run",
+            "--image-size",
+            "64",
+            "--patch-size",
+            "16",
+            "--encoder-dim",
+            "64",
+            "--encoder-depth",
+            "2",
+            "--encoder-heads",
+            "4",
+            "--encoder-dim-head",
+            "16",
+            "--decoder-dim",
+            "64",
+            "--decoder-depth",
+            "2",
+            "--decoder-heads",
+            "4",
+            "--decoder-dim-head",
+            "16",
+            "--camera-dim",
+            "32",
+            "--camera-heads",
+            "4",
+            "--camera-trunk-depth",
+            "2",
+            "--camera-iterations",
+            "2",
+            "--num-gaussians",
+            "32",
+            "--epochs",
+            "2",
+            "--warmup-epochs",
+            "1",
+            "--per-gpu-batch-size",
+            "4",
+            "--grad-accum-steps",
+            "2",
+            "--expected-world-size",
+            "1",
+            "--expected-effective-batch-size",
+            "8",
+            "--val-samples",
+            "8",
+            "--cf-eval-samples",
+            "8",
+            "--val-batch-size",
+            "4",
+            "--workers",
+            "0",
+            "--threads",
+            "2",
+            "--precision",
+            "bf16",
+            "--camera-shift-mode",
+            "principal_point",
+            "--xy-bound",
+            "2.5",
+            "--canonical-mode",
+            "soft",
+            "--dual-crop",
+            "--dual-crop-randaug",
+            "none",
+            "--focal-length",
+            "160",
+            "--save-every-steps",
+            "1",
+            "--log-every-steps",
+            "1",
+            "--auto-resume"
+          ]
+        ]
+      },
+      "original_package_unchanged": true
+    }
+  },
+  "toy_stability": {
+    "status": "passed",
+    "results": [
+      {
+        "scheme": "s1_dual_crop",
+        "steps": 40,
+        "data_seed": 456,
+        "model_init_seed": 44,
+        "focal_cv": 0.1376243233680725,
+        "shift_rms": 0.10235323756933212,
+        "cf_delta_mse": 0.0020738188177347183,
+        "initial_white_fraction": 0.4988250732421875,
+        "final_white_fraction": 0.5531768798828125,
+        "toy_initialization": "means weight x0.1, means bias0; scale head weight0 and bias logit(0.2); camera zero delta unchanged; all parameters trainable",
+        "background_rgb": [
+          255,
+          255,
+          255
+        ],
+        "render_min": 0.06868128478527069,
+        "render_max": 1.0,
+        "opacity_mean": 0.8142729997634888,
+        "means_xy_abs_mean": 0.08976339548826218,
+        "pred_full_mse": 0.023372825235128403,
+        "mean_cam_full_mse": 0.02544664405286312,
+        "loss_trace": [
+          0.1435287892818451,
+          0.08085330575704575,
+          0.08564319461584091,
+          0.08897493779659271,
+          0.08964068442583084,
+          0.08865207433700562,
+          0.09245333820581436,
+          0.08426780998706818,
+          0.09260837733745575,
+          0.08404567092657089,
+          0.09229791909456253,
+          0.08434447646141052,
+          0.07331441342830658,
+          0.07868992537260056,
+          0.07249658554792404,
+          0.06987997144460678,
+          0.06903186440467834,
+          0.06584801524877548,
+          0.07382608205080032,
+          0.07279347628355026,
+          0.07325716316699982,
+          0.07213952392339706,
+          0.07122653722763062,
+          0.07089748233556747,
+          0.0693461000919342,
+          0.06609249114990234,
+          0.0642932653427124,
+          0.06381440162658691,
+          0.06117316335439682,
+          0.058842983096838,
+          0.05797205865383148,
+          0.05634356662631035,
+          0.05501715838909149,
+          0.053284164518117905,
+          0.05228850245475769,
+          0.05023274943232536,
+          0.04885884374380112,
+          0.04797588288784027,
+          0.046232014894485474,
+          0.0440620593726635
+        ],
+        "cameras": [
+          [
+            138.11973571777344,
+            0.0822654515504837,
+            -0.08946278691291809
+          ],
+          [
+            168.89822387695312,
+            0.056290797889232635,
+            -0.039272744208574295
+          ],
+          [
+            137.8656768798828,
+            0.08535733819007874,
+            -0.09076915681362152
+          ],
+          [
+            173.00601196289062,
+            0.04039935767650604,
+            -0.023347962647676468
+          ],
+          [
+            138.181640625,
+            0.08179499953985214,
+            -0.08913937956094742
+          ],
+          [
+            185.93313598632812,
+            -0.03314448148012161,
+            0.055465154349803925
+          ],
+          [
+            138.19970703125,
+            0.0827483981847763,
+            -0.08896849304437637
+          ],
+          [
+            187.87322998046875,
+            -0.027919549494981766,
+            0.05676252394914627
+          ],
+          [
+            177.08985900878906,
+            -0.06016210466623306,
+            0.042206767946481705
+          ],
+          [
+            132.90380859375,
+            0.13039682805538177,
+            -0.1264074146747589
+          ],
+          [
+            184.51889038085938,
+            -0.05297873169183731,
+            0.05822358280420303
+          ],
+          [
+            136.96743774414062,
+            0.13035143911838531,
+            -0.12510772049427032
+          ],
+          [
+            178.9854278564453,
+            -0.06218307092785835,
+            0.053679607808589935
+          ],
+          [
+            133.54698181152344,
+            0.12703454494476318,
+            -0.12406571209430695
+          ],
+          [
+            183.7685546875,
+            -0.029810816049575806,
+            0.04278700053691864
+          ],
+          [
+            143.86170959472656,
+            0.11173968762159348,
+            -0.10836126655340195
+          ]
+        ],
+        "optimizer": "AdamW",
+        "backbone_lr": 0.003,
+        "camera_lr": 0.00030000000000000003,
+        "camera_lr_scale": 0.1,
+        "image_size": 64,
+        "num_gaussians": 64,
+        "patch_size": 8,
+        "camera_iterations": 4,
+        "masking_ratio": 0.75,
+        "evaluation_visible_grid": "even rows and columns",
+        "dual_pairs": "fixed full-circle nested crops; alternating role order",
+        "lr_schedule": "5-step warmup plus cosine to 20 percent; final step only",
+        "equiv_loss_weight": 0.1,
+        "evaluation_images": "all 16 views A+B from eight source circles",
+        "interpretation": "40-step mechanism overfit smoke; not ImageNet efficacy or generalization",
+        "replicate": 0
+      },
+      {
+        "scheme": "s3_canon_hard",
+        "steps": 40,
+        "data_seed": 456,
+        "model_init_seed": 44,
+        "focal_cv": 0.07474257797002792,
+        "shift_rms": 0.2853133976459503,
+        "cf_delta_mse": 0.03994905576109886,
+        "initial_white_fraction": 0.174713134765625,
+        "final_white_fraction": 0.519073486328125,
+        "toy_initialization": "means weight x0.1, means bias0; scale head weight0 and bias logit(0.2); camera zero delta unchanged; all parameters trainable",
+        "background_rgb": [
+          255,
+          255,
+          255
+        ],
+        "render_min": 0.011679386720061302,
+        "render_max": 1.0,
+        "opacity_mean": 0.7305749654769897,
+        "means_xy_abs_mean": 0.3419831395149231,
+        "pred_full_mse": 0.02152305468916893,
+        "mean_cam_full_mse": 0.06147211045026779,
+        "loss_trace": [
+          0.12300010025501251,
+          0.07061947882175446,
+          0.07377786934375763,
+          0.0686444565653801,
+          0.06555679440498352,
+          0.06608036160469055,
+          0.06693948805332184,
+          0.06464577466249466,
+          0.06307385861873627,
+          0.05991962552070618,
+          0.05824454873800278,
+          0.056567154824733734,
+          0.055991463363170624,
+          0.05626528337597847,
+          0.052881449460983276,
+          0.052609145641326904,
+          0.051043421030044556,
+          0.04897882789373398,
+          0.04765326529741287,
+          0.04649621248245239,
+          0.044296856969594955,
+          0.04176504164934158,
+          0.03975168243050575,
+          0.03746088594198227,
+          0.03562271222472191,
+          0.03394027426838875,
+          0.03128095343708992,
+          0.02965562418103218,
+          0.02833610028028488,
+          0.027235496789216995,
+          0.02619165927171707,
+          0.025268230587244034,
+          0.02492458000779152,
+          0.024207869544625282,
+          0.023675136268138885,
+          0.023335475474596024,
+          0.022877953946590424,
+          0.02244311198592186,
+          0.022100161761045456,
+          0.021757418289780617
+        ],
+        "cameras": [
+          [
+            150.91258239746094,
+            -0.23516933619976044,
+            -0.11544372886419296
+          ],
+          [
+            178.3791961669922,
+            0.1326119303703308,
+            -0.22874188423156738
+          ],
+          [
+            150.91258239746094,
+            -0.23516933619976044,
+            -0.11544372886419296
+          ],
+          [
+            180.3701629638672,
+            0.15525472164154053,
+            -0.22845053672790527
+          ],
+          [
+            150.730224609375,
+            -0.21640396118164062,
+            -0.06890717148780823
+          ],
+          [
+            163.7362060546875,
+            0.18684494495391846,
+            0.3360757529735565
+          ],
+          [
+            150.02178955078125,
+            -0.22810617089271545,
+            -0.0702272579073906
+          ],
+          [
+            168.65658569335938,
+            0.2071077525615692,
+            0.28394198417663574
+          ]
+        ],
+        "optimizer": "AdamW",
+        "backbone_lr": 0.003,
+        "camera_lr": 0.00030000000000000003,
+        "camera_lr_scale": 0.1,
+        "image_size": 64,
+        "num_gaussians": 64,
+        "patch_size": 8,
+        "camera_iterations": 4,
+        "masking_ratio": 0.75,
+        "evaluation_visible_grid": "even rows and columns",
+        "dual_pairs": null,
+        "lr_schedule": "5-step warmup plus cosine to 20 percent; final step only",
+        "equiv_loss_weight": 0.0,
+        "evaluation_images": "original eight circles",
+        "interpretation": "40-step mechanism overfit smoke; not ImageNet efficacy or generalization",
+        "replicate": 0
+      },
+      {
+        "scheme": "s1_dual_crop",
+        "steps": 40,
+        "data_seed": 456,
+        "model_init_seed": 44,
+        "focal_cv": 0.14155708253383636,
+        "shift_rms": 0.10790134221315384,
+        "cf_delta_mse": 0.0019556432962417603,
+        "initial_white_fraction": 0.4988250732421875,
+        "final_white_fraction": 0.5478973388671875,
+        "toy_initialization": "means weight x0.1, means bias0; scale head weight0 and bias logit(0.2); camera zero delta unchanged; all parameters trainable",
+        "background_rgb": [
+          255,
+          255,
+          255
+        ],
+        "render_min": 0.05584155023097992,
+        "render_max": 1.0,
+        "opacity_mean": 0.8089032769203186,
+        "means_xy_abs_mean": 0.09732381999492645,
+        "pred_full_mse": 0.022934570908546448,
+        "mean_cam_full_mse": 0.024890214204788208,
+        "loss_trace": [
+          0.1435287892818451,
+          0.08085369318723679,
+          0.08564340323209763,
+          0.08898407965898514,
+          0.08964580297470093,
+          0.08865828067064285,
+          0.09248393028974533,
+          0.08427684009075165,
+          0.09262968599796295,
+          0.08411010354757309,
+          0.09221389889717102,
+          0.08432332426309586,
+          0.07332690060138702,
+          0.07856037467718124,
+          0.07239460945129395,
+          0.06992044299840927,
+          0.06908927857875824,
+          0.06582579761743546,
+          0.07353323698043823,
+          0.07268892228603363,
+          0.0725962445139885,
+          0.07205619663000107,
+          0.07050039619207382,
+          0.06820522248744965,
+          0.06574581563472748,
+          0.06537425518035889,
+          0.06476851552724838,
+          0.06194319203495979,
+          0.059687539935112,
+          0.05841510742902756,
+          0.056807372719049454,
+          0.05477407947182655,
+          0.05350084975361824,
+          0.05233628302812576,
+          0.050847433507442474,
+          0.04972567409276962,
+          0.04821464791893959,
+          0.04623499512672424,
+          0.04431445151567459,
+          0.04288351163268089
+        ],
+        "cameras": [
+          [
+            138.05105590820312,
+            0.0797388106584549,
+            -0.08798980712890625
+          ],
+          [
+            169.30116271972656,
+            0.06072826683521271,
+            -0.043089430779218674
+          ],
+          [
+            137.3037109375,
+            0.0868716761469841,
+            -0.09222321957349777
+          ],
+          [
+            173.4022216796875,
+            0.04504980519413948,
+            -0.02712130732834339
+          ],
+          [
+            138.12571716308594,
+            0.07916811108589172,
+            -0.0875929594039917
+          ],
+          [
+            186.1392364501953,
+            -0.033888570964336395,
+            0.05803047493100166
+          ],
+          [
+            137.72665405273438,
+            0.0835842490196228,
+            -0.08989399671554565
+          ],
+          [
+            188.34393310546875,
+            -0.0318610742688179,
+            0.06180458888411522
+          ],
+          [
+            177.75299072265625,
+            -0.05753476917743683,
+            0.04604678973555565
+          ],
+          [
+            131.19406127929688,
+            0.1391206830739975,
+            -0.1341097354888916
+          ],
+          [
+            184.47012329101562,
+            -0.05321934074163437,
+            0.06156012415885925
+          ],
+          [
+            135.19056701660156,
+            0.14391134679317474,
+            -0.13741880655288696
+          ],
+          [
+            179.736083984375,
+            -0.06272749602794647,
+            0.06006189063191414
+          ],
+          [
+            131.75564575195312,
+            0.1358368694782257,
+            -0.13190533220767975
+          ],
+          [
+            185.03939819335938,
+            -0.036140404641628265,
+            0.0531863272190094
+          ],
+          [
+            145.70416259765625,
+            0.11556053906679153,
+            -0.1111145168542862
+          ]
+        ],
+        "optimizer": "AdamW",
+        "backbone_lr": 0.003,
+        "camera_lr": 0.00030000000000000003,
+        "camera_lr_scale": 0.1,
+        "image_size": 64,
+        "num_gaussians": 64,
+        "patch_size": 8,
+        "camera_iterations": 4,
+        "masking_ratio": 0.75,
+        "evaluation_visible_grid": "even rows and columns",
+        "dual_pairs": "fixed full-circle nested crops; alternating role order",
+        "lr_schedule": "5-step warmup plus cosine to 20 percent; final step only",
+        "equiv_loss_weight": 0.1,
+        "evaluation_images": "all 16 views A+B from eight source circles",
+        "interpretation": "40-step mechanism overfit smoke; not ImageNet efficacy or generalization",
+        "replicate": 1
+      },
+      {
+        "scheme": "s3_canon_hard",
+        "steps": 40,
+        "data_seed": 456,
+        "model_init_seed": 44,
+        "focal_cv": 0.13154049217700958,
+        "shift_rms": 0.2697458267211914,
+        "cf_delta_mse": 0.04112255573272705,
+        "initial_white_fraction": 0.174713134765625,
+        "final_white_fraction": 0.54779052734375,
+        "toy_initialization": "means weight x0.1, means bias0; scale head weight0 and bias logit(0.2); camera zero delta unchanged; all parameters trainable",
+        "background_rgb": [
+          255,
+          255,
+          255
+        ],
+        "render_min": 0.01796177588403225,
+        "render_max": 1.0,
+        "opacity_mean": 0.5581470727920532,
+        "means_xy_abs_mean": 0.36620384454727173,
+        "pred_full_mse": 0.02291679196059704,
+        "mean_cam_full_mse": 0.06403934955596924,
+        "loss_trace": [
+          0.12300010025501251,
+          0.07061752676963806,
+          0.07376721501350403,
+          0.06863266229629517,
+          0.06563767790794373,
+          0.06605658680200577,
+          0.06565092504024506,
+          0.06550706923007965,
+          0.0625355914235115,
+          0.05983135104179382,
+          0.05847899615764618,
+          0.05705183744430542,
+          0.05606715381145477,
+          0.05444592237472534,
+          0.05251787602901459,
+          0.051957204937934875,
+          0.05006526783108711,
+          0.0491141602396965,
+          0.047027960419654846,
+          0.04638746380805969,
+          0.043836839497089386,
+          0.04236311465501785,
+          0.04004604369401932,
+          0.03885332867503166,
+          0.03727564960718155,
+          0.03593680262565613,
+          0.034536197781562805,
+          0.03299487754702568,
+          0.031834423542022705,
+          0.030353423207998276,
+          0.02874680608510971,
+          0.027267420664429665,
+          0.026325859129428864,
+          0.02546863816678524,
+          0.024675648659467697,
+          0.023971877992153168,
+          0.023391064256429672,
+          0.022870775312185287,
+          0.02240268886089325,
+          0.0217486172914505
+        ],
+        "cameras": [
+          [
+            131.1764678955078,
+            -0.3288923501968384,
+            -0.0679328590631485
+          ],
+          [
+            178.31459045410156,
+            0.04884372651576996,
+            -0.2080329954624176
+          ],
+          [
+            131.1764678955078,
+            -0.3288923501968384,
+            -0.0679328590631485
+          ],
+          [
+            180.40725708007812,
+            0.06559766083955765,
+            -0.20397114753723145
+          ],
+          [
+            133.65127563476562,
+            -0.2914467751979828,
+            -0.054060012102127075
+          ],
+          [
+            153.3666534423828,
+            0.11859707534313202,
+            0.3007562458515167
+          ],
+          [
+            132.6600799560547,
+            -0.3033504784107208,
+            -0.055270351469516754
+          ],
+          [
+            160.28558349609375,
+            0.1350819170475006,
+            0.2422187179327011
+          ]
+        ],
+        "optimizer": "AdamW",
+        "backbone_lr": 0.003,
+        "camera_lr": 0.00030000000000000003,
+        "camera_lr_scale": 0.1,
+        "image_size": 64,
+        "num_gaussians": 64,
+        "patch_size": 8,
+        "camera_iterations": 4,
+        "masking_ratio": 0.75,
+        "evaluation_visible_grid": "even rows and columns",
+        "dual_pairs": null,
+        "lr_schedule": "5-step warmup plus cosine to 20 percent; final step only",
+        "equiv_loss_weight": 0.0,
+        "evaluation_images": "original eight circles",
+        "interpretation": "40-step mechanism overfit smoke; not ImageNet efficacy or generalization",
+        "replicate": 1
+      },
+      {
+        "scheme": "s1_dual_crop",
+        "steps": 40,
+        "data_seed": 456,
+        "model_init_seed": 44,
+        "focal_cv": 0.14597313106060028,
+        "shift_rms": 0.10830885916948318,
+        "cf_delta_mse": 0.00202835351228714,
+        "initial_white_fraction": 0.4988250732421875,
+        "final_white_fraction": 0.497772216796875,
+        "toy_initialization": "means weight x0.1, means bias0; scale head weight0 and bias logit(0.2); camera zero delta unchanged; all parameters trainable",
+        "background_rgb": [
+          255,
+          255,
+          255
+        ],
+        "render_min": 0.039775554090738297,
+        "render_max": 1.0,
+        "opacity_mean": 0.780641496181488,
+        "means_xy_abs_mean": 0.06925049424171448,
+        "pred_full_mse": 0.0224608164280653,
+        "mean_cam_full_mse": 0.02448916994035244,
+        "loss_trace": [
+          0.1435287892818451,
+          0.08085303753614426,
+          0.08564269542694092,
+          0.08897361904382706,
+          0.08963780850172043,
+          0.08868664503097534,
+          0.0923491045832634,
+          0.08428438007831573,
+          0.09273629635572433,
+          0.0849233940243721,
+          0.091093048453331,
+          0.08428448438644409,
+          0.07357022166252136,
+          0.07660458981990814,
+          0.0709242895245552,
+          0.06930186599493027,
+          0.06786944717168808,
+          0.06625600159168243,
+          0.06429176032543182,
+          0.06585745513439178,
+          0.06305563449859619,
+          0.06406307220458984,
+          0.06368512660264969,
+          0.06277268379926682,
+          0.061680443584918976,
+          0.061112817376852036,
+          0.05914219841361046,
+          0.05793332681059837,
+          0.057027239352464676,
+          0.05590829998254776,
+          0.054529134184122086,
+          0.05294700339436531,
+          0.051143527030944824,
+          0.049362894147634506,
+          0.047665249556303024,
+          0.04576525837182999,
+          0.04361424222588539,
+          0.041746512055397034,
+          0.04033586382865906,
+          0.04014071077108383
+        ],
+        "cameras": [
+          [
+            139.0839385986328,
+            0.09243211150169373,
+            -0.08506500720977783
+          ],
+          [
+            170.34872436523438,
+            0.04176035150885582,
+            -0.03467952832579613
+          ],
+          [
+            138.73623657226562,
+            0.09544448554515839,
+            -0.08611488342285156
+          ],
+          [
+            174.78135681152344,
+            0.025495074689388275,
+            -0.018075162544846535
+          ],
+          [
+            139.1432647705078,
+            0.09202268719673157,
+            -0.08478066325187683
+          ],
+          [
+            186.52255249023438,
+            -0.03665756806731224,
+            0.06409890949726105
+          ],
+          [
+            139.0257110595703,
+            0.09340221434831619,
+            -0.08473093807697296
+          ],
+          [
+            187.3213348388672,
+            -0.0344187468290329,
+            0.06397683918476105
+          ],
+          [
+            185.42062377929688,
+            -0.047308631241321564,
+            0.059411607682704926
+          ],
+          [
+            131.0771026611328,
+            0.1495024561882019,
+            -0.1308085322380066
+          ],
+          [
+            186.21151733398438,
+            -0.043806545436382294,
+            0.06384702771902084
+          ],
+          [
+            134.92613220214844,
+            0.1421237587928772,
+            -0.12277479469776154
+          ],
+          [
+            184.06549072265625,
+            -0.05320415273308754,
+            0.06631700694561005
+          ],
+          [
+            131.7574920654297,
+            0.14665693044662476,
+            -0.12934105098247528
+          ],
+          [
+            187.04261779785156,
+            -0.03687160089612007,
+            0.0548410601913929
+          ],
+          [
+            143.4506072998047,
+            0.11432953178882599,
+            -0.09963174164295197
+          ]
+        ],
+        "optimizer": "AdamW",
+        "backbone_lr": 0.003,
+        "camera_lr": 0.00030000000000000003,
+        "camera_lr_scale": 0.1,
+        "image_size": 64,
+        "num_gaussians": 64,
+        "patch_size": 8,
+        "camera_iterations": 4,
+        "masking_ratio": 0.75,
+        "evaluation_visible_grid": "even rows and columns",
+        "dual_pairs": "fixed full-circle nested crops; alternating role order",
+        "lr_schedule": "5-step warmup plus cosine to 20 percent; final step only",
+        "equiv_loss_weight": 0.1,
+        "evaluation_images": "all 16 views A+B from eight source circles",
+        "interpretation": "40-step mechanism overfit smoke; not ImageNet efficacy or generalization",
+        "replicate": 2
+      },
+      {
+        "scheme": "s3_canon_hard",
+        "steps": 40,
+        "data_seed": 456,
+        "model_init_seed": 44,
+        "focal_cv": 0.0859713926911354,
+        "shift_rms": 0.23810437321662903,
+        "cf_delta_mse": 0.02971827983856201,
+        "initial_white_fraction": 0.174713134765625,
+        "final_white_fraction": 0.46331787109375,
+        "toy_initialization": "means weight x0.1, means bias0; scale head weight0 and bias logit(0.2); camera zero delta unchanged; all parameters trainable",
+        "background_rgb": [
+          255,
+          255,
+          255
+        ],
+        "render_min": 0.010234015062451363,
+        "render_max": 1.0,
+        "opacity_mean": 0.5407133102416992,
+        "means_xy_abs_mean": 0.3616301417350769,
+        "pred_full_mse": 0.023097693920135498,
+        "mean_cam_full_mse": 0.05281597375869751,
+        "loss_trace": [
+          0.12300010025501251,
+          0.07062169909477234,
+          0.07378008216619492,
+          0.06865069270133972,
+          0.06564272195100784,
+          0.06609839200973511,
+          0.06686711311340332,
+          0.0650959387421608,
+          0.06330130249261856,
+          0.061569053679704666,
+          0.0592610239982605,
+          0.057706329971551895,
+          0.05609329044818878,
+          0.05727115273475647,
+          0.054919879883527756,
+          0.05225406587123871,
+          0.05296387895941734,
+          0.04829689860343933,
+          0.05086277425289154,
+          0.04604344069957733,
+          0.047070540487766266,
+          0.04213884472846985,
+          0.04179556295275688,
+          0.038293104618787766,
+          0.03856789693236351,
+          0.035992614924907684,
+          0.036203157156705856,
+          0.033838942646980286,
+          0.03333444520831108,
+          0.03179381787776947,
+          0.030437681823968887,
+          0.02863800711929798,
+          0.027586884796619415,
+          0.02628098800778389,
+          0.02541998401284218,
+          0.02484315261244774,
+          0.02430782839655876,
+          0.02385711669921875,
+          0.023453239351511,
+          0.023008517920970917
+        ],
+        "cameras": [
+          [
+            147.4561004638672,
+            -0.22099021077156067,
+            -0.06254319846630096
+          ],
+          [
+            180.99916076660156,
+            0.15642619132995605,
+            -0.17204540967941284
+          ],
+          [
+            147.4561004638672,
+            -0.22099021077156067,
+            -0.06254319846630096
+          ],
+          [
+            182.0632781982422,
+            0.1664627343416214,
+            -0.17463447153568268
+          ],
+          [
+            149.01107788085938,
+            -0.1962173581123352,
+            -0.05543795973062515
+          ],
+          [
+            157.3318634033203,
+            0.14809507131576538,
+            0.22908098995685577
+          ],
+          [
+            148.5175018310547,
+            -0.20481544733047485,
+            -0.0575300008058548
+          ],
+          [
+            159.1851348876953,
+            0.16782799363136292,
+            0.23132523894309998
+          ]
+        ],
+        "optimizer": "AdamW",
+        "backbone_lr": 0.003,
+        "camera_lr": 0.00030000000000000003,
+        "camera_lr_scale": 0.1,
+        "image_size": 64,
+        "num_gaussians": 64,
+        "patch_size": 8,
+        "camera_iterations": 4,
+        "masking_ratio": 0.75,
+        "evaluation_visible_grid": "even rows and columns",
+        "dual_pairs": null,
+        "lr_schedule": "5-step warmup plus cosine to 20 percent; final step only",
+        "equiv_loss_weight": 0.0,
+        "evaluation_images": "original eight circles",
+        "interpretation": "40-step mechanism overfit smoke; not ImageNet efficacy or generalization",
+        "replicate": 2
+      }
+    ],
+    "source_sha256": {
+      "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_cam_symbreak.py": "cd204a73c476ccab4d67026e4a0f9d35b70e5bade8b236b9e1ab44d23d542cc2",
+      "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/src/paper_exact_gmae.py": "e360bec46305404a5fcaf575eb7d979228cbde88edbfba0d2f789a8066a8863c",
+      "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/imagenet_data.py": "a7da36090a2fda2b4605bcac7703e747aa9bc571043cf5be2f3e9d9906b6cc43"
+    },
+    "replicates": 3,
+    "no_seed_or_checkpoint_selection": true,
+    "steps_per_run": 40
+  },
+  "supplementary_logs": {
+    "final_acceptance.log": {
+      "path": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/final_acceptance.log",
+      "sha256": "6fa0e18012ad83a8dcd1f25e8e1f0e1432d6f612f3f45d85162ce073b5d00ec2"
+    },
+    "model_combinations.log": {
+      "path": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/model_combinations.log",
+      "sha256": "db4ea11f014a1c6d8492aa5f7f19aacd08c97591dbb7a7e6dc63838bc3851768"
+    },
+    "cache_contracts.log": {
+      "path": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/cache_contracts.log",
+      "sha256": "5552b1e5756838e011aab5f631de3542179d5b9fb241de4e719bf25c111cef84"
+    },
+    "multiworker_resume_data_audit.log": {
+      "path": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/multiworker_resume_data_audit.log",
+      "sha256": "7aed0d31c438db9664f45be2f5aab10f512302a5c934a8b8ea4b2151c8f12764"
+    },
+    "tracked_eval_audit.log": {
+      "path": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/tracked_eval_audit.log",
+      "sha256": "6aee56c146c62d9479aa1523998435f3e42c03a248534f7f6d0f09204357505b"
+    },
+    "legacy_nine_alignments.log": {
+      "path": "/personal_fast_storage/GMAE/work/cam_symbreak_acceptance_20261203/legacy_nine_alignments.log",
+      "sha256": "33011cf53023f90a01ea551dfe24c264ee0452326cf4a039b0eb4e26327b73ad"
+    }
+  },
+  "original_package": {
+    "unchanged": true,
+    "files_checked": 18,
+    "original_source_seal_verified": true,
+    "git_diff_empty": true,
+    "before": {
+      "README_ZH.md": "46004e4addaa69f6b38d56fe24e5fe529328ba9aab2a11eb9a56350a49f1830d",
+      "launch_1x8.sh": "428f19476d857b791a907422ecdb79311733d7da71b67fa2db30dde5b4271ba4",
+      "launch_2x8.sh": "5874687606bc4a8f802e8ace2aed434c5d99ec23cd82870f6c576e1c707bed9c",
+      "source_seal.json": "33f5168cda217c14bdc1b3f98080651d23563847d94ef0964ac8e70ad4948a86",
+      "src/__init__.py": "4f7ba29145e6f86be399ffeb1484edd09c68664ce06eda8cba0c05c55caf3475",
+      "src/__pycache__/__init__.cpython-310.pyc": "0e48470793f55f545b84752ed9dba9889209325e56f69220b697e7527793756f",
+      "src/__pycache__/paper_exact_gmae.cpython-310.pyc": "f349d6a6a5e307e49ac44177cb94821c826c5421d5a7e016f1019ff6b75a90dd",
+      "src/paper_exact_gmae.py": "ee4c9cb9d66ca4c077f3626976d3ef6b9bcd66d592f1577677bd7ab875fa61b2",
+      "submit_zenith_3x_1x8_lp.py": "b6430448d24c71ace7bdd3176caf70025e8ecd4ef106567b88fdf23a7caa1cb1",
+      "tests/test_paper_exact_v2.py": "ef81a3dbbf553c61759066c135eb1192b4bea482da66572ffa0f0e3c47fb026f",
+      "training/__init__.py": "abad7e54a57903eedf3fcf16dc84e2763f2112fd2f993ccc8096871e773e3419",
+      "training/__pycache__/__init__.cpython-310.pyc": "315e5107da2aba9affae6ee51ef6b361c5cd44ae3c49d9c5e4d8e2b10e55e6d9",
+      "training/__pycache__/imagenet_data.cpython-310.pyc": "b0256c25b2c2e33dba2621a20b0a82ca3a8c892618bf977168ae97daad77d9aa",
+      "training/__pycache__/schedule.cpython-310.pyc": "866fd2e06ccd7d43f0f7a7ca6ad61a8b1ad1cf863ccb35f452e61c8a7dddff15",
+      "training/__pycache__/train_imagenet_paper_exact_v2_ddp.cpython-310.pyc": "3488cf7053f5f1e9e45f1ed2cac9d6c615326f0aa35a8d9dfbb303d262372f73",
+      "training/imagenet_data.py": "d1ab4a91f3df9a425f60552ee62a60d6131f023b92a7ceecb7610e2354138180",
+      "training/schedule.py": "09eb80e15f444252130212eb292581744b5fb895e0743a251dc88a330f065e6b",
+      "training/train_imagenet_paper_exact_v2_ddp.py": "59415ca4af6e883ed7595eac76aad625ba6b7475ad387c14aa7fc9c8f06d5b9e"
+    },
+    "after": {
+      "README_ZH.md": "46004e4addaa69f6b38d56fe24e5fe529328ba9aab2a11eb9a56350a49f1830d",
+      "launch_1x8.sh": "428f19476d857b791a907422ecdb79311733d7da71b67fa2db30dde5b4271ba4",
+      "launch_2x8.sh": "5874687606bc4a8f802e8ace2aed434c5d99ec23cd82870f6c576e1c707bed9c",
+      "source_seal.json": "33f5168cda217c14bdc1b3f98080651d23563847d94ef0964ac8e70ad4948a86",
+      "src/__init__.py": "4f7ba29145e6f86be399ffeb1484edd09c68664ce06eda8cba0c05c55caf3475",
+      "src/__pycache__/__init__.cpython-310.pyc": "0e48470793f55f545b84752ed9dba9889209325e56f69220b697e7527793756f",
+      "src/__pycache__/paper_exact_gmae.cpython-310.pyc": "f349d6a6a5e307e49ac44177cb94821c826c5421d5a7e016f1019ff6b75a90dd",
+      "src/paper_exact_gmae.py": "ee4c9cb9d66ca4c077f3626976d3ef6b9bcd66d592f1577677bd7ab875fa61b2",
+      "submit_zenith_3x_1x8_lp.py": "b6430448d24c71ace7bdd3176caf70025e8ecd4ef106567b88fdf23a7caa1cb1",
+      "tests/test_paper_exact_v2.py": "ef81a3dbbf553c61759066c135eb1192b4bea482da66572ffa0f0e3c47fb026f",
+      "training/__init__.py": "abad7e54a57903eedf3fcf16dc84e2763f2112fd2f993ccc8096871e773e3419",
+      "training/__pycache__/__init__.cpython-310.pyc": "315e5107da2aba9affae6ee51ef6b361c5cd44ae3c49d9c5e4d8e2b10e55e6d9",
+      "training/__pycache__/imagenet_data.cpython-310.pyc": "b0256c25b2c2e33dba2621a20b0a82ca3a8c892618bf977168ae97daad77d9aa",
+      "training/__pycache__/schedule.cpython-310.pyc": "866fd2e06ccd7d43f0f7a7ca6ad61a8b1ad1cf863ccb35f452e61c8a7dddff15",
+      "training/__pycache__/train_imagenet_paper_exact_v2_ddp.cpython-310.pyc": "3488cf7053f5f1e9e45f1ed2cac9d6c615326f0aa35a8d9dfbb303d262372f73",
+      "training/imagenet_data.py": "d1ab4a91f3df9a425f60552ee62a60d6131f023b92a7ceecb7610e2354138180",
+      "training/schedule.py": "09eb80e15f444252130212eb292581744b5fb895e0743a251dc88a330f065e6b",
+      "training/train_imagenet_paper_exact_v2_ddp.py": "59415ca4af6e883ed7595eac76aad625ba6b7475ad387c14aa7fc9c8f06d5b9e"
+    }
+  },
+  "limitations_and_mathematical_clarifications": [
+    "Pure dual-crop equivariance requires a fixed optical center: dual_crop+dolly_zoom is rejected; scheme 2 ratio_wide_xy combines with schemes 1 and 3.",
+    "hard+dolly_zoom uses a 2.5 minimum camera distance; zero-radius hard clouds use a deterministic weighted ring chart; ordinary hard radii use exact normalization instead of clamp 0.1.",
+    "CUDA covariance uses elementwise IEEE FP32 FMA to match sealed v2 rounding; no small matrix matmul or TF32.",
+    "Toy uses the shared visible Gaussian initialization documented in its receipts, with all parameters trainable and zero initial camera deltas; production Xavier initialization is unchanged and separately verified.",
+    "40-step synthetic toy is a mechanism overfit smoke, with a tiny model, the optimizer settings recorded in each receipt, and 75 percent masking; it is not ImageNet efficacy or physical camera accuracy.",
+    "EXIF and mock offline tools were executed; real GeoCalib/MoGe inference and full ImageNet teacher extraction were not executed.",
+    "The full-model capacity benchmark is two optimizer updates per scheme; throughput excludes data loading and is not an eight-GPU steady-state estimate.",
+    "Counterfactual mean and deterministic camera cycle span the entire fixed stratified subset across ranks; all counterfactual MSEs use the same float32 pixel reduction.",
+    "No cluster submission or formal full pretraining was launched."
+  ],
+  "source_sha256_tested": {
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/launch_1x8.sh": "d7cc1164032876f2ea93e7aa08968af52f58db391cf761b1f2bb4a1f0efa8c7b",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/launch_2x8.sh": "63b0078e1adad6e0adaacbc34171f035ee256f66554356fe3eaddff98f66a873",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/src/__init__.py": "4f7ba29145e6f86be399ffeb1484edd09c68664ce06eda8cba0c05c55caf3475",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/src/paper_exact_gmae.py": "ba7a40dd6cb38d6ca3371acbf85f81a45a020b3528882d0c6237f34de77f8e0f",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/submit_zenith_3x_1x8_lp.py": "5d25063f0e2d2a92ef18fa59eb9dded3b3095e1fcb89f409d270fead4c586542",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_cache_contracts.py": "17eede95bab196628ddb804b7db04f95fd5139cd33e098f5448429e84edb4c76",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_cam_symbreak.py": "cd204a73c476ccab4d67026e4a0f9d35b70e5bade8b236b9e1ab44d23d542cc2",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_model_combinations.py": "02db7b9ede3427dcca896c097eac552575b687485219fa2282e0326018185df8",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tests/test_paper_exact_v2.py": "ef81a3dbbf553c61759066c135eb1192b4bea482da66572ffa0f0e3c47fb026f",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tools/__init__.py": "69e8b1ae10772e204e97f010ad482e0372c249b77ec679639d61cf556eb6e812",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tools/camera_cache_io.py": "8735b53f60836db603501f47495f6d510b802d2fb1393dc482931e1324253f86",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tools/extract_imagenet_exif_camera.py": "65f0e12731b105f29cad1efafce6ceaf305277a8da102c980281ab92d329f3d2",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/tools/extract_imagenet_teacher_camera.py": "b2d93d389f59a69abb25c9bb019eec88e68570715443d9c3d29311ca6d362579",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/__init__.py": "abad7e54a57903eedf3fcf16dc84e2763f2112fd2f993ccc8096871e773e3419",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/imagenet_data.py": "a7da36090a2fda2b4605bcac7703e747aa9bc571043cf5be2f3e9d9906b6cc43",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/schedule.py": "09eb80e15f444252130212eb292581744b5fb895e0743a251dc88a330f065e6b",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/train_cam_symbreak_ddp.py": "00cf13c79d4ae7bb7fa27aa068ea407e099ec6cca6818c8f180aa0604b034cc3",
+    "versions/imagenet_paper_exact_v2_cam_symbreak_20261203/training/train_imagenet_paper_exact_v2_ddp.py": "cd1be79c15b960233a73bb909f29cf966da88dc07810e0c48068d0f11806d244"
+  },
+  "post_audit_fixes": [
+    "Isolated TORCH_EXTENSIONS_DIR per ${PRESET}_${VARIANT}_node${NODE_RANK} and set container-local short TMPDIR=/tmp/gmae_cs_n${NODE_RANK} in launch_1x8.sh (keeping Python multiprocessing AF_UNIX socket paths well under Linux 108-byte UNIX_PATH_MAX; verified with real DataLoader num_workers=8 1-GPU smoke run)",
+    "Balanced counterfactual and dual-crop validation subsets across 8/16 DDP ranks while preserving deterministic world-size-invariant stratification",
+    "Disabled cam_sup_loss contribution on variant=='fixed' so fixed baseline train_loss and cam_sup_loss remain strictly unpolluted (0.0)",
+    "Restricted xview_warmup_epochs ramp in loss_configs to xview_loss_weight only so exact geometric equiv_loss_weight is active from step 1",
+    "Populated full validation columns (lr, psnr, focal/tx/ty stats, patience, peak VRAM) on end-of-run fallback validation CSV rows"
+  ]
+}

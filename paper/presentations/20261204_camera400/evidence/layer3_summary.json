@@ -1,0 +1,371 @@
+{
+  "generated_at": "2026-12-02T15:22:55.642699+00:00",
+  "elapsed_seconds": 3832.2,
+  "protocol": {
+    "dataset": "ImageNet-1K (1,281,167 train / 50,000 val)",
+    "masking_ratio": 0.0,
+    "feature_view": "1-view Resize(256)+CenterCrop(224), frozen ViT-Base encoder",
+    "knn": "Exact cosine-weighted k-NN (T=0.07, k=1,10,20)",
+    "linear_probe": "BN(affine=False)+Linear, LARS(momentum=0.9, wd=0), 90ep (warmup 10), batch=4096; holdout BLR selection on 10K train split (val never used for selection)",
+    "note_vs_online_mae_lp": "Cached 1-view linear probing is strictly matched across all 3 models; online RandomResizedCrop 90ep probing (paper Table 1 61.9%) adds online data augmentation."
+  },
+  "results": {
+    "fixed": {
+      "knn": {
+        "cls": {
+          "k1": {
+            "top1": 13.528,
+            "top5": 13.842
+          },
+          "k10": {
+            "top1": 15.436,
+            "top5": 26.488
+          },
+          "k20": {
+            "top1": 14.952,
+            "top5": 27.916
+          },
+          "elapsed_sec": 4.5
+        },
+        "mean": {
+          "k1": {
+            "top1": 14.186,
+            "top5": 14.494
+          },
+          "k10": {
+            "top1": 16.522,
+            "top5": 28.632
+          },
+          "k20": {
+            "top1": 16.906,
+            "top5": 30.84
+          },
+          "elapsed_sec": 3.9
+        },
+        "mean_cls": {
+          "k1": {
+            "top1": 14.426,
+            "top5": 14.73
+          },
+          "k10": {
+            "top1": 16.552,
+            "top5": 28.788
+          },
+          "k20": {
+            "top1": 16.988,
+            "top5": 31.134
+          },
+          "elapsed_sec": 5.7
+        }
+      },
+      "linear_probe_standard_blr01": {
+        "cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 35.66,
+          "top5": 58.798,
+          "elapsed_sec": 19.7
+        },
+        "mean": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 37.846,
+          "top5": 61.652,
+          "elapsed_sec": 19.8
+        },
+        "mean_cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 40.914,
+          "top5": 64.584,
+          "elapsed_sec": 24.7
+        }
+      },
+      "linear_probe_holdout_selected": {
+        "cls": {
+          "blr": 0.2,
+          "peak_lr": 3.2,
+          "epochs": 90,
+          "top1": 36.05,
+          "top5": 59.106,
+          "elapsed_sec": 19.8,
+          "holdout_blr_scores": {
+            "0.05": 36.14,
+            "0.1": 37.72,
+            "0.2": 38.24
+          },
+          "selected_blr": 0.2
+        },
+        "mean": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 37.846,
+          "top5": 61.652,
+          "elapsed_sec": 19.8,
+          "holdout_blr_scores": {
+            "0.05": 40.52,
+            "0.1": 40.62,
+            "0.2": 40.26
+          },
+          "selected_blr": 0.1
+        },
+        "mean_cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 40.914,
+          "top5": 64.584,
+          "elapsed_sec": 24.7,
+          "holdout_blr_scores": {
+            "0.05": 43.04,
+            "0.1": 43.58,
+            "0.2": 43.39
+          },
+          "selected_blr": 0.1
+        }
+      }
+    },
+    "camera_head": {
+      "knn": {
+        "cls": {
+          "k1": {
+            "top1": 15.654,
+            "top5": 15.968
+          },
+          "k10": {
+            "top1": 17.854,
+            "top5": 30.054
+          },
+          "k20": {
+            "top1": 18.038,
+            "top5": 32.078
+          },
+          "elapsed_sec": 3.9
+        },
+        "mean": {
+          "k1": {
+            "top1": 15.248,
+            "top5": 15.542
+          },
+          "k10": {
+            "top1": 17.54,
+            "top5": 30.182
+          },
+          "k20": {
+            "top1": 18.0,
+            "top5": 32.254
+          },
+          "elapsed_sec": 3.9
+        },
+        "mean_cls": {
+          "k1": {
+            "top1": 15.638,
+            "top5": 15.928
+          },
+          "k10": {
+            "top1": 17.834,
+            "top5": 30.674
+          },
+          "k20": {
+            "top1": 18.222,
+            "top5": 32.804
+          },
+          "elapsed_sec": 5.8
+        }
+      },
+      "linear_probe_standard_blr01": {
+        "cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 38.662,
+          "top5": 61.764,
+          "elapsed_sec": 20.0
+        },
+        "mean": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 38.132,
+          "top5": 61.566,
+          "elapsed_sec": 19.6
+        },
+        "mean_cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 42.258,
+          "top5": 65.614,
+          "elapsed_sec": 24.8
+        }
+      },
+      "linear_probe_holdout_selected": {
+        "cls": {
+          "blr": 0.2,
+          "peak_lr": 3.2,
+          "epochs": 90,
+          "top1": 38.736,
+          "top5": 61.83,
+          "elapsed_sec": 20.0,
+          "holdout_blr_scores": {
+            "0.05": 39.7,
+            "0.1": 40.62,
+            "0.2": 40.86
+          },
+          "selected_blr": 0.2
+        },
+        "mean": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 38.132,
+          "top5": 61.566,
+          "elapsed_sec": 19.6,
+          "holdout_blr_scores": {
+            "0.05": 39.87,
+            "0.1": 40.1,
+            "0.2": 39.71
+          },
+          "selected_blr": 0.1
+        },
+        "mean_cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 42.258,
+          "top5": 65.614,
+          "elapsed_sec": 24.8,
+          "holdout_blr_scores": {
+            "0.05": 44.12,
+            "0.1": 44.69,
+            "0.2": 43.88
+          },
+          "selected_blr": 0.1
+        }
+      }
+    },
+    "camera_token": {
+      "knn": {
+        "cls": {
+          "k1": {
+            "top1": 12.916,
+            "top5": 13.234
+          },
+          "k10": {
+            "top1": 14.664,
+            "top5": 25.416
+          },
+          "k20": {
+            "top1": 14.538,
+            "top5": 26.95
+          },
+          "elapsed_sec": 3.9
+        },
+        "mean": {
+          "k1": {
+            "top1": 14.346,
+            "top5": 14.652
+          },
+          "k10": {
+            "top1": 16.706,
+            "top5": 28.804
+          },
+          "k20": {
+            "top1": 17.1,
+            "top5": 31.06
+          },
+          "elapsed_sec": 3.9
+        },
+        "mean_cls": {
+          "k1": {
+            "top1": 14.578,
+            "top5": 14.876
+          },
+          "k10": {
+            "top1": 16.9,
+            "top5": 29.086
+          },
+          "k20": {
+            "top1": 17.306,
+            "top5": 31.294
+          },
+          "elapsed_sec": 5.7
+        }
+      },
+      "linear_probe_standard_blr01": {
+        "cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 34.85,
+          "top5": 58.026,
+          "elapsed_sec": 19.9
+        },
+        "mean": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 37.336,
+          "top5": 60.83,
+          "elapsed_sec": 19.4
+        },
+        "mean_cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 40.196,
+          "top5": 63.518,
+          "elapsed_sec": 24.9
+        }
+      },
+      "linear_probe_holdout_selected": {
+        "cls": {
+          "blr": 0.2,
+          "peak_lr": 3.2,
+          "epochs": 90,
+          "top1": 35.32,
+          "top5": 58.484,
+          "elapsed_sec": 19.7,
+          "holdout_blr_scores": {
+            "0.05": 35.04,
+            "0.1": 36.71,
+            "0.2": 37.27
+          },
+          "selected_blr": 0.2
+        },
+        "mean": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 37.336,
+          "top5": 60.83,
+          "elapsed_sec": 19.4,
+          "holdout_blr_scores": {
+            "0.05": 39.37,
+            "0.1": 39.62,
+            "0.2": 39.31
+          },
+          "selected_blr": 0.1
+        },
+        "mean_cls": {
+          "blr": 0.1,
+          "peak_lr": 1.6,
+          "epochs": 90,
+          "top1": 40.196,
+          "top5": 63.518,
+          "elapsed_sec": 24.9,
+          "holdout_blr_scores": {
+            "0.05": 41.6,
+            "0.1": 42.32,
+            "0.2": 41.96
+          },
+          "selected_blr": 0.1
+        }
+      }
+    }
+  }
+}
