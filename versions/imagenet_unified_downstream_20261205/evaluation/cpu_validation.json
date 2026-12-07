@@ -1,0 +1,75 @@
+{
+  "status": "passed_cpu_only",
+  "verified_at": "2026-12-05T15:35:30.478196+00:00",
+  "checks": {
+    "python_compileall": "passed",
+    "count_native_adapter_parity": {
+      "trials": 18,
+      "max_abs_difference": 0.0,
+      "variants": [
+        "fixed",
+        "camera_head",
+        "camera_token"
+      ],
+      "masks": [
+        0.0,
+        0.75
+      ],
+      "counts": [
+        "deterministic",
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    "symbreak_native_adapter_parity": {
+      "trials": 12,
+      "max_abs_difference": 0.0,
+      "canonical_modes": [
+        "none",
+        "hard"
+      ],
+      "variants": [
+        "fixed",
+        "camera_head",
+        "camera_token"
+      ],
+      "masks": [
+        0.0,
+        0.75
+      ]
+    },
+    "gaussian_camera_intervention_immutability": "passed",
+    "K512_legacy_cuts_and_K0_K3_layer_maps": "passed",
+    "BSDS_native_extension_self_match": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "artifact_tamper_detection": "passed",
+    "cached_linear_probe_epoch_resume_vs_uninterrupted": "head_tensors_exactly_equal_and_final_metrics_equal",
+    "completion_contract_hardening": "passed; nonempty artifacts with summary, current protocol version and matching stage directory required",
+    "independent_estimator_AST_review": "21 legacy functions/classes exactly match original scripts"
+  },
+  "limitations": [
+    "Tiny real-family CPU models use fake renderer; real checkpoint GPU/gsplat parity and capacity pending platform smoke.",
+    "No GPU work or platform task was started by this implementation agent."
+  ],
+  "source_sha256": {
+    "__init__.py": "932c40e312743aff1459f584b8930338e03deb936bb127dcd3236b6d1c922b8c",
+    "adapter.py": "069ef14bc772ae79ea0575e645d48688ea935d34d7b4ac8f0cf43f032c69bb3e",
+    "common.py": "fa28fafb2c2106dd9d4d0a04f72d8078c0cb1cb41be4e32108d110bd728d6c1e",
+    "cpu_tests.py": "837ca6eaeaefe4053f86812932f9b7fa6ffa414fa2c54f587e6aaad43c68105f",
+    "estimators.py": "835b84932ceaf11baa650cece391153a05328b30f22ede5a1eae3b794cbccda8",
+    "layer1.py": "1a450363363f9c22bcb0cafdf4c62c5890ae1da144b52212d00c236ae63e7f53",
+    "layer2.py": "e520543d5a6d69dc4c35a22ac0b1275287bf4a793ebb7694d8db9ca616f3e417",
+    "layer3.py": "aec41e7dadae906f7c7f7d5da1986b35aedc4b1de3d87141d809804d41f66e47",
+    "run_suite.py": "707a9003ad9b6639ce205b0803ba7f37d714457f1b0523149c3c6d4c2f80f183"
+  }
+}

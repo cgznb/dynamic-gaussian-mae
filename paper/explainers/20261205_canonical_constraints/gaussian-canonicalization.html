@@ -1,0 +1,168 @@
+<div id="gmae-canonical-explainer">
+  <div class="gc-title">
+    <h3>高斯位置与大小：硬规范和软规范</h3>
+    <div class="text-small">XY平面原理示意 · 4个等权高斯 · 暂设深度相同</div>
+  </div>
+  <div>
+    <label class="form-label" for="gc-stage">查看处理步骤</label>
+    <select class="form-select" id="gc-stage">
+      <option value="0">原始预测</option>
+      <option value="1">硬①：整体中心归零</option>
+      <option value="2">硬②：分布半径设为0.7</option>
+      <option value="3">硬③：平均尺度设为0.08</option>
+      <option value="4">软规范：保留输出，增加惩罚</option>
+    </select>
+  </div>
+  <div id="gc-values" class="viz-row tabular-nums" aria-live="polite"></div>
+  <svg class="gc-scene" role="img" aria-labelledby="gc-svg-title gc-svg-desc">
+    <title id="gc-svg-title">四个高斯在规范化前后的变化</title>
+    <desc id="gc-svg-desc">中心小点表示各高斯的位置，淡色扩散区域表示各高斯的宽度。菱形表示整体中心，圆环表示中心距离的均方根半径，不是所有点的外边界。</desc>
+    <defs>
+      <radialGradient id="gc-gaussian-gradient">
+        <stop offset="0" stop-color="var(--viz-series-1)" stop-opacity="0.76"></stop>
+        <stop offset="40%" stop-color="var(--viz-series-1)" stop-opacity="0.46"></stop>
+        <stop offset="80%" stop-color="var(--viz-series-1)" stop-opacity="0.10"></stop>
+        <stop offset="100%" stop-color="var(--viz-series-1)" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <g class="gc-axis" aria-hidden="true"></g>
+    <circle class="gc-radius" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5" stroke-dasharray="5 4"></circle>
+    <g class="gc-blobs"></g>
+    <g class="gc-origin" aria-hidden="true" stroke="var(--foreground)" stroke-width="1.3">
+      <line></line><line></line>
+    </g>
+    <path class="gc-centroid" fill="var(--viz-series-2)"></path>
+  </svg>
+  <div class="viz-row text-small gc-legend">
+    <span><i class="gc-blob-key" aria-hidden="true"></i>色斑：单个高斯</span>
+    <span><i class="gc-center-key" aria-hidden="true"></i>菱形：整体中心</span>
+    <span><i class="gc-radius-key" aria-hidden="true"></i>圆环：分布半径</span>
+    <span>＋：坐标原点</span>
+  </div>
+  <div id="gc-detail" class="text-small" aria-live="polite"></div>
+</div>
+<style>
+  #gmae-canonical-explainer { display: grid; gap: calc(var(--font-size-base) * .8); color: var(--foreground); }
+  #gmae-canonical-explainer .gc-title { display: grid; gap: calc(var(--font-size-base) * .25); padding-inline-end: 90px; }
+  #gmae-canonical-explainer .gc-scene { display: block; width: 100%; overflow: visible; }
+  #gmae-canonical-explainer .gc-scene text { fill: var(--muted-foreground); font: inherit; }
+  #gmae-canonical-explainer .gc-legend span { display: inline-flex; align-items: center; gap: calc(var(--font-size-base) * .4); }
+  #gmae-canonical-explainer .gc-legend i { display: inline-block; width: 12px; height: 12px; }
+  #gmae-canonical-explainer .gc-blob-key { border-radius: 50%; background: var(--viz-series-1); opacity: .6; }
+  #gmae-canonical-explainer .gc-center-key { width: 8px !important; height: 8px !important; background: var(--viz-series-2); transform: rotate(45deg); }
+  #gmae-canonical-explainer .gc-radius-key { border: 1.5px dashed var(--viz-series-2); border-radius: 50%; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('gmae-canonical-explainer');
+  const select = root.querySelector('#gc-stage');
+  const svg = root.querySelector('.gc-scene');
+  const axis = root.querySelector('.gc-axis');
+  const blobs = root.querySelector('.gc-blobs');
+  const radius = root.querySelector('.gc-radius');
+  const centroid = root.querySelector('.gc-centroid');
+  const originLines = root.querySelectorAll('.gc-origin line');
+  const values = root.querySelector('#gc-values');
+  const detail = root.querySelector('#gc-detail');
+  const ns = 'http://www.w3.org/2000/svg';
+  const basis = [[-.8,-.3],[.9,-.2],[-.4,.7],[.3,-.2]].map(p => p.map(v => v / Math.sqrt(.59)));
+  const states = [
+    {cx:.6,cy:.3,r:1,s:.16,detail:'当前输出：整体偏离原点，分布与单点尺度均偏离参考值。'},
+    {cx:0,cy:0,r:1,s:.16,detail:'只移动位置：高斯间距离和各自大小保持不变。'},
+    {cx:0,cy:0,r:.7,s:.16,detail:'只收拢中心位置：单个高斯仍保持原来的大小。'},
+    {cx:0,cy:0,r:.7,s:.08,detail:'硬规范完成：位置仍可形成不同形状；本例各高斯尺度相同。'},
+    {cx:.6,cy:.3,r:1,s:.16,detail:'软规范：本次仍用当前输出渲染，偏离目标会增加训练损失。'}
+  ];
+  const dotNodes = basis.map((_, i) => {
+    const g = document.createElementNS(ns, 'g');
+    const blob = document.createElementNS(ns, 'circle');
+    blob.setAttribute('fill', 'url(#gc-gaussian-gradient)');
+    const dot = document.createElementNS(ns, 'circle');
+    dot.setAttribute('r', '2.6');
+    dot.setAttribute('fill', 'var(--viz-series-1)');
+    g.append(blob,dot); blobs.append(g);
+    return {g,blob,dot,index:i};
+  });
+  function validStage(v) { return Number.isInteger(v) && v >= 0 && v < states.length; }
+  const saved = window.openai?.widgetState?.privateContent?.stage;
+  let stage = validStage(saved) ? saved : 0;
+  let current = {...states[stage]};
+  let frame = null;
+  let geom = null;
+  function line(x1,y1,x2,y2,color) {
+    const el = document.createElementNS(ns,'line');
+    for (const [k,v] of Object.entries({x1,y1,x2,y2,stroke:color,'stroke-width':1})) el.setAttribute(k,String(v));
+    axis.append(el);
+  }
+  function textAt(x,y,label,anchor='middle') {
+    const el = document.createElementNS(ns,'text');
+    el.setAttribute('x',x); el.setAttribute('y',y); el.setAttribute('text-anchor',anchor);
+    el.textContent = label; axis.append(el);
+  }
+  function draw(state) {
+    if (!geom) return;
+    const {scale,ox,oy} = geom;
+    const cx = ox+state.cx*scale, cy = oy-state.cy*scale;
+    radius.setAttribute('cx',cx); radius.setAttribute('cy',cy); radius.setAttribute('r',state.r*scale);
+    centroid.setAttribute('d',`M ${cx} ${cy-5} L ${cx+5} ${cy} L ${cx} ${cy+5} L ${cx-5} ${cy} Z`);
+    dotNodes.forEach(({g,blob,index}) => {
+      const [x,y] = basis[index];
+      g.setAttribute('transform',`translate(${ox+(state.cx+x*state.r)*scale},${oy-(state.cy+y*state.r)*scale})`);
+      blob.setAttribute('r',2.5*state.s*scale);
+    });
+  }
+  function resize() {
+    const w = Math.max(260,root.getBoundingClientRect().width);
+    const scale = Math.min((w-52)/4.4,82);
+    const h = 3.6*scale+48;
+    const ox = w/2-.2*scale, oy = h/2;
+    geom = {scale,ox,oy};
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`); svg.style.height = `${h}px`;
+    axis.replaceChildren();
+    const color = 'var(--border)';
+    line(ox-1.8*scale,oy,ox+2.2*scale,oy,color);
+    line(ox,oy-1.55*scale,ox,oy+1.55*scale,color);
+    [-1,0,1,2].forEach(v => {
+      line(ox+v*scale,oy-3,ox+v*scale,oy+3,color);
+      if (v !== 0) textAt(ox+v*scale,oy+19,String(v));
+    });
+    textAt(w/2,h-3,'模型内部坐标');
+    originLines[0].setAttribute('x1',ox-6); originLines[0].setAttribute('x2',ox+6);
+    originLines[0].setAttribute('y1',oy); originLines[0].setAttribute('y2',oy);
+    originLines[1].setAttribute('x1',ox); originLines[1].setAttribute('x2',ox);
+    originLines[1].setAttribute('y1',oy-6); originLines[1].setAttribute('y2',oy+6);
+    draw(current);
+  }
+  function update(next,animate,save) {
+    if (!validStage(next)) return;
+    stage = next; select.value = String(next);
+    const target = states[next];
+    values.textContent = `中心 (${target.cx.toFixed(2)}, ${target.cy.toFixed(2)})　半径 ${target.r.toFixed(2)}　平均尺度 ${target.s.toFixed(2)}`;
+    detail.textContent = target.detail;
+    if (frame !== null) cancelAnimationFrame(frame);
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const start = {...current}, began = performance.now();
+      function tick(now) {
+        const t = Math.min(1,(now-began)/480), eased = t*t*(3-2*t);
+        for (const k of ['cx','cy','r','s']) current[k] = start[k]+(target[k]-start[k])*eased;
+        draw(current);
+        frame = t < 1 ? requestAnimationFrame(tick) : null;
+      }
+      frame = requestAnimationFrame(tick);
+    } else { current = {...target}; draw(current); frame = null; }
+    if (save && window.openai?.setWidgetState) {
+      window.openai.setWidgetState({
+        modelContent:{topic:'高斯硬规范与软规范原理示意',step:select.options[next].text},
+        privateContent:{stage:next}
+      }).catch(() => {});
+    }
+  }
+  select.addEventListener('change',() => update(Number(select.value),true,true));
+  window.addEventListener('openai:set_globals',event => {
+    const next = event.detail?.globals?.widgetState?.privateContent?.stage;
+    if (validStage(next)) update(next,false,false);
+  });
+  new ResizeObserver(resize).observe(root);
+  resize(); update(stage,false,false);
+})();
+</script>

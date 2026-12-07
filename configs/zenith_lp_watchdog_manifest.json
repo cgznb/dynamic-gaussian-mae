@@ -227,6 +227,142 @@
       "progress_files": [
         "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s13_dual_canon_soft/camera_head_seed44/progress.json"
       ]
+    },
+    {
+      "id": "stopped7_count_4gpu_lp_concurrent",
+      "enabled": false,
+      "offering_id": "23s9s8ldwynshb07y427vvmw3",
+      "name_prefix": "gmae-imagenet-stopped7-count-4gpu-lp-concurrent",
+      "entrypoint": "env GMAE_ZENITH_JOB=1 GMAE_DOWNSTREAM_ROOT=/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205 GMAE_MAX_CONCURRENT=2 GMAE_THREADS=2 PYTHONUNBUFFERED=1 bash /projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/concurrent_lp_20261206/launch_4gpu_concurrent.sh",
+      "description": "Auto-resumed concurrent 4-GPU low_priority runner for stopped7 Count online frozen probes (count_head512, count_token1024, count_fixed1024, max_concurrent=2).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_head512/online_linear_probe_90ep/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_token1024/online_linear_probe_90ep/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_fixed1024/online_linear_probe_90ep/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_head512/online_linear_probe_90ep/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_token1024/online_linear_probe_90ep/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_fixed1024/online_linear_probe_90ep/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/concurrent_lp_20261206/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_head512/online_linear_probe_90ep/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_token1024/online_linear_probe_90ep/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_fixed1024/online_linear_probe_90ep/progress.json"
+      ]
+    },
+    {
+      "id": "stopped7_symbreak_4gpu_lp_concurrent",
+      "enabled": false,
+      "offering_id": "23s9s8ldwynshb07y427vvmw3",
+      "name_prefix": "gmae-imagenet-stopped7-symbreak-4gpu-lp-concurrent",
+      "entrypoint": "env GMAE_ZENITH_JOB=1 GMAE_DOWNSTREAM_ROOT=/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205 GMAE_MAX_CONCURRENT=2 GMAE_THREADS=2 PYTHONUNBUFFERED=1 bash /projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/concurrent_lp_symbreak_20261206/launch_4gpu_concurrent.sh",
+      "description": "Auto-resumed concurrent 4-GPU low_priority runner for stopped7 Symbreak online frozen probes (s1_head, s3_head, s3_fixed, max_concurrent=2).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s1_head/online_linear_probe_90ep/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s3_head/online_linear_probe_90ep/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s3_fixed/online_linear_probe_90ep/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s1_head/online_linear_probe_90ep/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s3_head/online_linear_probe_90ep/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s3_fixed/online_linear_probe_90ep/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/concurrent_lp_symbreak_20261206/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s1_head/online_linear_probe_90ep/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s3_head/online_linear_probe_90ep/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/s3_fixed/online_linear_probe_90ep/progress.json"
+      ]
+    },
+    {
+      "id": "camsym_s2_s23hard_pipeline",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-CamSym-S2-S23Hard-Pipeline-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/run_imagenet_s2_s23_pipeline_1x8.sh",
+      "description": "Auto-resumed 1x8 A100 low_priority pipeline: GeoCalib+EXIF hybrid cache -> PE2 S2 camera_head (shift_w=0, full RandAug) -> PE2 S2+S3 hard camera_head -> unified frozen downstream eval (Recon/Camera/VOC/BSDS/kNN/CachedLP/90ep Online LP).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/pipeline_s2_s23_1x8_20261207/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/pipeline_s2_s23_1x8_20261207/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s2_weak_sup_hybrid_fullra/camera_head_seed44/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s23_weak_sup_hybrid_fullra_canon_hard/camera_head_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/pipeline_s2_s23_1x8_20261207/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s2_weak_sup_hybrid_fullra/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s23_weak_sup_hybrid_fullra_canon_hard/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_s2_s23_downstream_20261207/results/s2_weak_sup_head/online_linear_probe_90ep/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_s2_s23_downstream_20261207/results/s23_weak_sup_canon_hard_head/online_linear_probe_90ep/progress.json"
+      ]
+    },
+    {
+      "id": "pe2_s13_400ep_downstream_1x8_lp",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-PE2-S13-400ep-Downstream-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/run_imagenet_pe2_s13_400ep_downstream_1x8.sh",
+      "description": "Auto-resumed 1x8 A100 low_priority unified frozen downstream eval (Stage 1 3-way parallel + Stage 2 2+2+4 parallel 90ep Online LP) for completed 400ep models: pe2_fixed_400ep, pe2_head_400ep, s13_head_400ep.",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/pe2_fixed_400ep/online_linear_probe_90ep/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/pe2_head_400ep/online_linear_probe_90ep/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/s13_head_400ep/online_linear_probe_90ep/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/pe2_fixed_400ep/evaluation/cached_probe/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/pe2_head_400ep/evaluation/cached_probe/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/s13_head_400ep/evaluation/cached_probe/completion.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/pe2_fixed_400ep/online_linear_probe_90ep/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/pe2_head_400ep/online_linear_probe_90ep/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/s13_head_400ep/online_linear_probe_90ep/progress.json"
+      ]
+    },
+    {
+      "id": "camsym_s3_relay_200ep_1x8_lp",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-CamSym-S3-Relay200ep-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/run_imagenet_s3_relay_200ep_1x8.sh",
+      "description": "Auto-resumed Plan B 1x8 A100 low_priority sequential relay (200ep / 62400 steps each): s3_canon_hard/camera_head (resume ep50) -> s3_canon_hard/fixed (resume ep57) -> s3_canon_soft/camera_head (fresh).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/relay_s3_200ep_1x8_20261207/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/relay_s3_200ep_1x8_20261207/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/camera_head_seed44/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/fixed_seed44/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_soft/camera_head_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/fixed_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_soft/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/relay_s3_200ep_1x8_20261207/progress.json"
+      ]
+    },
+    {
+      "id": "camsym_s1fix_2task_1x8_lp",
+      "enabled": true,
+      "name_prefix": "GMAE-IN1K-ViTB-CamSym-S1Fix-2Task-1x8-LP",
+      "entrypoint": "bash /personal_fast_storage/GMAE/scripts/run_imagenet_s1_fix_closure_1x8.sh",
+      "description": "Auto-resumed 1x8 A100 low_priority sequential 2-task Dual-Crop Fix closure (100ep / 31200 steps each, shared photometric RandAug + xview_detach_gaussians + xview=0.1 + equiv=0.05): Task 1 camera_head -> Task 2 fixed.",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_closure_20261207/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_closure_20261207/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/camera_head_seed44/failure.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/fixed_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/fixed_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_closure_20261207/progress.json"
+      ]
     }
   ]
 }

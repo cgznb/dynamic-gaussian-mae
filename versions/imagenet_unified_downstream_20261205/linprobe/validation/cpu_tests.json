@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "finished_at_utc": "2026-12-05T15:32:43.940240+00:00",
+  "device": "cpu",
+  "gpu_used": false,
+  "command": "OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES='' PYTHONPATH=/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/runtime/python_deps /personal_fast_storage/GMAE/.venv/bin/python /personal_fast_storage/GMAE/versions/imagenet_unified_downstream_20261205/linprobe/test_cpu.py",
+  "stdout": [
+    "PASS test_bn_matches_torch",
+    "PASS test_four_rank_full_batch_equivalence",
+    "PASS test_two_rank_training_resume_and_predictions",
+    "ALL CPU TESTS PASSED"
+  ],
+  "coverage": [
+    "GlobalBatchNorm outputs and running statistics match torch BatchNorm",
+    "Four CPU ranks with two feature microbatches each match one full-batch reference in logits, gradients, LARS and AdamW updates",
+    "Count and symbreak tiny configurations strict-load from each sealed source; checkpoint epoch/hash mismatches rejected",
+    "Two CPU ranks drop six of seventy training examples per epoch for exact global batch16 and evaluate all21 examples without padding",
+    "Two-epoch uninterrupted versus epoch1/epoch2 interrupted training has bitwise-identical final probe parameters and BN buffers",
+    "Recovery after final epoch checkpoint produces complete final predictions and curves",
+    "Completion skip performs artifact and metric verification; wrong completion status and changed resume protocol are rejected"
+  ],
+  "code_sha256": {
+    "train_imagenet_linear_probe_ddp.py": "d29cc1a895b04b701ef0ec05a67454d33c04b1b2b64bff55a788bf31956c4186",
+    "test_cpu.py": "9d7cd7597cad6d496c09696f7f331098c5349522a51f6e32643aa691342635a2"
+  },
+  "limitations": [
+    "CPU verification does not establish allocated GPU throughput, bf16 behavior, NCCL startup, or memory capacity; four-GPU smoke must run within the new Zenith task.",
+    "Four-rank epoch-seeded augmentation differs from the earlier eight-rank persistent-worker random stream; protocol budget is comparable, not bitwise reproduction."
+  ],
+  "all_seven_input_checks": "all_models_check_summary.json"
+}

@@ -1,0 +1,80 @@
+{
+  "status": "check_ok",
+  "backbone": {
+    "checkpoint_path": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/inputs/s3_fixed/best.pt",
+    "checkpoint_sha256": "89762e27f4bf03b5b4fa3e9c149411a192835487394615c1c9f4cc11d604b1a7",
+    "checkpoint_epoch": 57,
+    "checkpoint_step": 17784,
+    "source_root": "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/inputs/s3_fixed/source",
+    "source_sha256": {
+      "src/__init__.py": "4f7ba29145e6f86be399ffeb1484edd09c68664ce06eda8cba0c05c55caf3475",
+      "src/paper_exact_gmae.py": "ba7a40dd6cb38d6ca3371acbf85f81a45a020b3528882d0c6237f34de77f8e0f",
+      "training/__init__.py": "abad7e54a57903eedf3fcf16dc84e2763f2112fd2f993ccc8096871e773e3419",
+      "training/imagenet_data.py": "a7da36090a2fda2b4605bcac7703e747aa9bc571043cf5be2f3e9d9906b6cc43",
+      "training/schedule.py": "09eb80e15f444252130212eb292581744b5fb895e0743a251dc88a330f065e6b",
+      "training/train_cam_symbreak_ddp.py": "00cf13c79d4ae7bb7fa27aa068ea407e099ec6cca6818c8f180aa0604b034cc3"
+    },
+    "model_id": "s3_fixed",
+    "family": "symbreak",
+    "variant": "fixed",
+    "encoder_dim": 768,
+    "image_size": [
+      224,
+      224
+    ],
+    "patch_size": [
+      16,
+      16
+    ],
+    "pool": "cls",
+    "num_patches": 196,
+    "pretraining_status": "stopped_partial_checkpoint"
+  },
+  "protocol": {
+    "model_id": "s3_fixed",
+    "backbone_sha256": "89762e27f4bf03b5b4fa3e9c149411a192835487394615c1c9f4cc11d604b1a7",
+    "source_sha256": {
+      "src/__init__.py": "4f7ba29145e6f86be399ffeb1484edd09c68664ce06eda8cba0c05c55caf3475",
+      "src/paper_exact_gmae.py": "ba7a40dd6cb38d6ca3371acbf85f81a45a020b3528882d0c6237f34de77f8e0f",
+      "training/__init__.py": "abad7e54a57903eedf3fcf16dc84e2763f2112fd2f993ccc8096871e773e3419",
+      "training/imagenet_data.py": "a7da36090a2fda2b4605bcac7703e747aa9bc571043cf5be2f3e9d9906b6cc43",
+      "training/schedule.py": "09eb80e15f444252130212eb292581744b5fb895e0743a251dc88a330f065e6b",
+      "training/train_cam_symbreak_ddp.py": "00cf13c79d4ae7bb7fa27aa068ea407e099ec6cca6818c8f180aa0604b034cc3"
+    },
+    "epochs": 90,
+    "warmup_epochs": 10,
+    "encoder_microbatch_per_gpu": 512,
+    "feature_accumulation_steps": 2,
+    "head_batch_per_gpu": 1024,
+    "world_size": 4,
+    "effective_batch_size": 4096,
+    "steps_per_epoch": 312,
+    "total_steps": 28080,
+    "train_samples": 1281167,
+    "val_samples": 50000,
+    "num_classes": 1000,
+    "seed": 44,
+    "precision": "bf16",
+    "crop_scale": [
+      0.08,
+      1.0
+    ],
+    "masking_ratio": 0.0,
+    "input_range": "RGB [0,1]; normalization remains inside the sealed model implementation",
+    "augmentation_rng": "epoch-and-rank deterministic; workers recreated each epoch",
+    "global_bn_batch": 4096,
+    "metric_selection": "final_epoch_primary; best_validation_secondary",
+    "smoke_test": false,
+    "workers": 8,
+    "dataset_index_summary": {
+      "index_source": "sqlite_extraction_manifest",
+      "train_images": 1281167,
+      "val_images": 50000,
+      "train_classes": 1000,
+      "val_classes": 1000,
+      "train_paths_sha256": "c3780da53e6f14e3ca5324cceac95bcfab8a8967d30e7c1087f90a5019358b52",
+      "val_paths_sha256": "8238951739d37a95c127ba3f2c1353786422fd2d7d256a410214488f47125e93"
+    },
+    "dataset_index_sha256": "209e8103a11f3ad2ec4e7da0e125f47e68584a5d38ec75c93bdce585fc0b841f"
+  }
+}

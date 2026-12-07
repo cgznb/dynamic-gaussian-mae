@@ -1,0 +1,16 @@
+scipy==1.11.4
+scikit-image==0.22.0
+matplotlib==3.8.4
+opencv-python-headless==4.9.0.80
+contourpy==1.2.1
+cycler==0.12.1
+fonttools==4.53.0
+kiwisolver==1.4.5
+packaging==24.1
+pyparsing==3.1.2
+python-dateutil==2.9.0.post0
+six==1.16.0
+networkx==3.2.1
+imageio==2.34.1
+tifffile==2024.5.22
+lazy-loader==0.4
