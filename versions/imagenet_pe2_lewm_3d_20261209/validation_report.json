@@ -1,0 +1,100 @@
+{
+  "package": "/personal_fast_storage/GMAE/versions/imagenet_pe2_lewm_3d_20261209",
+  "design": "/personal_fast_storage/GMAE/docs/PE2_LeWorldModel_3D_Design_ZH.md",
+  "recipe": "paper_exact_v2_lewm_3d",
+  "validated_at_utc": "2026-12-09T10:18:33.225655+00:00",
+  "python": "/personal_fast_storage/GMAE/.cache/python/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10",
+  "torch": "2.1.0+cu121",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "section6_acceptance": {
+    "suite": "tests/test_lewm_3d.py",
+    "result": "11/11 passed (8 spec tests + 3 guard rails)",
+    "log": "/personal_fast_storage/GMAE/work/lewm_3d_acceptance_20261209/test_lewm_3d_final.log",
+    "tests": [
+      "test_sigreg_gaussian_vs_collapsed",
+      "test_sigreg_ddp_gradient_equivalence",
+      "test_sigreg_batch_size_invariance",
+      "test_photometric_shared_zero_conflict",
+      "test_lewm3d_forward_backward_zero_unused_params",
+      "test_lewm3d_predictor_identity_init",
+      "test_lewm3d_resume_and_inference_compat",
+      "test_production_check_only_preflight"
+    ],
+    "guard_rails": [
+      "test_default_bit_identical_to_sealed_cam_symbreak (CPU + A100)",
+      "test_sealed_packages_unmodified",
+      "test_option_validation_and_grouping"
+    ],
+    "production_preflight": {
+      "lewm3d_s1_fix_camera_head": {
+        "status": "preflight_ok",
+        "variant": "camera_head",
+        "effective_batch_size": 4096,
+        "per_gpu_batch_size": 64,
+        "grad_accum_steps": 8,
+        "batched_rasterize": true,
+        "dual_crop_randaug": "photometric_shared",
+        "parameters": 121950097,
+        "wm_parameters": 2500352,
+        "peak_lr": 0.0016,
+        "steps_per_epoch": 312,
+        "total_steps": 124800,
+        "cam_equiv_detach_encoder": false
+      },
+      "lewm3d_s1_fix_fixed": {
+        "status": "preflight_ok",
+        "variant": "fixed",
+        "effective_batch_size": 4096,
+        "per_gpu_batch_size": 64,
+        "grad_accum_steps": 8,
+        "batched_rasterize": true,
+        "dual_crop_randaug": "photometric_shared",
+        "parameters": 114030862,
+        "wm_parameters": 2500352,
+        "peak_lr": 0.0016,
+        "steps_per_epoch": 312,
+        "total_steps": 124800,
+        "cam_equiv_detach_encoder": false
+      },
+      "lewm3d_s1_fix_detach_cam_camera_head": {
+        "status": "preflight_ok",
+        "variant": "camera_head",
+        "effective_batch_size": 4096,
+        "per_gpu_batch_size": 64,
+        "grad_accum_steps": 8,
+        "batched_rasterize": true,
+        "dual_crop_randaug": "photometric_shared",
+        "parameters": 121950097,
+        "wm_parameters": 2500352,
+        "peak_lr": 0.0016,
+        "steps_per_epoch": 312,
+        "total_steps": 124800,
+        "cam_equiv_detach_encoder": true
+      }
+    }
+  },
+  "regression": {
+    "test_cam_symbreak.py": {
+      "result": "6/6 passed",
+      "artifacts": "/personal_fast_storage/GMAE/work/lewm_3d_acceptance_20261209/cam_symbreak_regression",
+      "note": "First full run: tests 1-5 passed, test 6 CLI resume check failed once with resume_max_weight_error=3.84e-6 vs repeat 0.0. A/B with an unmodified copy of the sealed cam_symbreak trainer reproduced the same nondeterminism (6.3e-6 in 1 of 3 runs; repeat error 3.8e-6 in another), the new trainer gave 0.0 in 3/3; isolated rerun of test 6 passed with 0.0.",
+      "ab_receipts": [
+        "/personal_fast_storage/GMAE/work/lewm_3d_acceptance_20261209/resume_ab/ab_new.json",
+        "/personal_fast_storage/GMAE/work/lewm_3d_acceptance_20261209/resume_ab/ab_sealed.json"
+      ],
+      "test6_rerun_resume_numerics": {
+        "resume_max_weight_error": 0.0,
+        "continuous_repeat_max_weight_error": 0.0,
+        "cause": "gsplat backward atomic accumulation; exact step/epoch/schedule/optimizer counts"
+      }
+    },
+    "test_model_combinations.py": "4/4 passed",
+    "test_cache_contracts.py": "7/7 passed",
+    "test_paper_exact_v2.py": "all passed (CPU audit + real CUDA pinhole + trainer/resume)"
+  },
+  "red_lines": {
+    "sealed_v2_and_cam_symbreak_seal_hashes": "all match",
+    "unified_downstream_git_status": "clean",
+    "venv": "unchanged, no new packages"
+  }
+}
