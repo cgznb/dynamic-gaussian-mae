@@ -1,0 +1,20 @@
+{
+  "slides": 11,
+  "pdf_pages": 11,
+  "archive_error": null,
+  "all_notes_present": true,
+  "missing_text": [],
+  "text_box_spills": [],
+  "outside_page": [],
+  "shape_bounds": [],
+  "files": {
+    "GMAE_ImageNet1K_实验分析_20261211_更新版.pptx": {
+      "bytes": 1671279,
+      "sha256": "de3a8dd542484264ff180502af80f40faba9948935946e215717f81f1847818d"
+    },
+    "GMAE_ImageNet1K_实验分析_20261211_更新版.pdf": {
+      "bytes": 1204007,
+      "sha256": "8760fc7ffd43d858fb2246b54ca4b207bb3f5e4342acff4f4ec41be3f4bdb325"
+    }
+  }
+}

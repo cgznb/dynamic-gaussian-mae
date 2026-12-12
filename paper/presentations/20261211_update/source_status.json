@@ -1,0 +1,342 @@
+{
+  "captured_at_utc": "2026-12-11T05:05:50.453120+00:00",
+  "site": "https://zenith.bza.edu.cn/pt/api2",
+  "rows": [
+    {
+      "route": "LeWM3D-S1Fix-S3Hard-Head",
+      "stage_target_epochs": 100,
+      "gpus": 8,
+      "job": {
+        "id": "x8n2w245zb1nw9egyt3wwgo73",
+        "job_id": "t-20261210154211-fcsc8",
+        "name": "GMAE-IN1K-ViTB-LeWM3D-S1Fix-S3Hard-Head-100ep-1x8-LP-AR2-20261210",
+        "status": "SUCCEEDED",
+        "execution_class": "low_priority",
+        "updated_at": 1796935750097,
+        "ended_at": 1796935750097
+      },
+      "progress": {
+        "epoch": 100,
+        "step": 31200,
+        "status": "completed",
+        "best_val_mse": 0.01732851094217125,
+        "updated_at": "2026-12-10T20:45:38.011222+00:00"
+      },
+      "latest_validation": {
+        "time": "2026-12-10T20:45:35.697957+00:00",
+        "epoch": 100.0,
+        "step": 31200.0,
+        "val_selection_mse": 0.01740378558084643,
+        "val_cf_delta_mse": 0.03262072026905116,
+        "val_dual_focal_corr": 0.9690683611322847,
+        "val_cam_sup_focal_corr": null,
+        "val_wm_pred_mse": 0.03288538381457329,
+        "val_wm_null_mse": 0.09437575936317444,
+        "val_wm_action_shuffle_delta": 0.12339313700795174,
+        "val_wm_z_eff_rank": 23.73015022277832,
+        "val_wm_z_std_min": 0.12233764678239822
+      },
+      "stage_completed_receipt": true,
+      "completion_summary": {
+        "finished_at": "2026-12-10T20:45:36.584720+00:00",
+        "full_epochs_completed": 100,
+        "step": 31200,
+        "stop_reason": "max_steps_reached",
+        "execution_kind": "bounded_training_probe",
+        "requested_epochs": 400,
+        "best_epoch": 99,
+        "best_val_mse": 0.01732851094217125
+      },
+      "sources": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix_canon_hard/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix_canon_hard/camera_head_seed44/metrics.csv",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix_canon_hard/camera_head_seed44/completion.json"
+      ]
+    },
+    {
+      "route": "LeWM3D-S1Fix-Head",
+      "stage_target_epochs": 100,
+      "gpus": 8,
+      "job": {
+        "id": "qac2hpo0jddclyib7r5nvgjbd",
+        "job_id": "t-20261211000141-dgsnp",
+        "name": "GMAE-IN1K-ViTB-LeWM3D-S1Fix-Head-100ep-1x8-LP-AR2-20261210",
+        "status": "RUNNING",
+        "execution_class": "standard",
+        "updated_at": 1796965546414,
+        "ended_at": null
+      },
+      "progress": {
+        "epoch": 99,
+        "step": 30680,
+        "status": "running",
+        "best_val_mse": 0.01718162491800257,
+        "updated_at": "2026-12-11T05:05:42.787762+00:00"
+      },
+      "latest_validation": {
+        "time": "2026-12-11T05:01:47.065182+00:00",
+        "epoch": 98.0,
+        "step": 30576.0,
+        "val_selection_mse": 0.017189088234246697,
+        "val_cf_delta_mse": 0.040268248240408866,
+        "val_dual_focal_corr": 0.9654118462612833,
+        "val_cam_sup_focal_corr": null,
+        "val_wm_pred_mse": 0.03748694807291031,
+        "val_wm_null_mse": 0.09287017583847046,
+        "val_wm_action_shuffle_delta": 0.12203090637922287,
+        "val_wm_z_eff_rank": 23.23019027709961,
+        "val_wm_z_std_min": 0.12114989757537842
+      },
+      "stage_completed_receipt": false,
+      "completion_summary": null,
+      "sources": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_head_seed44/metrics.csv"
+      ]
+    },
+    {
+      "route": "LeWM3D-S1Fix-Token",
+      "stage_target_epochs": 100,
+      "gpus": 4,
+      "job": {
+        "id": "1j99djgt20l6xgzrkpt0pl8sb",
+        "job_id": "t-20261210234031-46gct",
+        "name": "GMAE-IN1K-ViTB-LeWM3D-S1Fix-Token-100ep-1x4-LP-AR2-20261210",
+        "status": "RUNNING",
+        "execution_class": "standard",
+        "updated_at": 1796965421041,
+        "ended_at": null
+      },
+      "progress": {
+        "epoch": 59,
+        "step": 18300,
+        "status": "running",
+        "best_val_mse": 0.017891919992123917,
+        "updated_at": "2026-12-11T05:04:59.974262+00:00"
+      },
+      "latest_validation": {
+        "time": "2026-12-11T04:49:55.647454+00:00",
+        "epoch": 58.0,
+        "step": 18096.0,
+        "val_selection_mse": 0.017941392645397514,
+        "val_cf_delta_mse": 0.04416055668855279,
+        "val_dual_focal_corr": 0.9557141047829816,
+        "val_cam_sup_focal_corr": null,
+        "val_wm_pred_mse": 0.03977786749601364,
+        "val_wm_null_mse": 0.0777784138917923,
+        "val_wm_action_shuffle_delta": 0.08190653473138809,
+        "val_wm_z_eff_rank": 21.619152069091797,
+        "val_wm_z_std_min": 0.11050742119550705
+      },
+      "stage_completed_receipt": false,
+      "completion_summary": null,
+      "sources": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_token_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_token_seed44/metrics.csv"
+      ]
+    },
+    {
+      "route": "CamSym-S1Fix-Token",
+      "stage_target_epochs": 100,
+      "gpus": 4,
+      "job": {
+        "id": "zzrtrol7qhxocstb5txg80or8",
+        "job_id": "t-20261210115750-dt5fg",
+        "name": "GMAE-IN1K-ViTB-CamSym-S1Fix-Token-100ep-1x4-LP-AR4-20261210",
+        "status": "RUNNING",
+        "execution_class": "standard",
+        "updated_at": 1796965422363,
+        "ended_at": null
+      },
+      "progress": {
+        "epoch": 84,
+        "step": 26160,
+        "status": "running",
+        "best_val_mse": 0.01814930214452204,
+        "updated_at": "2026-12-11T05:04:31.935241+00:00"
+      },
+      "latest_validation": {
+        "time": "2026-12-11T04:45:45.439411+00:00",
+        "epoch": 83.0,
+        "step": 25896.0,
+        "val_selection_mse": 0.018268216464349507,
+        "val_cf_delta_mse": 0.05206291410718222,
+        "val_dual_focal_corr": 0.9549332401279205,
+        "val_cam_sup_focal_corr": null,
+        "val_wm_pred_mse": null,
+        "val_wm_null_mse": null,
+        "val_wm_action_shuffle_delta": null,
+        "val_wm_z_eff_rank": null,
+        "val_wm_z_std_min": null
+      },
+      "stage_completed_receipt": false,
+      "completion_summary": null,
+      "sources": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/camera_token_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/camera_token_seed44/metrics.csv"
+      ]
+    },
+    {
+      "route": "CamSym-Exp3-Relay / S1Fix+S2 Head",
+      "stage_target_epochs": 100,
+      "gpus": 8,
+      "job": {
+        "id": "vdvp1r4avhbcw53qssb7ydr39",
+        "job_id": "t-20261211044659-lnghg",
+        "name": "GMAE-IN1K-ViTB-CamSym-Exp3-Relay100ep-1x8-LP-AR1-20261210",
+        "status": "SUCCEEDED",
+        "execution_class": "low_priority",
+        "updated_at": 1796961790463,
+        "ended_at": 1796961790463
+      },
+      "progress": {
+        "epoch": 100,
+        "step": 31200,
+        "status": "completed",
+        "best_val_mse": 0.01717213576170451,
+        "updated_at": "2026-12-11T04:00:20.564407+00:00"
+      },
+      "latest_validation": {
+        "time": "2026-12-11T04:00:18.340677+00:00",
+        "epoch": 100.0,
+        "step": 31200.0,
+        "val_selection_mse": 0.0171798787832671,
+        "val_cf_delta_mse": 0.04797931170253378,
+        "val_dual_focal_corr": 0.9618845518522766,
+        "val_cam_sup_focal_corr": 0.3143239576356397,
+        "val_wm_pred_mse": null,
+        "val_wm_null_mse": null,
+        "val_wm_action_shuffle_delta": null,
+        "val_wm_z_eff_rank": null,
+        "val_wm_z_std_min": null
+      },
+      "stage_completed_receipt": true,
+      "completion_summary": {
+        "finished_at": "2026-12-11T04:00:19.203364+00:00",
+        "full_epochs_completed": 100,
+        "step": 31200,
+        "stop_reason": "max_steps_reached",
+        "execution_kind": "bounded_training_probe",
+        "requested_epochs": 400,
+        "best_epoch": 97,
+        "best_val_mse": 0.01717213576170451
+      },
+      "sources": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01_s2_hybrid/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01_s2_hybrid/camera_head_seed44/metrics.csv",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01_s2_hybrid/camera_head_seed44/completion.json"
+      ],
+      "stage_note": "All 3 stages completed; S1Fix+S2 is the last stage."
+    },
+    {
+      "route": "CamSym-S3-Relay / S3Hard-Fixed",
+      "stage_target_epochs": 200,
+      "gpus": 8,
+      "job": {
+        "id": "jk86f3rslbrord1fbqlz25k88",
+        "job_id": "t-20261210160608-4d68j",
+        "name": "GMAE-IN1K-ViTB-CamSym-S3-Relay200ep-1x8-LP-AR1-20261210",
+        "status": "STOPPED",
+        "execution_class": "low_priority",
+        "updated_at": 1796922275597,
+        "ended_at": 1796922275597
+      },
+      "progress": {
+        "epoch": 189,
+        "step": 58720,
+        "status": "running",
+        "best_val_mse": 0.01668571908125216,
+        "updated_at": "2026-12-10T17:03:15.375808+00:00"
+      },
+      "latest_validation": {
+        "time": "2026-12-10T17:00:18.430465+00:00",
+        "epoch": 188.0,
+        "step": 58656.0,
+        "val_selection_mse": 0.017388921543044944,
+        "val_cf_delta_mse": 0.0,
+        "val_dual_focal_corr": null,
+        "val_cam_sup_focal_corr": null,
+        "val_wm_pred_mse": null,
+        "val_wm_null_mse": null,
+        "val_wm_action_shuffle_delta": null,
+        "val_wm_z_eff_rank": null,
+        "val_wm_z_std_min": null
+      },
+      "stage_completed_receipt": false,
+      "completion_summary": null,
+      "sources": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/fixed_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s3_canon_hard/fixed_seed44/metrics.csv"
+      ],
+      "pending_restart_operation": {
+        "http_status": 202,
+        "operation_id": "4t136np3di6cy8gx76nb86v33",
+        "state": "RUNNING",
+        "status_url": "/pt/api/operations/4t136np3di6cy8gx76nb86v33"
+      },
+      "stage_note": "S3Hard-Head 200ep completed; Fixed not complete; S3Soft-Head not started."
+    },
+    {
+      "route": "CamSym-S2-S23Hard / S2-Weak Head",
+      "stage_target_epochs": 400,
+      "gpus": 8,
+      "job": {
+        "id": "1cdavv0ov6e6vqdop1ga9wiu3",
+        "job_id": "t-20261210155550-wkp5f",
+        "name": "GMAE-IN1K-ViTB-CamSym-S2-S23Hard-Pipeline-1x8-LP-AR1-20261210",
+        "status": "STOPPED",
+        "execution_class": "low_priority",
+        "updated_at": 1796890950126,
+        "ended_at": 1796890950126
+      },
+      "progress": {
+        "epoch": 274,
+        "step": 85320,
+        "status": "running",
+        "best_val_mse": 0.016435205338215297,
+        "updated_at": "2026-12-10T08:19:33.974088+00:00"
+      },
+      "latest_validation": {
+        "time": "2026-12-10T08:12:15.485023+00:00",
+        "epoch": 273.0,
+        "step": 85176.0,
+        "val_selection_mse": 0.016435205338215297,
+        "val_cf_delta_mse": 0.033709170288489076,
+        "val_dual_focal_corr": null,
+        "val_cam_sup_focal_corr": 0.5431985638241966,
+        "val_wm_pred_mse": null,
+        "val_wm_null_mse": null,
+        "val_wm_action_shuffle_delta": null,
+        "val_wm_z_eff_rank": null,
+        "val_wm_z_std_min": null
+      },
+      "stage_completed_receipt": false,
+      "completion_summary": null,
+      "sources": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s2_weak_sup_hybrid_fullra/camera_head_seed44/progress.json",
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s2_weak_sup_hybrid_fullra/camera_head_seed44/metrics.csv"
+      ],
+      "pending_restart_operation": {
+        "http_status": 202,
+        "operation_id": "sdb3ucysi5bu1vuhsx1l2qfy7",
+        "state": "RUNNING",
+        "status_url": "/pt/api/operations/sdb3ucysi5bu1vuhsx1l2qfy7"
+      },
+      "stage_note": "S2-Weak incomplete; S2+S3Hard not started."
+    }
+  ],
+  "additional_running_route": {
+    "id": "1me0t5jtlbq7x7n36scvluks5",
+    "job_id": "t-20261210221754-fsjzq",
+    "name": "GMAE-IN1K-S1Fix-Fixed-E100to200-1x8-STD-20261210",
+    "status": "RUNNING",
+    "execution_class": "standard",
+    "updated_at": 1796965421252
+  },
+  "notes": [
+    "Current epoch from progress may be partially completed; latest_validation.epoch identifies the completed epoch for the displayed Val MSE.",
+    "Stage completed 100ep or 200ep under a cosine=400ep schedule does not mean 400ep pretraining complete.",
+    "Pending restart operation RUNNING does not imply training job RUNNING.",
+    "No training modifications were performed."
+  ]
+}

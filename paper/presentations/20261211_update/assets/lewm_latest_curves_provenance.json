@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-12-11T05:05:38.003499+00:00",
+  "sources": [
+    {
+      "model": "Head",
+      "source": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_head_seed44/metrics.csv",
+      "sha256": "a44ad544c3128407ed44be882c82a8b531baa8bacc69c23cf022269980b392f4",
+      "val_rows": 98,
+      "last_val": {
+        "epoch": "98",
+        "step": "30576",
+        "time": "2026-12-11T05:01:47.065182+00:00",
+        "val_wm_pred_mse": "0.03748694807291031",
+        "val_wm_null_mse": "0.09287017583847046",
+        "val_masked_mse": "0.017189088234246697",
+        "val_wm_action_shuffle_delta": "0.12203090637922287",
+        "val_wm_z_eff_rank": "23.23019027709961",
+        "val_wm_z_std_min": "0.12114989757537842",
+        "val_cf_delta_mse": "0.040268248240408866"
+      }
+    },
+    {
+      "model": "Head + S3Hard",
+      "source": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix_canon_hard/camera_head_seed44/metrics.csv",
+      "sha256": "0acf90f8c1802ebd2bc2349c89519a72ea23da370b473babef24c34a586fec4b",
+      "val_rows": 100,
+      "last_val": {
+        "epoch": "100",
+        "step": "31200",
+        "time": "2026-12-10T20:45:35.697957+00:00",
+        "val_wm_pred_mse": "0.03288538381457329",
+        "val_wm_null_mse": "0.09437575936317444",
+        "val_masked_mse": "0.01740378558084643",
+        "val_wm_action_shuffle_delta": "0.12339313700795174",
+        "val_wm_z_eff_rank": "23.73015022277832",
+        "val_wm_z_std_min": "0.12233764678239822",
+        "val_cf_delta_mse": "0.03262072026905116"
+      }
+    },
+    {
+      "model": "Token",
+      "source": "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_token_seed44/metrics.csv",
+      "sha256": "686ce135eba7b23577af11cae86f5b1bcff212fbb3430ee2da7acb1e6d2daef4",
+      "val_rows": 58,
+      "last_val": {
+        "epoch": "58",
+        "step": "18096",
+        "time": "2026-12-11T04:49:55.647454+00:00",
+        "val_wm_pred_mse": "0.03977786749601364",
+        "val_wm_null_mse": "0.0777784138917923",
+        "val_masked_mse": "0.017941392645397514",
+        "val_wm_action_shuffle_delta": "0.08190653473138809",
+        "val_wm_z_eff_rank": "21.619152069091797",
+        "val_wm_z_std_min": "0.11050742119550705",
+        "val_cf_delta_mse": "0.04416055668855279"
+      }
+    }
+  ],
+  "kind": "validation_only",
+  "smoothing": "none",
+  "duplicate_step_rule": "last row in metrics.csv",
+  "files": [
+    "lewm_latest_curves.png",
+    "lewm_latest_curves.pdf",
+    "lewm_latest_curves.csv"
+  ],
+  "null_definition": "val_wm_null_mse: use source latent as target prediction (identity baseline), not a predictor receiving zero action"
+}

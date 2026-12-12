@@ -278,7 +278,7 @@
     },
     {
       "id": "camsym_s2_s23hard_pipeline",
-      "enabled": true,
+      "enabled": false,
       "name_prefix": "GMAE-IN1K-ViTB-CamSym-S2-S23Hard-Pipeline-1x8-LP",
       "entrypoint": "bash /personal_fast_storage/GMAE/scripts/run_imagenet_s2_s23_pipeline_1x8.sh",
       "description": "Auto-resumed 1x8 A100 low_priority pipeline: GeoCalib+EXIF hybrid cache -> PE2 S2 camera_head (shift_w=0, full RandAug) -> PE2 S2+S3 hard camera_head -> unified frozen downstream eval (Recon/Camera/VOC/BSDS/kNN/CachedLP/90ep Online LP).",
@@ -366,7 +366,7 @@
     },
     {
       "id": "camsym_s3_relay_200ep_1x8_lp",
-      "enabled": true,
+      "enabled": false,
       "name_prefix": "GMAE-IN1K-ViTB-CamSym-S3-Relay200ep-1x8-LP",
       "entrypoint": "bash /personal_fast_storage/GMAE/scripts/run_imagenet_s3_relay_200ep_1x8.sh",
       "description": "Auto-resumed Plan B 1x8 A100 low_priority sequential relay (200ep / 62400 steps each): s3_canon_hard/camera_head (resume ep50) -> s3_canon_hard/fixed (resume ep57) -> s3_canon_soft/camera_head (fresh).",
@@ -458,6 +458,40 @@
       ],
       "progress_files": [
         "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix_canon_hard/camera_head_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "lewm3d_s1fix_token_100ep_1x4_lp",
+      "enabled": true,
+      "offering_id": "23s9s8ldwynshb07y427vvmw3",
+      "name_prefix": "GMAE-IN1K-ViTB-LeWM3D-S1Fix-Token-100ep-1x4-LP",
+      "entrypoint": "env NPROC_PER_NODE=4 GMAE_EXPECTED_WORLD_SIZE=4 GMAE_PER_GPU_BATCH=64 GMAE_GRAD_ACCUM=16 TORCH_EXTENSIONS_DIR=/personal_fast_storage/GMAE/.cache/torch_extensions_lewm3d_s1_fix_token_node0 bash /personal_fast_storage/GMAE/scripts/launch_imagenet_pe2_lewm_3d_1x8.sh lewm3d_s1_fix camera_token --max-steps 31200",
+      "description": "Auto-resumed 1x4 A100 low_priority: PE2 LeWorldModel-3D (lewm3d_s1_fix, camera_token, 100ep / 31200 steps, cosine=400ep).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_token_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_token_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_lewm_3d_20261209/lewm3d_s1_fix/camera_token_seed44/progress.json"
+      ]
+    },
+    {
+      "id": "camsym_s1fix_token_100ep_1x4_lp",
+      "enabled": true,
+      "offering_id": "23s9s8ldwynshb07y427vvmw3",
+      "name_prefix": "GMAE-IN1K-ViTB-CamSym-S1Fix-Token-100ep-1x4-LP",
+      "entrypoint": "env GMAE_REPO_DIR=/personal_fast_storage/GMAE GMAE_RUN_DIR=/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/camera_token_seed44 NPROC_PER_NODE=4 GMAE_EXPECTED_WORLD_SIZE=4 GMAE_PER_GPU_BATCH=64 GMAE_GRAD_ACCUM=16 TORCH_EXTENSIONS_DIR=/personal_fast_storage/GMAE/.cache/torch_extensions_s1_fix_token_node0 GMAE_TMPDIR=/tmp/gmae_s1fix_token bash /projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_closure_20261207/source/launch_1x8.sh s1_dual_crop camera_token --dual-crop-randaug photometric_shared --xview-detach-gaussians --xview-loss-weight 0.1 --equiv-loss-weight 0.05 --max-steps 31200",
+      "description": "Auto-resumed 1x4 A100 low_priority: Dual-Crop Fix (s1_fix_shared_detach_w01, camera_token, 100ep / 31200 steps, cosine=400ep).",
+      "completion_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/camera_token_seed44/completion.json"
+      ],
+      "failure_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/camera_token_seed44/failure.json"
+      ],
+      "progress_files": [
+        "/projects/xts0030/public/cxx/gaussian_mae/runs/imagenet1k_vitb_pe2_cam_symbreak_20261203/s1_fix_shared_detach_w01/camera_token_seed44/progress.json"
       ]
     }
   ]

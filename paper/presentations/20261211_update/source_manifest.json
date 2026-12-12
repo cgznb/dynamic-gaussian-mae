@@ -1,0 +1,46 @@
+{
+  "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_ep100_decision_20261210/comparison.json": {
+    "sha256": "b0a943523c02c7eb434a69284e1f3c137e84af6cc76dbb207cf4ec6efafdb46d",
+    "bytes": 9642
+  },
+  "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_p0_lewm3d_s3hard_and_s1fix_fixed_20261211/summary_comparison.json": {
+    "sha256": "33ebe61bf988879203992bf1eab44c32f0769d5082974dca3021ff4f79bc97b4",
+    "bytes": 9162
+  },
+  "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/pe2_fixed_400ep/online_linear_probe_90ep/completion.json": {
+    "sha256": "56383a9306ff55dcfcc4871959e6dcff6236c9f1dbce6fb803c1d4c39366d511",
+    "bytes": 6999
+  },
+  "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_pe2_s13_400ep_downstream_20261207/results/pe2_head_400ep/online_linear_probe_90ep/completion.json": {
+    "sha256": "4f13d31ecba7a31da378f3e6f6a1fa3deaf72b8e5bc7a5e495805d208ecb5f94",
+    "bytes": 7005
+  },
+  "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_fixed1024/online_linear_probe_90ep/completion.json": {
+    "sha256": "9dff69a2802682b1033a7e63b153667e332d485c06277fd138669db54454c7db",
+    "bytes": 7936
+  },
+  "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_head1024/online_linear_probe_90ep/completion.json": {
+    "sha256": "e18b3ce7cd1e3dc17a335819afbc48af07a7f0ab3d05ad813b28f00ae50cd827",
+    "bytes": 7255
+  },
+  "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_token1024/online_linear_probe_90ep/completion.json": {
+    "sha256": "fa9d67012b33e82f864761270349fa75c7e55a905558b2b67728acc230ee973d",
+    "bytes": 7264
+  },
+  "/projects/xts0030/public/cxx/gaussian_mae/evals/imagenet_stopped7_downstream_20261205/results/count_head512/online_linear_probe_90ep/completion.json": {
+    "sha256": "8ca75d0f3fccd0a9947c95934005a734013b192be28efdbab5b7fa1bbb484b76",
+    "bytes": 7254
+  },
+  "/personal_fast_storage/GMAE/paper/presentations/20261211_update/source_status.json": {
+    "sha256": "9f916355d4491fb68c0250c25c26c84630de2cb135833466ab2c30095d39e419",
+    "bytes": 13517
+  },
+  "/personal_fast_storage/GMAE/paper/presentations/20261211_update/status_rows.json": {
+    "sha256": "aedffc73ae5d05cf7ae1b7b69b73308fb0f8833811ec173b4df096cf7fc9a326",
+    "bytes": 1369
+  },
+  "/personal_fast_storage/GMAE/paper/presentations/20261211_update/latest_evidence.json": {
+    "sha256": "3f9f76860e223381bb6c5c5bea3819b7a187dcdd82852ee6d55286d9d9249c9b",
+    "bytes": 335020
+  }
+}
