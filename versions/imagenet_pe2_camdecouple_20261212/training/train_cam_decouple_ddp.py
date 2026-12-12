@@ -1,0 +1,1707 @@
+#!/usr/bin/env python3
+"""CamDecouple-GMAE B1/B2 ImageNet-1K pretraining on paired crops.
+
+Both presets retain PE2 ViT-B, 512 Gaussians and shared photometric augmentation.
+Use --preset B1 for the semantic firewall or --preset B2 for camera conditioning,
+20 epochs of scheduled sampling and SoftCanon. Explicit options override defaults.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import csv
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import math
+import multiprocessing
+import os
+from pathlib import Path
+import random
+import shutil
+import socket
+import sys
+import time
+import traceback
+
+import numpy as np
+from PIL import Image
+import torch
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel as DDP
+from torch.utils.data import DataLoader, Subset, Dataset
+
+PKG_ROOT = Path(__file__).resolve().parents[1]
+if str(PKG_ROOT) not in sys.path:
+    sys.path.insert(0, str(PKG_ROOT))
+
+from src.cam_decouple_gmae import (
+    CAMERA_VARIANTS, DEFAULT_CAMERA_MAX_SHIFT, DEFAULT_XVIEW_LOSS_WEIGHT,
+    DEFAULT_XVIEW_WARMUP_EPOCHS, PRESETS, build_paper_exact_gmae_model, xview_weight_at_epoch,
+)
+from src.paper_exact_gmae import LOSS_TARGETS, QUAT_ACTIVATIONS
+from src.sigreg import sigreg_loss
+from training.imagenet_data import (
+    IMAGENET1K_EXPECTED,
+    DualCropImageNetDataset,
+    PairedDualCropTransform,
+    ExactStepDistributedSampler,
+    ImageNetPretrainDataset,
+    build_eval_transform,
+    build_or_load_imagenet_index,
+    deterministic_patch_perm,
+    select_stratified_subset,
+    shard_validation_indices,
+)
+from training.schedule import WarmupCosineSchedule
+
+SOURCE_FILES = (
+    "src/__init__.py",
+    "src/paper_exact_gmae.py",
+    "src/sigreg.py",
+    "src/cam_decouple_gmae.py",
+    "training/__init__.py",
+    "training/imagenet_data.py",
+    "training/schedule.py",
+    "training/train_cam_decouple_ddp.py",
+    "launch_1x8.sh",
+)
+
+RESUME_INVARIANT_KEYS = (
+    "variant",
+    "image_size",
+    "patch_size",
+    "masking_ratio",
+    "encoder_dim",
+    "encoder_depth",
+    "encoder_heads",
+    "encoder_dim_head",
+    "decoder_dim",
+    "decoder_depth",
+    "decoder_heads",
+    "decoder_dim_head",
+    "num_gaussians",
+    "scale_factor",
+    "camera_model",
+    "camera_z",
+    "focal_length",
+    "quat_activation",
+    "normalize_encoder_input",
+    "loss_target",
+    "camera_dim",
+    "camera_heads",
+    "camera_iterations",
+    "effective_batch_size",
+    "epochs",
+    "warmup_epochs",
+    "lr_scaling",
+    "camera_lr_scale",
+    "peak_lr",
+    "min_lr",
+    "weight_decay",
+    "optimizer_betas",
+    "steps_per_epoch",
+)
+
+
+# Every new experiment setting is serialized via vars(args) and resume protected.
+CAM_DECOUPLE_OPTIONS = {
+    "geo_to_sem_grad_scale": (float, None, None),
+    "decoder_cam_modulation": (bool, None, None),
+    "ray_embed_enabled": (bool, None, None),
+    "cam_sched_sample_epochs": (float, None, None),
+    "camera_dof_mode": (str, "fov_pp", ("fov_pp", "fov_pp_rot2")),
+    "camera_max_shift": (float, DEFAULT_CAMERA_MAX_SHIFT, None), "xy_bound": (float, 2.5, None),
+    "batched_rasterize": (bool, True, None),
+    "dual_crop_sampling": (str, "nested", ("nested", "overlap")),
+    "dual_crop_symmetric": (bool, True, None),
+    "dual_crop_randaug": (str, "photometric_shared", ("photometric_shared", "none")),
+    "dual_crop_min_overlap": (float, 0.30, None),
+    "xview_loss_weight": (float, DEFAULT_XVIEW_LOSS_WEIGHT, None),
+    "xview_warmup_epochs": (float, DEFAULT_XVIEW_WARMUP_EPOCHS, None),
+    "xview_detach_gaussians": (bool, True, None), "equiv_loss_weight": (float, 0.05, None),
+    "canonical_mode": (str, None, ("none", "soft")),
+    "canonical_weight_mode": (str, "opacity", ("opacity", "uniform")),
+    "canonical_r0": (float, 0.70, None), "canonical_s0": (float, 0.08, None),
+    "canon_center_weight": (float, 0.02, None), "canon_spread_weight": (float, 0.02, None),
+    "canon_scale_weight": (float, 0.01, None), "canon_svar_weight": (float, 0.002, None),
+    "cf_eval_samples": (int, 512, None), "cf_eval_every_epochs": (int, 1, None),
+    "cam_sigreg_weight": (float, 0.02, None),
+    "cam_sigreg_focal_std": (float, 0.20, None),
+    "cam_sigreg_shift_std": (float, 0.15, None),
+    "cam_sigreg_slices": (int, 64, None),
+    "sigreg_knots": (int, 17, None),
+    "sigreg_tmax": (float, 3.0, None),
+}
+MODEL_OPTIONS = (
+    "camera_max_shift", "xy_bound", "canonical_mode", "canonical_weight_mode",
+    "canonical_r0", "canonical_s0", "batched_rasterize", "geo_to_sem_grad_scale",
+    "decoder_cam_modulation", "ray_embed_enabled", "cam_sched_sample_epochs", "camera_dof_mode",
+    "xview_loss_weight", "xview_warmup_epochs",
+)
+TRAIN_EXTRA_KEYS = ("xview_mse", "xview_loss_weight", "equiv_loss", "canonical_loss", "cam_sigreg_loss",
+                    "cam_sched_prob", "cam_oracle_fraction", "equiv_1", "equiv_2", "equiv_3")
+VAL_EXTRA_KEYS = (
+    "focal_cv", "shift_rms", "cf_pred_cam_mse", "cf_mean_cam_mse", "cf_delta_mse",
+    "cf_shuffle_delta_mse", "gauss_centroid_xy_rms", "gauss_centroid_z_abs",
+    "gauss_rxy_mean", "gauss_rxy_std", "gauss_gscale_mean", "gauss_gscale_std",
+    "dual_xview_mse", "dual_logf_mae", "dual_shift_mae", "dual_focal_corr",
+    "dual_shift_mae_px", "cam_sigreg",
+)
+RESUME_INVARIANT_KEYS += tuple(CAM_DECOUPLE_OPTIONS) + (
+    "recipe", "seed", "val_seed", "randaugment_num_ops",
+    "randaugment_magnitude", "randaugment_mstd", "clip_grad_norm", "precision",
+    "dropout", "emb_dropout", "add_gauss_pos", "wd_exclude_norm_bias",
+    "val_samples", "train_limit", "world_size", "per_gpu_batch_size", "grad_accum_steps",
+)
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def atomic_json(path: Path, payload: dict) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.tmp.{os.getpid()}")
+    with tmp.open("w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2, sort_keys=True, ensure_ascii=False)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(tmp, path)
+
+
+def atomic_torch_save(payload: dict, path: Path) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.tmp.{os.getpid()}")
+    torch.save(payload, tmp)
+    os.replace(tmp, path)
+
+
+def psnr_from_mse(mse: float) -> float:
+    if mse <= 0.0:
+        return 99.0
+    return float(-10.0 * math.log10(max(mse, 1e-12)))
+
+
+def parse_args(argv=None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preset", "--variant", dest="variant", type=str.upper,
+                        choices=CAMERA_VARIANTS, required=True)
+    parser.add_argument(
+        "--data-root",
+        type=Path,
+        default=Path("/projects/xts0030/public/datasets/imagenet"),
+    )
+    parser.add_argument("--outdir", type=Path)
+    parser.add_argument("--index-cache", type=Path, default=None)
+    parser.add_argument(
+        "--strict-imagenet1k",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+    )
+
+    # Paper-Exact v2 architecture & Gaussian / Pinhole configs
+    parser.add_argument("--image-size", type=int, default=224)
+    parser.add_argument("--patch-size", type=int, default=16)
+    parser.add_argument("--masking-ratio", type=float, default=0.75)
+    parser.add_argument("--encoder-dim", type=int, default=768)
+    parser.add_argument("--encoder-depth", type=int, choices=(12,), default=12)
+    parser.add_argument("--encoder-heads", type=int, default=12)
+    parser.add_argument("--encoder-dim-head", type=int, default=64)
+    parser.add_argument("--decoder-dim", type=int, default=512)
+    parser.add_argument("--decoder-depth", type=int, choices=(8,), default=8)
+    parser.add_argument("--decoder-heads", type=int, default=16)
+    parser.add_argument("--decoder-dim-head", type=int, default=32)
+    parser.add_argument("--num-gaussians", type=int, choices=(512,), default=512)
+    parser.add_argument("--dropout", type=float, default=0.0)
+    parser.add_argument("--emb-dropout", type=float, default=0.0)
+    parser.add_argument("--add-gauss-pos", action="store_true", default=False)
+    parser.add_argument("--scale-factor", type=float, default=1.0)
+    parser.add_argument("--camera-model", choices=("pinhole",), default="pinhole")
+    parser.add_argument("--camera-z", type=float, default=5.0)
+    parser.add_argument("--focal-length", type=float, default=560.0)
+    parser.add_argument("--quat-activation", choices=QUAT_ACTIVATIONS, default="sigmoid")
+    parser.add_argument(
+        "--normalize-encoder-input",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+    )
+    parser.add_argument("--loss-target", choices=LOSS_TARGETS, default="masked")
+
+    # Camera branch architecture
+    parser.add_argument("--camera-dim", type=int, default=384)
+    parser.add_argument("--camera-heads", type=int, default=6)
+    parser.add_argument("--camera-iterations", type=int, choices=(3,), default=3)
+
+    # Paper Table 5 optimization & schedule (mae256 linear LR scaling + RandAug(9, 0.5))
+    parser.add_argument("--epochs", type=int, default=100)
+    parser.add_argument("--warmup-epochs", type=float, default=20.0)
+    parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--min-lr", type=float, default=0.0)
+    parser.add_argument(
+        "--lr-scaling",
+        choices=("none", "mae256"),
+        default="mae256",
+        help="'mae256' (Paper Table 5 / MAE default) scales --lr by eff_batch/256 (1e-4 -> 1.6e-3 @ B=4096).",
+    )
+    parser.add_argument(
+        "--camera-lr-scale",
+        type=float,
+        default=0.1,
+        help="LR multiplier for the geometry stream, camera head, rays and decoder conditioning.",
+    )
+    parser.add_argument("--weight-decay", type=float, default=0.05)
+    parser.add_argument(
+        "--optimizer-betas", type=float, nargs=2, default=(0.9, 0.95), metavar=("B1", "B2")
+    )
+    parser.add_argument(
+        "--wd-exclude-norm-bias",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+    )
+    parser.add_argument("--clip-grad-norm", type=float, default=1.0)
+    parser.add_argument("--randaugment-num-ops", type=int, default=2)
+    parser.add_argument("--randaugment-magnitude", type=float, default=9.0)
+    parser.add_argument("--randaugment-mstd", type=float, default=0.5)
+
+    # Distributed & batch configuration
+    parser.add_argument("--per-gpu-batch-size", type=int, default=64)
+    parser.add_argument("--grad-accum-steps", type=int, default=8)
+    parser.add_argument("--expected-world-size", type=int, default=None)
+    parser.add_argument("--expected-effective-batch-size", type=int, default=None)
+    parser.add_argument("--precision", choices=("bf16", "fp16", "fp32"), default="bf16")
+    parser.add_argument("--backend", choices=("auto", "nccl", "gloo"), default="auto")
+    parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
+    parser.add_argument("--memory-fraction", type=float, default=None)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--seed", type=int, default=44)
+    parser.add_argument("--val-seed", type=int, default=1044)
+
+    # Validation, logging, checkpointing & resume
+    parser.add_argument("--val-samples", type=int, default=4096)
+    parser.add_argument("--val-batch-size", type=int, default=None)
+    parser.add_argument("--val-every-epochs", type=int, default=1)
+    parser.add_argument("--vis-samples", type=int, default=8)
+    parser.add_argument("--log-every-steps", type=int, default=20)
+    parser.add_argument("--save-every-epochs", type=int, default=1)
+    parser.add_argument("--milestone-every-epochs", type=int, default=50)
+    parser.add_argument("--save-every-steps", type=int, default=None)
+    parser.add_argument("--early-stopping-patience", type=int, default=0)
+    parser.add_argument("--resume", type=Path, default=None)
+    parser.add_argument("--auto-resume", action="store_true", default=False)
+    parser.add_argument("--train-limit", type=int, default=None)
+    parser.add_argument("--max-steps", type=int, default=None)
+    parser.add_argument("--check-only", action="store_true",
+                        help="Build and validate the model on CPU without starting training or loading images.")
+    parser.add_argument("--check-data", action="store_true",
+                        help="Also inspect the ImageNet index in --check-only mode.")
+
+    for name, (kind, default, choices) in CAM_DECOUPLE_OPTIONS.items():
+        kwargs = dict(default=default)
+        if kind is bool:
+            kwargs["action"] = argparse.BooleanOptionalAction
+        else:
+            kwargs["type"] = kind
+            if choices is not None:
+                kwargs["choices"] = choices
+        parser.add_argument("--" + name.replace("_", "-"), **kwargs)
+
+    args = parser.parse_args(argv)
+    for name, value in PRESETS[args.variant].items():
+        if getattr(args, name) is None:
+            setattr(args, name, value)
+    args.dual_crop = True
+    _validate_args(parser, args)
+    return args
+
+
+def _validate_args(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
+    for name in (
+        "image_size",
+        "patch_size",
+        "encoder_dim",
+        "encoder_depth",
+        "encoder_heads",
+        "encoder_dim_head",
+        "decoder_dim",
+        "decoder_depth",
+        "decoder_heads",
+        "decoder_dim_head",
+        "num_gaussians",
+        "camera_dim",
+        "camera_heads",
+        "camera_iterations",
+        "epochs",
+        "per_gpu_batch_size",
+        "grad_accum_steps",
+        "threads",
+        "val_samples",
+        "val_every_epochs",
+        "log_every_steps",
+        "save_every_epochs",
+    ):
+        if getattr(args, name) <= 0:
+            parser.error(f"--{name.replace('_', '-')} must be positive")
+    if args.image_size % args.patch_size != 0:
+        parser.error("--image-size must be divisible by --patch-size")
+    if not 0.0 < args.masking_ratio < 1.0:
+        parser.error("--masking-ratio must be in (0, 1)")
+    if args.camera_dim % args.camera_heads != 0:
+        parser.error("--camera-dim must be divisible by --camera-heads")
+    if args.encoder_dim != args.encoder_heads * args.encoder_dim_head:
+        parser.error("--encoder-dim must equal --encoder-heads * --encoder-dim-head")
+    if not 0 <= args.geo_to_sem_grad_scale <= 1:
+        parser.error("--geo-to-sem-grad-scale must be in [0, 1]")
+    if not args.check_only and args.outdir is None:
+        parser.error("--outdir is required for training")
+    if args.check_data and not args.check_only:
+        parser.error("--check-data requires --check-only")
+    if args.scale_factor <= 0.0 or args.focal_length <= 0.0:
+        parser.error("--scale-factor and --focal-length must be positive")
+    if args.camera_z <= 1.0:
+        parser.error("--camera-z must be > 1.0")
+    if args.workers < 0 or args.vis_samples < 0:
+        parser.error("--workers and --vis-samples must be nonnegative")
+    for name in ("train_limit", "max_steps", "save_every_steps", "expected_world_size",
+                 "expected_effective_batch_size", "val_batch_size"):
+        value = getattr(args, name)
+        if value is not None and value <= 0:
+            parser.error(f"--{name.replace('_', '-')} must be positive")
+    if not 0.0 <= args.warmup_epochs < args.epochs:
+        parser.error("--warmup-epochs must be in [0, epochs)")
+    if args.lr <= 0.0 or not 0.0 <= args.min_lr <= args.lr:
+        parser.error("Require 0 <= --min-lr <= --lr and --lr > 0")
+    if not 10 < math.degrees(2 * math.atan(0.5 * args.image_size / args.focal_length)) < 110:
+        parser.error("The base FoV must be strictly between 10 and 110 degrees")
+    for name in ("xy_bound", "canonical_r0", "canonical_s0", "cf_eval_every_epochs", "camera_lr_scale",
+                 "cam_sigreg_slices", "sigreg_knots", "cam_sigreg_focal_std", "cam_sigreg_shift_std",
+                 "sigreg_tmax"):
+        if not math.isfinite(getattr(args, name)) or getattr(args, name) <= 0:
+            parser.error(f"--{name.replace('_', '-')} must be positive and finite")
+    for name in CAM_DECOUPLE_OPTIONS:
+        if name.endswith("weight") or name in ("camera_max_shift", "cam_sched_sample_epochs",
+                                                "xview_warmup_epochs", "cf_eval_samples"):
+            if not math.isfinite(getattr(args, name)) or getattr(args, name) < 0:
+                parser.error(f"--{name.replace('_', '-')} must be finite and nonnegative")
+    if not 0 < args.dual_crop_min_overlap <= 1:
+        parser.error("--dual-crop-min-overlap must be in (0, 1]")
+    if args.sigreg_knots < 2:
+        parser.error("--sigreg-knots must be >= 2 for the trapezoidal Epps-Pulley quadrature")
+    if args.resume is not None and args.auto_resume:
+        parser.error("Pass either --resume or --auto-resume, not both")
+
+
+def model_and_camera_configs(args: argparse.Namespace) -> tuple[dict, dict]:
+    model_cfg = dict(
+        image_size=(args.image_size, args.image_size),
+        patch_size=args.patch_size,
+        encoder_dim=args.encoder_dim,
+        encoder_depth=args.encoder_depth,
+        encoder_heads=args.encoder_heads,
+        encoder_dim_head=args.encoder_dim_head,
+        dropout=args.dropout,
+        emb_dropout=args.emb_dropout,
+        decoder_dim=args.decoder_dim,
+        masking_ratio=args.masking_ratio,
+        decoder_depth=args.decoder_depth,
+        decoder_heads=args.decoder_heads,
+        decoder_dim_head=args.decoder_dim_head,
+        channels=3,
+        num_gaussians=args.num_gaussians,
+        add_gauss_pos=args.add_gauss_pos,
+        camera_model=args.camera_model,
+        camera_z=args.camera_z,
+        quat_activation=args.quat_activation,
+        normalize_encoder_input=args.normalize_encoder_input,
+    )
+    model_cfg.update({key: getattr(args, key) for key in MODEL_OPTIONS})
+    camera_cfg = dict(
+        camera_dim=args.camera_dim,
+        camera_heads=args.camera_heads,
+        camera_iterations=args.camera_iterations,
+    )
+    return model_cfg, camera_cfg
+
+
+def build_optimizer(model: torch.nn.Module, peak_lr: float, args: argparse.Namespace):
+    cam_lr_scale = float(getattr(args, "camera_lr_scale", 1.0))
+    no_decay_names = {
+        "cls_token",
+        "gaussian_tokens",
+        "gaussian_pos_emb",
+        "cam_token",
+        "cam_register_tokens",
+    }
+    buckets: dict[tuple[bool, bool], list[torch.nn.Parameter]] = {
+        (False, False): [],  # backbone, decay
+        (False, True): [],   # backbone, no_decay
+        (True, False): [],   # camera, decay
+        (True, True): [],    # camera, no_decay
+    }
+    for name, param in model.named_parameters():
+        if not param.requires_grad:
+            continue
+        is_cam = name.startswith(("cam_", "ray_embed.")) or ".geo_" in name or ".cam_mod." in name
+        leaf = name.rsplit(".", 1)[-1]
+        is_no_decay = bool(
+            args.wd_exclude_norm_bias
+            and (
+                param.ndim <= 1
+                or name in no_decay_names
+                or leaf in {"bias", "gamma", "empty_cam_emb"}
+            )
+        )
+        buckets[(is_cam, is_no_decay)].append(param)
+
+    param_groups = []
+    for (is_cam, is_no_decay), params in buckets.items():
+        if not params:
+            continue
+        scale = cam_lr_scale if is_cam else 1.0
+        wd = 0.0 if (is_no_decay or args.weight_decay == 0.0) else float(args.weight_decay)
+        param_groups.append(
+            {
+                "params": params,
+                "weight_decay": wd,
+                "lr_scale": scale,
+                "lr": peak_lr * scale,
+            }
+        )
+    return torch.optim.AdamW(
+        param_groups,
+        lr=peak_lr,
+        betas=tuple(args.optimizer_betas),
+    )
+
+
+def init_distributed(args: argparse.Namespace):
+    env_world = int(os.environ.get("WORLD_SIZE", "1"))
+    env_rank = int(os.environ.get("RANK", "0"))
+    env_local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+    use_ddp = env_world > 1 or "RANK" in os.environ
+
+    if args.device == "cpu":
+        use_cuda = False
+    elif args.device == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA requested via --device cuda, but CUDA is unavailable")
+        use_cuda = True
+    else:
+        use_cuda = torch.cuda.is_available()
+
+    if not use_cuda and args.precision != "fp32":
+        raise ValueError("CPU execution requires --precision fp32")
+
+    if use_cuda:
+        device = torch.device(f"cuda:{env_local_rank}" if use_ddp else "cuda:0")
+        torch.cuda.set_device(device)
+        if args.memory_fraction is not None:
+            torch.cuda.set_per_process_memory_fraction(args.memory_fraction, device)
+    else:
+        device = torch.device("cpu")
+
+    if use_ddp:
+        backend = args.backend
+        if backend == "auto":
+            backend = "nccl" if use_cuda else "gloo"
+        dist.init_process_group(backend=backend, timeout=timedelta(minutes=30))
+    return use_ddp, env_rank, env_local_rank, env_world, device
+
+
+def barrier_if_ddp(use_ddp: bool, device: torch.device) -> None:
+    if not use_ddp:
+        return
+    if device.type == "cuda" and dist.get_backend() == "nccl":
+        dist.barrier(device_ids=[device.index])
+    else:
+        dist.barrier()
+
+
+def all_reduce_sum(tensor: torch.Tensor, use_ddp: bool) -> torch.Tensor:
+    if use_ddp:
+        dist.all_reduce(tensor, op=dist.ReduceOp.SUM)
+    return tensor
+
+
+def set_deterministic_stream_seed(
+    base_seed: int, rank: int, epoch: int, micro_step: int = 0
+) -> None:
+    derived = (
+        int(base_seed)
+        + int(rank) * 10_007
+        + int(epoch) * 1_000_003
+        + int(micro_step) * 97
+    ) % (2**31 - 1)
+    random.seed(derived)
+    np.random.seed(derived)
+    torch.manual_seed(derived)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(derived)
+
+
+def seed_worker(worker_id: int) -> None:
+    worker_seed = torch.initial_seed() % (2**32)
+    random.seed(worker_seed + worker_id)
+    np.random.seed(worker_seed + worker_id)
+
+
+def autocast_context(device: torch.device, precision: str):
+    if device.type != "cuda" or precision == "fp32":
+        return contextlib.nullcontext()
+    dtype = torch.bfloat16 if precision == "bf16" else torch.float16
+    return torch.autocast(device_type="cuda", dtype=dtype)
+
+
+def save_visualization_grid(
+    path: Path,
+    images: torch.Tensor,
+    masks: torch.Tensor,
+    predictions: torch.Tensor,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    gt = images.detach().float().clamp(0.0, 1.0).cpu()
+    pred = predictions.detach().float().clamp(0.0, 1.0).cpu()
+    mask_f = masks.detach().float().cpu()
+    masked_input = gt * (1.0 - mask_f) + 0.5 * mask_f
+    composite = gt * (1.0 - mask_f) + pred * mask_f
+    panels = [torch.cat([gt[i], masked_input[i], composite[i], pred[i]], dim=2) for i in range(gt.shape[0])]
+    grid = torch.cat(panels, dim=1)
+    arr = (grid.permute(1, 2, 0).numpy() * 255.0).round().astype(np.uint8)
+    Image.fromarray(arr).save(path)
+
+
+class EpochSeededDataset(Dataset):
+    """Stateless sample augmentation, independent of worker prefetch and resume skips."""
+    def __init__(self, dataset, seed):
+        self.dataset, self.seed = dataset, int(seed)
+        self.epoch = multiprocessing.Value('q', 0)
+
+    def __len__(self):
+        return len(self.dataset)
+
+    def set_epoch(self, epoch):
+        self.epoch.value = int(epoch)
+
+    def __getitem__(self, index):
+        seed = (self.seed + self.epoch.value * 1000003 + int(index) * 97531) % (2**32)
+        py_state, np_state, cpu_state = random.getstate(), np.random.get_state(), torch.get_rng_state()
+        try:
+            random.seed(seed)
+            np.random.seed(seed)
+            # Do not seed CUDA from loader workers or disturb the model RNG.
+            torch.random.default_generator.manual_seed(seed)
+            return self.dataset[index]
+        finally:
+            random.setstate(py_state)
+            np.random.set_state(np_state)
+            torch.set_rng_state(cpu_state)
+
+
+def make_datasets(args, index_payload):
+    train_rows = index_payload["train"][:args.train_limit] if args.train_limit else index_payload["train"]
+    val_rows = select_stratified_subset(index_payload["val"], args.val_samples)
+    paired = PairedDualCropTransform(
+        args.image_size, sampling=args.dual_crop_sampling, min_overlap=args.dual_crop_min_overlap,
+        randaug_mode=args.dual_crop_randaug, randaugment_num_ops=args.randaugment_num_ops,
+        randaugment_magnitude=args.randaugment_magnitude, randaugment_mstd=args.randaugment_mstd,
+    )
+    train_dataset = DualCropImageNetDataset(args.data_root, train_rows, paired)
+    # PE2 center-crop selection and deterministic paired-view diagnostics.
+    val_dataset = ImageNetPretrainDataset(args.data_root, val_rows, build_eval_transform(args.image_size))
+    dual_val = DualCropImageNetDataset(args.data_root, val_rows,
+        PairedDualCropTransform(args.image_size, sampling=args.dual_crop_sampling,
+            min_overlap=args.dual_crop_min_overlap, randaug_mode="none"))
+    val_dataset.dual_dataset = EpochSeededDataset(dual_val, args.val_seed)
+    val_dataset.rows_for_diagnostics = val_rows
+    return EpochSeededDataset(train_dataset, args.seed), val_dataset
+
+
+def loss_configs(args, epoch_fraction):
+    dual = {k: getattr(args, k) for k in (
+        "equiv_loss_weight", "dual_crop_symmetric", "xview_detach_gaussians",
+        "cam_sigreg_weight", "cam_sigreg_focal_std", "cam_sigreg_shift_std", "cam_sigreg_slices",
+        "sigreg_knots", "sigreg_tmax",
+    )}
+    dual["xview_loss_weight"] = xview_weight_at_epoch(
+        epoch_fraction, args.xview_loss_weight, args.xview_warmup_epochs)
+    dual.update(epoch=float(epoch_fraction), sync_ddp=True)
+    canonical = dict(center_w=args.canon_center_weight, spread_w=args.canon_spread_weight,
+                     scale_w=args.canon_scale_weight, svar_w=args.canon_svar_weight)
+    return dual, canonical
+
+
+def to_device(value, device):
+    if isinstance(value, torch.Tensor):
+        return value.to(device, non_blocking=True)
+    if isinstance(value, dict):
+        return {k: to_device(v, device) for k, v in value.items()}
+    if isinstance(value, (tuple, list)):
+        return tuple(to_device(v, device) for v in value)
+    return value
+
+
+def pearson_from_sums(s):
+    n, x, y, xx, yy, xy = [float(v) for v in s]
+    a, b = n * xx - x * x, n * yy - y * y
+    return (n * xy - x * y) / math.sqrt(a * b) if a > 1e-15 and b > 1e-15 else None
+
+
+def correlation_sums(x, y):
+    x, y = x.double().flatten(), y.double().flatten()
+    return torch.stack((x.new_tensor(x.numel()), x.sum(), y.sum(), x.square().sum(), y.square().sum(), (x*y).sum()))
+
+
+@torch.no_grad()
+def evaluate_validation(raw_model, val_dataset, args, *, use_ddp, rank, world_size,
+                        device, outdir, epoch, step):
+    raw_model.eval()
+    val_bs = args.val_batch_size or args.per_gpu_batch_size
+    loader = DataLoader(Subset(val_dataset, shard_validation_indices(len(val_dataset), world_size, rank)),
+                        batch_size=val_bs, shuffle=False, num_workers=min(args.workers, 4),
+                        pin_memory=device.type == "cuda")
+    # Stratify the counterfactual subset with rotated intra-stratum offsets so
+    # 1x8 / 2x8 DDP ranks receive balanced shards while keeping the exact same
+    # deterministic subset across any world_size.
+    cf_ids: set[int] = set()
+    if args.cf_eval_samples:
+        total_val = len(val_dataset.rows_for_diagnostics)
+        limit = min(int(args.cf_eval_samples), total_val)
+        if limit >= total_val:
+            cf_ids = set(range(total_val))
+        else:
+            for k in range(limit):
+                base_idx = int(k * total_val // limit)
+                next_idx = int((k + 1) * total_val // limit)
+                span = max(1, next_idx - base_idx)
+                offset = (k + (k // span)) % span
+                cf_ids.add(base_idx + offset)
+    do_cf = bool(cf_ids) and epoch % args.cf_eval_every_epochs == 0
+    stats = torch.zeros(17, device=device, dtype=torch.float64)
+    stored = []
+    cam_sum = torch.zeros(4, device=device, dtype=torch.float64)
+    render_keys = ("means", "quats", "scales", "opacities", "colors")
+    for batch_idx, batch in enumerate(loader):
+        images, _, sample_indices = batch
+        images = images.to(device, non_blocking=True)
+        perms = deterministic_patch_perm(args.val_seed, sample_indices.cpu(), raw_model.num_patches).to(device)
+        with autocast_context(device, args.precision):
+            state = raw_model.predict_view_state(images, focal_length=args.focal_length,
+                                                  scale_factor=args.scale_factor, rand_perm=perms)
+            pred = raw_model._render_state(state, args.focal_length)
+            metrics = raw_model.compute_patch_mse_metrics(pred, state["gt_patches"].float(),
+                            state["masked_indices"], state["unmasked_indices"], args.loss_target, "mean")
+        if not torch.isfinite(metrics["loss"]):
+            raise FloatingPointError(f"Non-finite validation loss on rank {rank}")
+        if rank == 0 and batch_idx == 0 and args.vis_samples:
+            mask = torch.zeros(images.shape[0], raw_model.num_patches, device=device)
+            mask.scatter_(1, state["masked_indices"], 1)
+            side = args.image_size // args.patch_size
+            mask = mask.reshape(-1, 1, side, side).repeat_interleave(args.patch_size, -2).repeat_interleave(args.patch_size, -1)
+            n = min(args.vis_samples, images.shape[0])
+            save_visualization_grid(outdir / "visualizations" / f"epoch_{epoch:04d}_step_{step:08d}.png",
+                                    images[:n], mask[:n], pred[:n])
+        cam = state["cameras"].double()
+        stats[0] += len(images)
+        for j, key in enumerate(("masked_mse_per_img", "full_mse_per_img", "visible_mse_per_img"), 1):
+            stats[j] += metrics[key].double().sum()
+        stats[4] += state["camera_parameters"].float().square().mean(-1).double().sum()
+        for j in range(3):
+            stats[5+2*j] += cam[:,j].sum()
+            stats[6+2*j] += cam[:,j].square().sum()
+        gs = state["gaussian_stats"]
+        stats[11] += gs["centroid_xy_norm"].double().square().sum()
+        stats[12] += gs["centroid_z_abs"].double().sum()
+        stats[13] += gs["r_xy"].double().sum()
+        stats[14] += gs["r_xy"].double().square().sum()
+        stats[15] += gs["gscale"].double().sum()
+        stats[16] += gs["gscale"].double().square().sum()
+        selected = [i for i, idx in enumerate(sample_indices.tolist()) if idx in cf_ids] if do_cf else []
+        if selected:
+            saved = {k: state[k][selected].detach().float().cpu() for k in render_keys}
+            # The counterfactual changes intrinsics only. Keep the same per-image
+            # extrinsics for all renders, including the five-DoF extension.
+            if state["rotmat"] is not None:
+                saved["rotmat"] = state["rotmat"][selected].float().cpu()
+            saved.update(camera=cam[selected].float().cpu(), images=images[selected].float().cpu(),
+                         ids=sample_indices[selected].cpu(),
+                         pred_mse=(pred[selected].float()-images[selected].float()).square().mean((1,2,3)).double().cpu())
+            stored.append(saved)
+            cam_sum[0] += len(selected)
+            cam_sum[1:] += cam[selected].sum(0)
+    all_reduce_sum(stats, use_ddp)
+    n = max(1., float(stats[0]))
+    result = {k: None for k in VAL_EXTRA_KEYS}
+    masked, full, visible = (float(stats[j]/n) for j in (1,2,3))
+    result.update(epoch=int(epoch), step=int(step), samples=int(n), selection_metric="masked_mse",
+                  selection_mse=masked, masked_mse=masked, full_image_mse=full,
+                  visible_mse=visible, masked_psnr=psnr_from_mse(masked), full_psnr=psnr_from_mse(full),
+                  camera_output_energy=float(stats[4]/n))
+    for j, key in enumerate(("focal", "tx", "ty")):
+        mean = float(stats[5+2*j]/n)
+        result[key+"_mean"] = mean
+        result[key+"_std"] = math.sqrt(max(0., float(stats[6+2*j]/n)-mean*mean))
+    result.update(focal_cv=result["focal_std"]/max(result["focal_mean"],1e-6),
+                  shift_rms=math.hypot(result["tx_std"], result["ty_std"]),
+                  gauss_centroid_xy_rms=math.sqrt(float(stats[11]/n)), gauss_centroid_z_abs=float(stats[12]/n),
+                  gauss_rxy_mean=float(stats[13]/n), gauss_gscale_mean=float(stats[15]/n))
+    result["gauss_rxy_std"] = math.sqrt(max(0., float(stats[14]/n)-result["gauss_rxy_mean"]**2))
+    result["gauss_gscale_std"] = math.sqrt(max(0., float(stats[16]/n)-result["gauss_gscale_mean"]**2))
+    if do_cf:
+        all_reduce_sum(cam_sum, use_ddp)
+        mean_cam = (cam_sum[1:]/cam_sum[0].clamp_min(1)).float()
+        cf = torch.zeros(4, device=device, dtype=torch.float64)
+        # Use a deterministic cycle across the whole subset, including rank/batch boundaries.
+        local_cams = [(int(idx), camera.tolist()) for saved in stored for idx, camera in zip(saved["ids"], saved["camera"])]
+        gathered = [None] * world_size if use_ddp else [local_cams]
+        if use_ddp:
+            dist.all_gather_object(gathered, local_cams)
+        ordered = sorted(row for rows in gathered for row in rows)
+        shuffled = {ordered[i][0]: ordered[(i+1)%len(ordered)][1] for i in range(len(ordered))}
+        for saved in stored:
+            gaussians = [saved[k].to(device) for k in render_keys]
+            rotmat = saved["rotmat"].to(device) if "rotmat" in saved else None
+            cams = torch.tensor([shuffled[int(idx)] for idx in saved["ids"]], device=device)
+            gt = saved["images"].to(device)
+            cf[0] += len(gt)
+            cf[1] += saved["pred_mse"].sum().to(device)
+            for j, cameras in ((2, mean_cam.expand(len(gt),-1)), (3, cams)):
+                pred = raw_model.render_view_batch(*gaussians, focal_length=args.focal_length,
+                                                   cameras=cameras, rotmat=rotmat)
+                cf[j] += (pred-gt).float().square().mean((1,2,3)).double().sum()
+        all_reduce_sum(cf, use_ddp)
+        result.update(cf_samples=int(cf[0]), cf_scope="intrinsics", cf_pred_cam_mse=float(cf[1]/cf[0]),
+                      cf_mean_cam_mse=float(cf[2]/cf[0]), cf_delta_mse=float((cf[2]-cf[1])/cf[0]),
+                      cf_shuffle_delta_mse=float((cf[3]-cf[1])/cf[0]))
+        dloader = DataLoader(Subset(val_dataset.dual_dataset, [i for pos, i in enumerate(sorted(cf_ids)) if pos % world_size == rank]),
+                             batch_size=val_bs, num_workers=min(args.workers,4), shuffle=False)
+        ds = torch.zeros(4, device=device, dtype=torch.float64)
+        dcorr = torch.zeros(6, device=device, dtype=torch.float64)
+        camera_rows = []
+        for ia, ib, meta, _, indices in dloader:
+            ia, ib, meta = to_device((ia,ib,meta), device)
+            pa = deterministic_patch_perm(args.val_seed, indices, raw_model.num_patches).to(device)
+            pb = deterministic_patch_perm(args.val_seed+1, indices, raw_model.num_patches).to(device)
+            with autocast_context(device, args.precision):
+                a = raw_model.predict_view_state(ia, focal_length=args.focal_length, scale_factor=args.scale_factor, rand_perm=pa)
+                b = raw_model.predict_view_state(ib, focal_length=args.focal_length, scale_factor=args.scale_factor, rand_perm=pb)
+                xloss = 0.
+                directions = [(a, b, ib, "box_in_b")]
+                if args.dual_crop_symmetric:
+                    directions.append((b, a, ia, "box_in_a"))
+                for source, target, gt, box_key in directions:
+                    pred = raw_model.render_view_batch(
+                        *(source[k] for k in render_keys), focal_length=args.focal_length,
+                        cameras=target["cameras"], rotmat=target["rotmat"],
+                    )
+                    xloss = xloss + raw_model._overlap_mse(pred, gt, meta[box_key])
+            ca, cb = a["effective_camera_parameters"].float(), b["effective_camera_parameters"].float()
+            alpha = meta["alpha_a2b"].float()
+            beta = torch.stack((meta["beta_x_a2b"],meta["beta_y_a2b"]),-1)
+            delta = cb[:,0]-ca[:,0]
+            ds[0] += len(ia)
+            ds[1] += xloss.double() * len(ia) / len(directions)
+            ds[2] += (delta-alpha.log()).abs().double().sum()
+            ds[3] += (cb[:,1:]-alpha[:,None]*ca[:,1:]-beta).abs().mean(-1).double().sum()
+            dcorr += correlation_sums(delta,alpha.log())
+            camera_rows.extend(zip(indices.tolist(), ca.cpu().tolist(), cb.cpu().tolist()))
+        all_reduce_sum(ds,use_ddp)
+        all_reduce_sum(dcorr,use_ddp)
+        result.update(dual_xview_mse=float(ds[1]/ds[0]), dual_logf_mae=float(ds[2]/ds[0]),
+                      dual_shift_mae=float(ds[3]/ds[0]), dual_focal_corr=pearson_from_sums(dcorr))
+        result["dual_shift_mae_px"] = result["dual_shift_mae"] * (args.image_size / 2.0)
+        result["cam_sigreg"] = validation_camera_sigreg(camera_rows, args, use_ddp=use_ddp,
+                                                       world_size=world_size, device=device)
+    return result
+
+
+@torch.no_grad()
+def validation_camera_sigreg(local_rows, args, *, use_ddp, world_size, device):
+    """Gather once after uneven validation shards, then project the same ordered batch locally."""
+    gathered = [None] * world_size if use_ddp else [local_rows]
+    if use_ddp:
+        dist.all_gather_object(gathered, local_rows)
+    rows = sorted((row for part in gathered for row in part), key=lambda r: r[0])
+    cams = torch.tensor([row[i] for i in (1, 2) for row in rows], device=device, dtype=torch.float32)
+    sigma = cams.new_tensor([args.cam_sigreg_focal_std, args.cam_sigreg_shift_std, args.cam_sigreg_shift_std])
+    gen = torch.Generator(device=device).manual_seed(args.val_seed + 1)
+    return float(sigreg_loss(cams / sigma, num_slices=args.cam_sigreg_slices, num_knots=args.sigreg_knots,
+                             t_max=args.sigreg_tmax, sync_ddp=False, generator=gen))
+
+
+def run_check_only(args: argparse.Namespace) -> int:
+    world_size = args.expected_world_size or int(os.environ.get("WORLD_SIZE", "8"))
+    effective_batch = world_size * args.per_gpu_batch_size * args.grad_accum_steps
+    if (
+        args.expected_effective_batch_size is not None
+        and effective_batch != args.expected_effective_batch_size
+    ):
+        raise ValueError(
+            f"Effective batch mismatch: {effective_batch} != {args.expected_effective_batch_size}"
+        )
+    peak_lr = (
+        args.lr * effective_batch / 256.0 if args.lr_scaling == "mae256" else args.lr
+    )
+    # Offline model checks must not create a shared cache or require a mounted dataset.
+    dataset_summary = None
+    train_count = IMAGENET1K_EXPECTED["train_images"]
+    if args.check_data:
+        payload = build_or_load_imagenet_index(
+            args.data_root,
+            cache_path=args.index_cache if args.index_cache and args.index_cache.is_file() else None,
+            strict_imagenet1k=args.strict_imagenet1k,
+        )
+        dataset_summary = payload["summary"]
+        train_count = len(payload["train"])
+    if args.train_limit:
+        train_count = min(train_count, args.train_limit)
+    steps_per_epoch = train_count // effective_batch
+    schedule = WarmupCosineSchedule(
+        peak_lr=peak_lr,
+        min_lr=args.min_lr,
+        warmup_epochs=args.warmup_epochs,
+        total_epochs=args.epochs,
+        steps_per_epoch=steps_per_epoch,
+    )
+    model_cfg, camera_cfg = model_and_camera_configs(args)
+    model = build_paper_exact_gmae_model(
+        args.variant, model_cfg, camera_cfg, init_seed=args.seed
+    )
+    param_count = sum(p.numel() for p in model.parameters())
+    trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    optimizer = build_optimizer(model, peak_lr, args)
+    groups = [dict(lr_scale=group["lr_scale"], weight_decay=group["weight_decay"],
+                   parameters=sum(p.numel() for p in group["params"]))
+              for group in optimizer.param_groups]
+    if sum(group["parameters"] for group in groups) != trainable_params:
+        raise RuntimeError("Optimizer groups do not cover all trainable parameters")
+    report = {
+        "status": "preflight_ok",
+        "recipe": "imagenet_pe2_camdecouple_20261212",
+        "cam_decouple_config": {k: getattr(args, k) for k in CAM_DECOUPLE_OPTIONS},
+        "model_config": model_cfg,
+        "camera_config": camera_cfg,
+        "optimizer_groups": groups,
+        "epochs": args.epochs,
+        "precision": args.precision,
+        "batched_rasterize": bool(args.batched_rasterize),
+        "dual_crop": bool(args.dual_crop),
+        "dual_crop_randaug": args.dual_crop_randaug,
+        "max_steps": args.max_steps,
+        "checked_at": utc_now(),
+        "variant": args.variant,
+        "seed": args.seed,
+        "outdir": str(args.outdir) if args.outdir else None,
+        "index_cache": str(args.index_cache) if args.index_cache else None,
+        "tmpdir": os.environ.get("TMPDIR"),
+        "parameters": param_count,
+        "trainable_parameters": trainable_params,
+        "world_size_assumed": world_size,
+        "per_gpu_batch_size": args.per_gpu_batch_size,
+        "grad_accum_steps": args.grad_accum_steps,
+        "effective_batch_size": effective_batch,
+        "steps_per_epoch": steps_per_epoch,
+        "total_steps": schedule.total_steps,
+        "warmup_steps": schedule.warmup_steps,
+        "lr_scaling": args.lr_scaling,
+        "peak_lr": peak_lr,
+        "camera_model": args.camera_model,
+        "camera_z": args.camera_z,
+        "focal_length": args.focal_length,
+        "quat_activation": args.quat_activation,
+        "normalize_encoder_input": args.normalize_encoder_input,
+        "loss_target": args.loss_target,
+        "scale_factor": args.scale_factor,
+        "dataset_index_checked": args.check_data,
+        "dataset_summary": dataset_summary,
+        "schedule_train_count": train_count,
+        "source_sha256": {rel: sha256_file(PKG_ROOT / rel) for rel in SOURCE_FILES},
+    }
+    print(json.dumps(report, indent=2, sort_keys=True))
+    return 0
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    torch.set_num_threads(args.threads)
+    if args.check_only:
+        return run_check_only(args)
+
+    torch.set_float32_matmul_precision("high")
+    if torch.cuda.is_available():
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+
+    use_ddp, rank, local_rank, world_size, device = init_distributed(args)
+    is_rank0 = rank == 0
+    outdir = args.outdir.resolve()
+
+    try:
+        if args.expected_world_size is not None and world_size != args.expected_world_size:
+            raise RuntimeError(
+                f"Expected world_size={args.expected_world_size}, got world_size={world_size}"
+            )
+        effective_batch_size = (
+            world_size * args.per_gpu_batch_size * args.grad_accum_steps
+        )
+        if (
+            args.expected_effective_batch_size is not None
+            and effective_batch_size != args.expected_effective_batch_size
+        ):
+            raise RuntimeError(
+                f"Expected effective_batch_size={args.expected_effective_batch_size}, "
+                f"got {effective_batch_size}"
+            )
+
+        peak_lr = (
+            args.lr * effective_batch_size / 256.0
+            if args.lr_scaling == "mae256"
+            else args.lr
+        )
+
+        if is_rank0:
+            outdir.mkdir(parents=True, exist_ok=True)
+            (outdir / "checkpoints").mkdir(exist_ok=True)
+            (outdir / "source").mkdir(exist_ok=True)
+        barrier_if_ddp(use_ddp, device)
+
+        cache_path = args.index_cache or outdir / "dataset_index_cache.json.gz"
+
+        index_payload = build_or_load_imagenet_index(
+            args.data_root,
+            cache_path=cache_path,
+            strict_imagenet1k=args.strict_imagenet1k,
+            is_rank0=is_rank0,
+            barrier_fn=lambda: barrier_if_ddp(use_ddp, device),
+        )
+
+        train_dataset, val_dataset = make_datasets(args, index_payload)
+
+        sampler = ExactStepDistributedSampler(
+            len(train_dataset),
+            world_size=world_size,
+            rank=rank,
+            per_gpu_batch_size=args.per_gpu_batch_size,
+            grad_accum_steps=args.grad_accum_steps,
+            seed=args.seed,
+        )
+        steps_per_epoch = sampler.steps_per_epoch
+        schedule = WarmupCosineSchedule(
+            peak_lr=peak_lr,
+            min_lr=args.min_lr,
+            warmup_epochs=args.warmup_epochs,
+            total_epochs=args.epochs,
+            steps_per_epoch=steps_per_epoch,
+        )
+
+        model_cfg, camera_cfg = model_and_camera_configs(args)
+        raw_model = build_paper_exact_gmae_model(
+            args.variant, model_cfg, camera_cfg, init_seed=args.seed
+        ).to(device)
+        param_count = sum(p.numel() for p in raw_model.parameters())
+
+        optimizer = build_optimizer(raw_model, peak_lr, args)
+        schedule.apply(optimizer, 0)
+        scaler = torch.cuda.amp.GradScaler(
+            enabled=(device.type == "cuda" and args.precision == "fp16")
+        )
+
+        source_hashes = {rel: sha256_file(PKG_ROOT / rel) for rel in SOURCE_FILES}
+
+        manifest = {
+            "data_root": str(args.data_root.resolve()),
+            "strict_imagenet1k": bool(args.strict_imagenet1k),
+            "dataset_summary": index_payload["summary"],
+            "train_selected_count": len(train_dataset),
+            "train_used_per_epoch": sampler.total_used_samples,
+            "val_selected_count": len(val_dataset),
+            "val_selection": "stratified_even_stride_over_sorted_label_and_path",
+        }
+        run_config = {
+            k: (str(v) if isinstance(v, Path) else list(v) if isinstance(v, tuple) else v)
+            for k, v in vars(args).items()
+        }
+        run_config.update(
+            {
+                "recipe": "imagenet_pe2_camdecouple_20261212",
+                "world_size": world_size,
+                "effective_batch_size": effective_batch_size,
+                "steps_per_epoch": steps_per_epoch,
+                "total_steps": schedule.total_steps,
+                "warmup_steps": schedule.warmup_steps,
+                "peak_lr": peak_lr,
+                "parameters": param_count,
+                "model_config": model_cfg,
+                "camera_config": camera_cfg,
+                "source_sha256": source_hashes,
+                "torch_version": str(torch.__version__),
+                "cuda_version": torch.version.cuda,
+                "gpu_name": (
+                    torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu"
+                ),
+            }
+        )
+
+        resume_path = args.resume
+        if resume_path is None and args.auto_resume:
+            candidate = outdir / "last.pt"
+            if candidate.is_file():
+                resume_path = candidate
+
+        start_epoch = 0
+        skip_micro_batches = 0
+        completed_steps = 0
+        best_val_mse = math.inf
+        best_epoch = 0
+        patience_counter = 0
+        last_validation = None
+
+        if resume_path is not None:
+            ckpt = torch.load(resume_path, map_location="cpu", weights_only=False)
+            if ckpt["manifest"]["dataset_summary"] != manifest["dataset_summary"]:
+                raise ValueError("Resume dataset manifest mismatch")
+            for key in RESUME_INVARIANT_KEYS:
+                if ckpt["config"].get(key) != run_config.get(key):
+                    raise ValueError(
+                        f"Resume config mismatch on '{key}': "
+                        f"{ckpt['config'].get(key)!r} != {run_config.get(key)!r}"
+                    )
+            raw_model.load_state_dict(ckpt["model"], strict=True)
+            optimizer.load_state_dict(ckpt["optimizer"])
+            scaler.load_state_dict(ckpt["scaler"])
+            start_epoch = int(ckpt["epoch"])
+            skip_micro_batches = int(ckpt.get("next_micro_batch", 0))
+            if skip_micro_batches > 0:
+                if (
+                    ckpt["config"].get("world_size") != world_size
+                    or ckpt["config"].get("per_gpu_batch_size") != args.per_gpu_batch_size
+                    or ckpt["config"].get("grad_accum_steps") != args.grad_accum_steps
+                ):
+                    raise ValueError(
+                        "Mid-epoch resume requires identical world_size, per_gpu_batch_size, and grad_accum_steps"
+                    )
+            completed_steps = int(ckpt["step"])
+            best_val_mse = float(ckpt["best_val_mse"])
+            best_epoch = int(ckpt.get("best_epoch", 0))
+            patience_counter = int(ckpt.get("patience_counter", 0))
+            last_validation = ckpt.get("last_validation")
+            schedule.validate_state(ckpt["lr_schedule"], completed_steps)
+            schedule.apply(optimizer, completed_steps)
+            del ckpt
+            reached_limit = args.max_steps is not None and completed_steps >= args.max_steps
+            if ((start_epoch >= args.epochs or reached_limit) and
+                    resume_path.resolve() == outdir / "last.pt" and (outdir / "completion.json").is_file()):
+                saved = json.loads((outdir / "completion.json").read_text())
+                if saved.get("step") == completed_steps and saved.get("status") == "completed":
+                    if is_rank0:
+                        print(f"Already completed {completed_steps} updates at {outdir}")
+                    return 0
+
+        ddp_model = (
+            DDP(
+                raw_model,
+                device_ids=[device.index] if device.type == "cuda" else None,
+                broadcast_buffers=False,
+                find_unused_parameters=False,
+            )
+            if use_ddp
+            else raw_model
+        )
+
+        events_path = outdir / "events.jsonl"
+        metrics_path = outdir / "metrics.csv"
+        csv_fields = ["train_" + k for k in TRAIN_EXTRA_KEYS] + ["val_" + k for k in VAL_EXTRA_KEYS] + [
+            "time",
+            "kind",
+            "step",
+            "epoch",
+            "lr",
+            "train_loss",
+            "train_masked_mse",
+            "train_full_mse",
+            "train_visible_mse",
+            "train_camera_energy",
+            "val_selection_mse",
+            "val_masked_mse",
+            "val_full_mse",
+            "val_visible_mse",
+            "val_masked_psnr",
+            "val_full_psnr",
+            "val_camera_energy",
+            "val_focal_mean",
+            "val_focal_std",
+            "val_tx_mean",
+            "val_tx_std",
+            "val_ty_mean",
+            "val_ty_std",
+            "patience_counter",
+            "samples_per_sec_global",
+            "cuda_peak_allocated_mib",
+        ]
+
+        def write_event(kind: str, **payload) -> None:
+            if not is_rank0:
+                return
+            record = {"event": kind, "time": utc_now(), **payload}
+            with events_path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n")
+
+        def write_csv_row(row: dict) -> None:
+            if not is_rank0:
+                return
+            exists = metrics_path.is_file() and metrics_path.stat().st_size > 0
+            with metrics_path.open("a", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=csv_fields)
+                if not exists:
+                    writer.writeheader()
+                writer.writerow({k: row.get(k, "") for k in csv_fields})
+
+        def save_state(target: Path, *, epoch_val: int, next_micro: int, step_val: int) -> None:
+            if not is_rank0:
+                return
+            payload = {
+                "format_version": 2,
+                "saved_at": utc_now(),
+                "variant": args.variant,
+                "model": raw_model.state_dict(),
+                "optimizer": optimizer.state_dict(),
+                "scaler": scaler.state_dict(),
+                "lr_schedule": schedule.state_dict(step_val),
+                "epoch": int(epoch_val),
+                "next_micro_batch": int(next_micro),
+                "step": int(step_val),
+                "best_val_mse": float(best_val_mse),
+                "best_epoch": int(best_epoch),
+                "patience_counter": int(patience_counter),
+                "last_validation": last_validation,
+                "config": run_config,
+                "manifest": manifest,
+            }
+            atomic_torch_save(payload, target)
+
+        if is_rank0:
+            atomic_json(outdir / "manifest.json", manifest)
+            atomic_json(
+                outdir / ("resume_config.json" if resume_path else "config.json"),
+                run_config,
+            )
+            for rel in SOURCE_FILES:
+                dst = outdir / "source" / rel
+                if resume_path is not None and dst.exists():
+                    # Preserve the initial snapshot if resuming after a source edit.
+                    if sha256_file(dst) == source_hashes[rel]:
+                        continue
+                    dst = outdir / "resume_source" / source_hashes[rel] / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(PKG_ROOT / rel, dst)
+            if resume_path is not None:
+                write_event(
+                    "resumed",
+                    checkpoint=str(resume_path),
+                    epoch=start_epoch,
+                    next_micro_batch=skip_micro_batches,
+                    step=completed_steps,
+                )
+            else:
+                write_event(
+                    "started",
+                    variant=args.variant,
+                    world_size=world_size,
+                    effective_batch_size=effective_batch_size,
+                    peak_lr=peak_lr,
+                    camera_model=args.camera_model,
+                    focal_length=args.focal_length,
+                    parameters=param_count,
+                    hostname=socket.gethostname(),
+                )
+
+        barrier_if_ddp(use_ddp, device)
+        run_started_mono = time.monotonic()
+        stopped_early = False
+        stop_reason = None
+        full_epochs_completed = start_epoch
+
+        loader_gen = torch.Generator(device="cpu")
+        loader_gen.manual_seed(args.seed + rank * 10_007)
+        train_loader = DataLoader(
+            train_dataset,
+            batch_size=args.per_gpu_batch_size,
+            sampler=sampler,
+            num_workers=args.workers,
+            pin_memory=(device.type == "cuda"),
+            persistent_workers=(args.workers > 0),
+            prefetch_factor=(2 if args.workers > 0 else None),
+            worker_init_fn=seed_worker,
+            generator=loader_gen,
+            drop_last=False,
+        )
+
+        for epoch in range(start_epoch, args.epochs):
+            if args.max_steps is not None and completed_steps >= args.max_steps:
+                stop_reason = "max_steps_reached"
+                break
+            ddp_model.train()
+            initial_skip = skip_micro_batches if epoch == start_epoch else 0
+            sampler.set_epoch(epoch, skip_micro_batches=initial_skip)
+            train_dataset.set_epoch(epoch)
+            set_deterministic_stream_seed(args.seed, rank, epoch, initial_skip)
+
+            optimizer.zero_grad(set_to_none=True)
+            accum_stats = torch.zeros(5 + len(TRAIN_EXTRA_KEYS), device=device, dtype=torch.float64)
+            window_samples = 0
+            window_t0 = time.monotonic()
+
+            for local_idx, batch in enumerate(train_loader):
+                micro_idx = initial_skip + local_idx
+                in_step_offset = micro_idx % args.grad_accum_steps
+                is_sync_step = (in_step_offset == args.grad_accum_steps - 1)
+
+                if in_step_offset == 0:
+                    current_lr = schedule.apply(optimizer, completed_steps)
+                else:
+                    current_lr = optimizer.param_groups[0]["lr"]
+
+                images, images_b, crop_meta = to_device(batch[:3], device)
+                set_deterministic_stream_seed(args.seed, rank, epoch, micro_idx)
+                dual_cfg, canon_cfg = loss_configs(args, epoch + micro_idx / sampler.micro_batches_per_epoch)
+                sync_ctx = (
+                    contextlib.nullcontext()
+                    if (not use_ddp or is_sync_step)
+                    else ddp_model.no_sync()
+                )
+
+                with sync_ctx:
+                    with autocast_context(device, args.precision):
+                        loss, aux = ddp_model(
+                            images,
+                            focal_length=args.focal_length,
+                            scale_factor=args.scale_factor,
+                            loss_target=args.loss_target,
+                            loss_reduction="mean",
+                            return_aux=True,
+                            dual_cfg=dual_cfg, canonical_loss_cfg=canon_cfg,
+                            img_b=images_b, crop_meta=crop_meta,
+                        )
+                        scaled_loss = loss / float(args.grad_accum_steps)
+                    if not torch.isfinite(loss):
+                        raise FloatingPointError(
+                            f"Non-finite training loss on rank {rank} at epoch {epoch + 1}, step {completed_steps + 1}"
+                        )
+                    if scaler.is_enabled():
+                        scaler.scale(scaled_loss).backward()
+                    else:
+                        scaled_loss.backward()
+
+                # Keep all logging reductions on device until the next reporting step.
+                with torch.no_grad():
+                    aux.update({f"equiv_{i}": v for i, v in enumerate(aux["equiv_per_iter"], 1)})
+                    stat_keys = ("masked_mse", "full_image_mse", "visible_mse", "camera_output_energy",
+                                 *TRAIN_EXTRA_KEYS)
+                    accum_stats += torch.stack([loss.detach(), *(
+                        torch.as_tensor(aux[k], device=device) for k in stat_keys
+                    )])
+
+                if not is_sync_step:
+                    continue
+
+                if args.clip_grad_norm is not None:
+                    if scaler.is_enabled():
+                        scaler.unscale_(optimizer)
+                    torch.nn.utils.clip_grad_norm_(
+                        raw_model.parameters(), args.clip_grad_norm
+                    )
+
+                if scaler.is_enabled():
+                    scaler.step(optimizer)
+                    scaler.update()
+                else:
+                    optimizer.step()
+                optimizer.zero_grad(set_to_none=True)
+
+                completed_steps += 1
+                window_samples += effective_batch_size
+
+                should_log = (
+                    completed_steps == 1
+                    or completed_steps % args.log_every_steps == 0
+                    or (micro_idx + 1) == sampler.micro_batches_per_epoch
+                    or (args.max_steps is not None and completed_steps >= args.max_steps)
+                )
+                if should_log:
+                    step_means = accum_stats.clone() / float(args.grad_accum_steps)
+                    all_reduce_sum(step_means, use_ddp)
+                    step_means /= float(world_size)
+                    elapsed_w = max(1e-6, time.monotonic() - window_t0)
+                    sps_global = window_samples / elapsed_w
+                    peak_mib = (
+                        torch.cuda.max_memory_allocated(device) / (1024.0 * 1024.0)
+                        if device.type == "cuda"
+                        else 0.0
+                    )
+                    train_extra = {"train_" + k: float(step_means[j]) for j, k in enumerate(TRAIN_EXTRA_KEYS, 5)}
+                    train_loss_v = float(step_means[0].item())
+                    train_masked_v = float(step_means[1].item())
+                    train_full_v = float(step_means[2].item())
+                    train_vis_v = float(step_means[3].item())
+                    train_cam_v = float(step_means[4].item())
+
+                    write_event(
+                        "train",
+                        epoch=epoch + 1,
+                        step=completed_steps,
+                        lr=current_lr,
+                        train_loss=train_loss_v,
+                        **train_extra,
+                        train_masked_mse=train_masked_v,
+                        train_full_mse=train_full_v,
+                        train_visible_mse=train_vis_v,
+                        train_camera_energy=train_cam_v,
+                        samples_per_sec_global=sps_global,
+                        cuda_peak_allocated_mib=peak_mib,
+                    )
+                    write_csv_row(
+                        {
+                            "time": utc_now(),
+                            "kind": "train",
+                            "step": completed_steps,
+                            "epoch": epoch + 1,
+                            "lr": current_lr,
+                            "train_loss": train_loss_v,
+                            **train_extra,
+                            "train_masked_mse": train_masked_v,
+                            "train_full_mse": train_full_v,
+                            "train_visible_mse": train_vis_v,
+                            "train_camera_energy": train_cam_v,
+                            "samples_per_sec_global": sps_global,
+                            "cuda_peak_allocated_mib": peak_mib,
+                        }
+                    )
+                    if is_rank0:
+                        atomic_json(
+                            outdir / "progress.json",
+                            {
+                                "status": "running",
+                                "variant": args.variant,
+                                "epoch": epoch + 1,
+                                "requested_epochs": args.epochs,
+                                "step": completed_steps,
+                                "total_steps": schedule.total_steps,
+                                "lr": current_lr,
+                                **train_extra,
+                                "train_masked_mse": train_masked_v,
+                                "train_full_mse": train_full_v,
+                                "best_val_mse": (None if not math.isfinite(best_val_mse) else best_val_mse),
+                                "samples_per_sec_global": sps_global,
+                                "updated_at": utc_now(),
+                            },
+                        )
+                    window_samples = 0
+                    window_t0 = time.monotonic()
+
+                accum_stats.zero_()
+
+                if (
+                    args.save_every_steps is not None
+                    and completed_steps % args.save_every_steps == 0
+                    and (micro_idx + 1) < sampler.micro_batches_per_epoch
+                ):
+                    save_state(
+                        outdir / "last.pt",
+                        epoch_val=epoch,
+                        next_micro=micro_idx + 1,
+                        step_val=completed_steps,
+                    )
+                    barrier_if_ddp(use_ddp, device)
+
+                if args.max_steps is not None and completed_steps >= args.max_steps:
+                    stop_reason = "max_steps_reached"
+                    save_state(
+                        outdir / "last.pt",
+                        epoch_val=(
+                            epoch + 1
+                            if (micro_idx + 1) >= sampler.micro_batches_per_epoch
+                            else epoch
+                        ),
+                        next_micro=(
+                            0
+                            if (micro_idx + 1) >= sampler.micro_batches_per_epoch
+                            else micro_idx + 1
+                        ),
+                        step_val=completed_steps,
+                    )
+                    break
+
+            skip_micro_batches = 0
+            if stop_reason == "max_steps_reached":
+                if completed_steps == (epoch + 1) * steps_per_epoch:
+                    full_epochs_completed = epoch + 1
+                break
+
+            full_epochs_completed = epoch + 1
+            completed_epoch = epoch + 1
+
+            should_val = (
+                completed_epoch % args.val_every_epochs == 0
+                or completed_epoch == args.epochs
+            )
+            if should_val:
+                val_metrics = evaluate_validation(
+                    raw_model,
+                    val_dataset,
+                    args,
+                    use_ddp=use_ddp,
+                    rank=rank,
+                    world_size=world_size,
+                    device=device,
+                    outdir=outdir,
+                    epoch=completed_epoch,
+                    step=completed_steps,
+                )
+                improved = val_metrics["selection_mse"] < best_val_mse
+                if improved:
+                    best_val_mse = val_metrics["selection_mse"]
+                    best_epoch = completed_epoch
+                    patience_counter = 0
+                else:
+                    patience_counter += 1
+
+                early_trigger = (
+                    args.early_stopping_patience > 0
+                    and patience_counter >= args.early_stopping_patience
+                )
+                val_metrics.update(
+                    {
+                        "improved": improved,
+                        "best_val_mse": best_val_mse,
+                        "best_epoch": best_epoch,
+                        "patience_counter": patience_counter,
+                        "early_stopping_triggered": early_trigger,
+                        "learning_rate": schedule.lr_for_step(completed_steps),
+                    }
+                )
+                last_validation = val_metrics
+
+                peak_mib = (
+                    torch.cuda.max_memory_allocated(device) / (1024.0 * 1024.0)
+                    if device.type == "cuda"
+                    else 0.0
+                )
+                write_event("validation", **val_metrics, **{"val_" + k: val_metrics.get(k) for k in VAL_EXTRA_KEYS})
+                write_csv_row(
+                    {
+                        "time": utc_now(),
+                        "kind": "val",
+                        "step": completed_steps,
+                        "epoch": completed_epoch,
+                        "lr": val_metrics["learning_rate"],
+                        **{"val_" + k: val_metrics.get(k) for k in VAL_EXTRA_KEYS},
+                        "val_selection_mse": val_metrics["selection_mse"],
+                        "val_masked_mse": val_metrics["masked_mse"],
+                        "val_full_mse": val_metrics["full_image_mse"],
+                        "val_visible_mse": val_metrics["visible_mse"],
+                        "val_masked_psnr": val_metrics["masked_psnr"],
+                        "val_full_psnr": val_metrics["full_psnr"],
+                        "val_camera_energy": val_metrics["camera_output_energy"],
+                        "val_focal_mean": val_metrics["focal_mean"],
+                        "val_focal_std": val_metrics["focal_std"],
+                        "val_tx_mean": val_metrics["tx_mean"],
+                        "val_tx_std": val_metrics["tx_std"],
+                        "val_ty_mean": val_metrics["ty_mean"],
+                        "val_ty_std": val_metrics["ty_std"],
+                        "patience_counter": patience_counter,
+                        "cuda_peak_allocated_mib": peak_mib,
+                    }
+                )
+                if improved:
+                    save_state(
+                        outdir / "best.pt",
+                        epoch_val=completed_epoch,
+                        next_micro=0,
+                        step_val=completed_steps,
+                    )
+                if early_trigger:
+                    stopped_early = True
+                    stop_reason = f"early_stopping_patience_{args.early_stopping_patience}"
+
+            if (
+                completed_epoch % args.save_every_epochs == 0
+                or completed_epoch == args.epochs
+                or stopped_early
+            ):
+                save_state(
+                    outdir / "last.pt",
+                    epoch_val=completed_epoch,
+                    next_micro=0,
+                    step_val=completed_steps,
+                )
+            if (
+                args.milestone_every_epochs > 0
+                and completed_epoch % args.milestone_every_epochs == 0
+            ):
+                save_state(
+                    outdir / "checkpoints" / f"epoch_{completed_epoch:04d}.pt",
+                    epoch_val=completed_epoch,
+                    next_micro=0,
+                    step_val=completed_steps,
+                )
+
+            barrier_if_ddp(use_ddp, device)
+            if stopped_early:
+                break
+
+        if last_validation is None or last_validation.get("step") != completed_steps:
+            last_validation = evaluate_validation(
+                raw_model,
+                val_dataset,
+                args,
+                use_ddp=use_ddp,
+                rank=rank,
+                world_size=world_size,
+                device=device,
+                outdir=outdir,
+                epoch=full_epochs_completed,
+                step=completed_steps,
+            )
+            last_validation["learning_rate"] = schedule.lr_for_step(completed_steps)
+            peak_mib = (
+                torch.cuda.max_memory_allocated(device) / (1024.0 * 1024.0)
+                if device.type == "cuda"
+                else 0.0
+            )
+            write_event("validation", **last_validation, **{"val_" + k: last_validation.get(k) for k in VAL_EXTRA_KEYS})
+            write_csv_row(
+                {
+                    "time": utc_now(),
+                    "kind": "val",
+                    "step": completed_steps,
+                    "epoch": full_epochs_completed,
+                    "lr": last_validation["learning_rate"],
+                    **{"val_" + k: last_validation.get(k) for k in VAL_EXTRA_KEYS},
+                    "val_selection_mse": last_validation["selection_mse"],
+                    "val_masked_mse": last_validation["masked_mse"],
+                    "val_full_mse": last_validation["full_image_mse"],
+                    "val_visible_mse": last_validation["visible_mse"],
+                    "val_masked_psnr": last_validation["masked_psnr"],
+                    "val_full_psnr": last_validation["full_psnr"],
+                    "val_camera_energy": last_validation["camera_output_energy"],
+                    "val_focal_mean": last_validation["focal_mean"],
+                    "val_focal_std": last_validation["focal_std"],
+                    "val_tx_mean": last_validation["tx_mean"],
+                    "val_tx_std": last_validation["tx_std"],
+                    "val_ty_mean": last_validation["ty_mean"],
+                    "val_ty_std": last_validation["ty_std"],
+                    "patience_counter": patience_counter,
+                    "cuda_peak_allocated_mib": peak_mib,
+                }
+            )
+            if last_validation["selection_mse"] < best_val_mse:
+                best_val_mse = last_validation["selection_mse"]
+                best_epoch = full_epochs_completed
+                save_state(
+                    outdir / "best.pt",
+                    epoch_val=full_epochs_completed,
+                    next_micro=(completed_steps % steps_per_epoch) * args.grad_accum_steps,
+                    step_val=completed_steps,
+                )
+            save_state(
+                outdir / "last.pt",
+                epoch_val=full_epochs_completed,
+                next_micro=(
+                    0
+                    if completed_steps == full_epochs_completed * steps_per_epoch
+                    else (completed_steps % steps_per_epoch) * args.grad_accum_steps
+                ),
+                step_val=completed_steps,
+            )
+
+        if is_rank0:
+            last_ckpt = outdir / "last.pt"
+            if not last_ckpt.is_file():
+                save_state(
+                    last_ckpt,
+                    epoch_val=full_epochs_completed,
+                    next_micro=0,
+                    step_val=completed_steps,
+                )
+            execution_kind = (
+                "bounded_training_probe"
+                if (args.max_steps is not None or args.train_limit is not None or not args.strict_imagenet1k)
+                else "full_imagenet1k_pretraining"
+            )
+            completion = {
+                "status": "completed",
+                "recipe": "imagenet_pe2_camdecouple_20261212",
+                "execution_kind": execution_kind,
+                "variant": args.variant,
+                "world_size": world_size,
+                "effective_batch_size": effective_batch_size,
+                "peak_lr": peak_lr,
+                "camera_model": args.camera_model,
+                "focal_length": args.focal_length,
+                "quat_activation": args.quat_activation,
+                "loss_target": args.loss_target,
+                "scale_factor": args.scale_factor,
+                "requested_epochs": args.epochs,
+                "full_epochs_completed": full_epochs_completed,
+                "step": completed_steps,
+                "stopped_early": stopped_early,
+                "stop_reason": stop_reason,
+                "best_val_mse": best_val_mse,
+                "best_epoch": best_epoch,
+                "last_validation": last_validation,
+                "duration_seconds": time.monotonic() - run_started_mono,
+                "finished_at": utc_now(),
+                "checkpoint": str(last_ckpt),
+                "checkpoint_sha256": sha256_file(last_ckpt),
+                "source_sha256": source_hashes,
+            }
+            atomic_json(outdir / "completion.json", completion)
+            atomic_json(
+                outdir / "progress.json",
+                {
+                    "status": "completed",
+                    "variant": args.variant,
+                    "epoch": full_epochs_completed,
+                    "step": completed_steps,
+                    "best_val_mse": best_val_mse,
+                    **{"val_" + k: last_validation.get(k) for k in VAL_EXTRA_KEYS},
+                    "updated_at": utc_now(),
+                },
+            )
+            write_event("completed", **completion)
+
+        barrier_if_ddp(use_ddp, device)
+        return 0
+
+    except Exception as exc:
+        if is_rank0:
+            atomic_json(
+                outdir / "failure.json",
+                {
+                    "status": "failed",
+                    "variant": args.variant,
+                    "rank": rank,
+                    "error": repr(exc),
+                    "traceback": traceback.format_exc(),
+                    "failed_at": utc_now(),
+                },
+            )
+        raise
+    finally:
+        if use_ddp and dist.is_initialized():
+            dist.destroy_process_group()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
